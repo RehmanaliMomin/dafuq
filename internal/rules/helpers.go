@@ -184,9 +184,6 @@ func readLines(s string) []string {
 	return parts
 }
 
-// pyStrip is Python's str.strip() (whitespace).
-func pyStrip(s string) string { return strings.TrimSpace(s) }
-
 // contains reports whether list contains s (Python's `s in list`).
 func contains(list []string, s string) bool {
 	for _, x := range list {

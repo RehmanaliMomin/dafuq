@@ -415,6 +415,24 @@ func writeParityReport(t *testing.T, path string, results []parityResult, total,
 	fmt.Fprintf(&b, "Every `match` / `get_new_command` call made by thefuck's `tests/rules` suite was recorded (with the mocks the test installed) by `tools/parity/extract.py` and is replayed against the Go rules.\n\n")
 	fmt.Fprintf(&b, "**%d / %d** recorded cases pass (%.1f%%). Side-effect calls verified: %d / %d. Rules with recorded tests but no Go port: %d.\n\n",
 		passed, total, 100*float64(passed)/float64(max(total, 1)), seVer, seTotal, missing)
+	b.WriteString(`## How to read this number
+
+- Expectations are what thefuck itself returned while its own assertions passed (thefuck master
+  c7e7e1d, CPython 3.14, empty PATH and HOME so ` + "`which`" + ` / subprocess results are deterministic).
+  thefuck's own run: 1628 passed, 16 skipped.
+- The suite measures rule logic in isolation, exactly like thefuck's tests do. Shell integration,
+  output capture and the selector are covered by separate tests (` + "`test/integration/shells.py`" + `).
+- Most mocks are replayed automatically from the recording. A few thefuck tests patch things the
+  recorder cannot see (decorator-style ` + "`patch`" + ` on archlinux's subprocess, ` + "`with patch('os.path.exists')`" + `
+  blocks, ` + "`monkeypatch.setenv('EDITOR')`" + `, a lambda for ` + "`os.path.isfile`" + `, real tar/zip fixtures).
+  For pacman, pacman_not_found, has_exists_script, fix_file, grep_arguments_order,
+  path_from_history, dirty_untar, dirty_unzip and ssh_known_hosts those fixtures were rebuilt by
+  hand from thefuck's test files in the rule's ` + "`_test.go`" + `, so their cases depend on that reconstruction.
+- cargo, cpp11 and test.py have no thefuck tests; they are covered by hand-written Go tests.
+- Where thefuck would raise (e.g. IndexError on unexpected input) the Go rules return no
+  candidate instead; thefuck's runner swallows those exceptions, so user-visible behaviour matches.
+
+`)
 	fmt.Fprintf(&b, "| rule | pass | total | notes |\n|---|---|---|---|\n")
 	sort.Slice(results, func(i, j int) bool { return results[i].rule < results[j].rule })
 	var fails strings.Builder

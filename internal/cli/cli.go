@@ -92,16 +92,14 @@ func runAlias(args []string, stdout, stderr io.Writer) int {
 	}
 	// allow the name before or after flags
 	var name string
-	var rest []string
-	for _, a := range args {
-		if !strings.HasPrefix(a, "-") && name == "" {
-			name = a
-			continue
-		}
-		rest = append(rest, a)
+	if len(args) > 0 && !strings.HasPrefix(args[0], "-") {
+		name, args = args[0], args[1:]
 	}
-	if err := fs.Parse(rest); err != nil {
+	if err := fs.Parse(args); err != nil {
 		return 2
+	}
+	if name == "" && fs.NArg() > 0 {
+		name = fs.Arg(0)
 	}
 	if name == "" {
 		name = firstEnv("DAFUQ_ALIAS", "TF_ALIAS")

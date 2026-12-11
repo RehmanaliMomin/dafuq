@@ -14,9 +14,9 @@ import (
 
 // Candidate is one corrected command.
 type Candidate struct {
-	Script     string                                    `json:"command"`
-	Rule       string                                    `json:"rule"`
-	Priority   int                                       `json:"priority"`
+	Script     string                                     `json:"command"`
+	Rule       string                                     `json:"rule"`
+	Priority   int                                        `json:"priority"`
 	SideEffect func(old *rules.Command, new string) error `json:"-"`
 	// HasSideEffect is true when running it also performs the rule's side effect.
 	HasSideEffect bool `json:"side_effect"`

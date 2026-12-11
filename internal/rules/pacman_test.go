@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-var pacmanTestErr = errors.New("unexpected helper command")
+var errPacmanTest = errors.New("unexpected helper command")
 
 // PKGFILE_OUTPUT_* from thefuck's tests/rules/test_pacman.py.
 const (
@@ -41,7 +41,7 @@ func init() {
 		}
 		Sys.Run = func(name string, _ ...string) (string, string, error) {
 			if name != "pkgfile" {
-				return "", "", pacmanTestErr
+				return "", "", errPacmanTest
 			}
 			return out, "", nil
 		}

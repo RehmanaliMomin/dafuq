@@ -6,7 +6,7 @@ import (
 	"testing"
 )
 
-var pacmanNotFoundTestErr = errors.New("unexpected helper command")
+var errPacmanNotFoundTest = errors.New("unexpected helper command")
 
 // PKGFILE_OUTPUT_LLC from thefuck's tests/rules/test_pacman_not_found.py.
 const pacmanNotFoundTestPkgfileLlc = "extra/llvm 3.6.0-5      /usr/bin/llc\n" +
@@ -21,7 +21,7 @@ func init() {
 		}
 		Sys.Run = func(name string, _ ...string) (string, string, error) {
 			if name != "pkgfile" {
-				return "", "", pacmanNotFoundTestErr
+				return "", "", errPacmanNotFoundTest
 			}
 			return pacmanNotFoundTestPkgfileLlc, "", nil
 		}

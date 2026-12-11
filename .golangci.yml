@@ -1,0 +1,23 @@
+version: "2"
+linters:
+  default: standard
+  settings:
+    errcheck:
+      exclude-functions:
+        - fmt.Fprint
+        - fmt.Fprintf
+        - fmt.Fprintln
+        - (io.Closer).Close
+        - (*os.File).Close
+        - (*bytes.Buffer).Write
+        - (*archive/zip.ReadCloser).Close
+        - (*compress/gzip.Reader).Close
+    staticcheck:
+      checks: ["all", "-QF1001", "-ST1000", "-ST1003"]
+  exclusions:
+    rules:
+      - path: _test\.go
+        linters: [errcheck]
+      # keyboard layout tables are copied verbatim from thefuck
+      - path: internal/rules/switch_lang.go
+        text: ST1018

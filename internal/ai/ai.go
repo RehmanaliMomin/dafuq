@@ -76,7 +76,11 @@ func Select(ctx context.Context, s config.AI) (Provider, error) {
 	timeout := time.Duration(s.Timeout * float64(time.Second))
 	switch strings.ToLower(s.Provider) {
 	case "", "ollama":
-		return NewOllama(ctx, s.OllamaURL, s.Model, timeout)
+		o, err := NewOllama(ctx, s.OllamaURL, s.Model, timeout)
+		if err != nil {
+			return nil, err
+		}
+		return o, nil
 	case "anthropic", "claude":
 		key := os.Getenv("ANTHROPIC_API_KEY")
 		if key == "" {

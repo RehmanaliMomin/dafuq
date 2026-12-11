@@ -241,11 +241,12 @@ func Run(script string, timeout time.Duration, env map[string]string) (string, e
 	done := make(chan error, 1)
 	go func() { done <- cmd.Wait() }()
 	select {
-	case <-done:
+	case err := <-done: // a non-zero exit is expected: we want the error output
+		_ = err
 		return buf.String(), nil
 	case <-time.After(timeout):
 		_ = syscall.Kill(-cmd.Process.Pid, syscall.SIGKILL)
-		<-done
+		<-done //nolint:errcheck // the process was killed; its error is irrelevant
 		return "", fmt.Errorf("timed out after %s", timeout)
 	}
 }

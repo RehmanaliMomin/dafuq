@@ -1,0 +1,36 @@
+# Release config for when the project is ready to ship binaries.
+# Nothing has been released yet; `goreleaser release --snapshot --clean`
+# builds locally without publishing.
+version: 2
+project_name: dafuq
+before:
+  hooks:
+    - go mod tidy
+builds:
+  - main: ./cmd/dafuq
+    env: [CGO_ENABLED=0]
+    goos: [linux, darwin]
+    goarch: [amd64, arm64]
+    ldflags:
+      - -s -w -X github.com/RehmanaliMomin/dafuq/internal/cli.Version={{.Version}}
+archives:
+  - formats: [tar.gz]
+    files: [LICENSE, THIRD_PARTY_NOTICES.md, README.md]
+checksum:
+  name_template: checksums.txt
+changelog:
+  sort: asc
+brews:
+  - name: dafuq
+    repository:
+      owner: RehmanaliMomin
+      name: homebrew-tap
+    homepage: https://github.com/RehmanaliMomin/dafuq
+    description: Fix your previous console command. A fast, local-first rebuild of thefuck.
+    license: MIT
+    test: |
+      system "#{bin}/dafuq", "version"
+    caveats: |
+      Add to your shell config:
+        zsh/bash: eval "$(dafuq alias)"
+        fish:     dafuq alias | source
