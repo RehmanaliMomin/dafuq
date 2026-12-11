@@ -112,12 +112,14 @@ func (Bash) Alias(o AliasOptions) string {
 __dafuq_log="${TMPDIR:-/tmp}/dafuq-${UID}-$$.log"
 export DAFUQ_OUTPUT_LOG="$__dafuq_log"
 __dafuq_preexec() {
+  # Snapshot first: bash >= 4 rebinds BASH_COMMAND inside subshells.
+  local __c="$BASH_COMMAND"
   [ -n "$COMP_LINE" ] && return
   [ -n "$__dafuq_armed" ] || return
   __dafuq_armed=
-  local __w="${BASH_COMMAND%%%% *}"
+  local __w="${__c%%%% *}"
   case "${__w##*/}" in %[1]s|%[3]s|__dafuq_*) return;; esac
-  ( umask 077; printf '%%s' "$BASH_COMMAND" >| "$__dafuq_log.cmd"; : >| "$__dafuq_log" )
+  ( umask 077; printf '%%s' "$__c" >| "$__dafuq_log.cmd"; : >| "$__dafuq_log" )
   exec 19>&2
   exec 2> >(command %[2]s _tee "$__dafuq_log" >&19)
   __dafuq_capturing=1

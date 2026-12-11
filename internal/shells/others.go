@@ -29,7 +29,8 @@ func (Fish) ScriptFromHistory(line string) string {
 func (Fish) Alias(o AliasOptions) string {
 	hist := ""
 	if o.AlterHistory {
-		hist = "    builtin history merge\n"
+		// history merge errors out in private mode (fish --private).
+		hist = "    set -q fish_private_mode; or builtin history merge\n"
 	}
 	return fmt.Sprintf(`function %[1]s -d "Correct your previous console command"
   set -l __dafuq_status $status

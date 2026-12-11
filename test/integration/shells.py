@@ -35,6 +35,7 @@ class Shell:
             os.chdir(home)
             os.execve(argv[0], argv, env)
         self.buf = ''
+        self.redraws = os.path.basename(argv[0]) == 'fish'
 
     def read_until(self, pattern, timeout=10):
         end = time.time() + timeout
@@ -55,7 +56,14 @@ class Shell:
 
     def run(self, line, timeout=15):
         os.write(self.fd, (line + '\n').encode())
-        out = self.read_until(re.escape(MARK) + ' ', timeout)
+        if self.redraws:
+            # fish repaints the prompt on every keystroke, so a prompt marker
+            # shows up before the command has even run. Wait for the final
+            # echo of the submitted line first.
+            self.read_until(re.escape(line) + '\n', timeout)
+            out = '\n' + self.read_until(re.escape(MARK) + ' ', timeout)
+        else:
+            out = self.read_until(re.escape(MARK) + ' ', timeout)
         # drop the echoed command line itself
         return out.split('\n', 1)[1] if '\n' in out else out
 

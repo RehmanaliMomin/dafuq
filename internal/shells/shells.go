@@ -4,7 +4,9 @@ package shells
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
+	"strconv"
 	"strings"
 )
 
@@ -123,14 +125,62 @@ func ByName(name string) Shell {
 	return Generic{}
 }
 
-// Detect picks the shell from DAFUQ_SHELL / TF_SHELL, then $SHELL.
+// Detect picks the shell from DAFUQ_SHELL / TF_SHELL, then the nearest shell
+// among our ancestor processes, then $SHELL. $SHELL alone is the *login*
+// shell, which is wrong when e.g. fish is started from zsh.
 func Detect() Shell {
 	for _, k := range []string{"DAFUQ_SHELL", "TF_SHELL"} {
 		if v := os.Getenv(k); v != "" {
 			return ByName(v)
 		}
 	}
+	if name := ParentShell(os.Getppid(), procInfo); name != "" {
+		return ByName(name)
+	}
 	return ByName(os.Getenv("SHELL"))
+}
+
+// knownShells are process names ParentShell recognises. "sh" is left out on
+// purpose: it is usually a wrapper (`sh -c`), not the user's shell.
+var knownShells = map[string]bool{
+	"zsh": true, "bash": true, "fish": true, "tcsh": true, "csh": true,
+	"nu": true, "pwsh": true, "powershell": true,
+}
+
+// ParentShell walks up to 4 ancestors starting at pid and returns the first
+// known shell name, or "" if none is found or process info is unavailable.
+func ParentShell(pid int, info func(int) (ppid int, comm string, ok bool)) string {
+	for i := 0; i < 4 && pid > 1; i++ {
+		ppid, comm, ok := info(pid)
+		if !ok {
+			return ""
+		}
+		name := strings.TrimPrefix(filepath.Base(comm), "-") // login shells: "-zsh"
+		name = strings.TrimSuffix(strings.ToLower(name), ".exe")
+		if knownShells[name] {
+			return name
+		}
+		pid = ppid
+	}
+	return ""
+}
+
+// procInfo asks ps(1) for a process's parent pid and command name. It works on
+// macOS, Linux and the BSDs; elsewhere it reports ok=false.
+func procInfo(pid int) (int, string, bool) {
+	out, err := exec.Command("ps", "-o", "ppid=,comm=", "-p", strconv.Itoa(pid)).Output()
+	if err != nil {
+		return 0, "", false
+	}
+	fields := strings.Fields(strings.TrimSpace(string(out)))
+	if len(fields) < 2 {
+		return 0, "", false
+	}
+	ppid, err := strconv.Atoi(fields[0])
+	if err != nil {
+		return 0, "", false
+	}
+	return ppid, strings.Join(fields[1:], " "), true
 }
 
 func home(p string) string {

@@ -58,3 +58,35 @@ func TestJoins(t *testing.T) {
 		t.Fatal("joins")
 	}
 }
+
+func TestParentShell(t *testing.T) {
+	tree := map[int]struct {
+		ppid int
+		comm string
+	}{
+		100: {90, "dafuq"},
+		90:  {80, "/opt/homebrew/bin/fish"},
+		80:  {1, "-zsh"},
+		50:  {40, "sh"},
+		40:  {1, "-zsh"},
+		30:  {20, "go"},
+		20:  {10, "node"},
+		10:  {5, "launchd"},
+		5:   {1, "init"},
+	}
+	info := func(pid int) (int, string, bool) {
+		p, ok := tree[pid]
+		return p.ppid, p.comm, ok
+	}
+	cases := map[int]string{
+		100: "fish", // nearest shell wins over the login shell
+		50:  "zsh",  // sh -c wrappers are skipped
+		30:  "",     // no shell within 4 ancestors
+		999: "",     // process info unavailable
+	}
+	for pid, want := range cases {
+		if got := ParentShell(pid, info); got != want {
+			t.Errorf("ParentShell(%d) = %q, want %q", pid, got, want)
+		}
+	}
+}
