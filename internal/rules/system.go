@@ -45,6 +45,8 @@ type System struct {
 	NumCloseMatches int
 	// ExcludedSearchPathPrefixes is thefuck's excluded_search_path_prefixes.
 	ExcludedSearchPathPrefixes []string
+	// HistoryLimit keeps only the last N history lines (0 = all).
+	HistoryLimit int
 	// Alias is the name the user invokes dafuq with (thefuck's TF_ALIAS).
 	Alias string
 	// Settings holds free-form rule settings (thefuck's default_settings).
@@ -158,8 +160,7 @@ func (s *System) includePath(p string) bool {
 	return true
 }
 
-// History returns shell history lines (oldest first), honouring
-// DAFUQ_HISTORY_LIMIT via Settings["history_limit"].
+// history returns shell history lines (oldest first), honouring HistoryLimit.
 func (s *System) history() []string {
 	file := shells.Current.HistoryFile()
 	if file == "" {
@@ -170,6 +171,9 @@ func (s *System) history() []string {
 		return nil
 	}
 	lines := strings.Split(string(data), "\n")
+	if s.HistoryLimit > 0 && len(lines) > s.HistoryLimit {
+		lines = lines[len(lines)-s.HistoryLimit:]
+	}
 	var out []string
 	for _, l := range lines {
 		if p := strings.TrimSpace(shells.Current.ScriptFromHistory(l)); p != "" {
