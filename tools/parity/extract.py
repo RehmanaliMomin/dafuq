@@ -21,6 +21,7 @@ colorama setuptools.
 import io
 import json
 import os
+import re
 import sys
 import types
 from collections import defaultdict
@@ -243,9 +244,13 @@ def main():
             c['fixtures'] = _fixtures.get(nodeid, [])
             out.append(c)
         total += len(out)
+        text = json.dumps({'rule': rule, 'source': 'thefuck tests/rules (MIT, (c) Vladimir Iakovlev)',
+                           'cases': out}, indent=1, sort_keys=True, ensure_ascii=False)
+        # don't leak the recording machine's username via pytest's tmpdir
+        text = re.sub(r'pytest-of-[^/\\"]+', 'pytest-of-user', text)
+        text = re.sub(r' at 0x[0-9a-f]+>', ' at 0x0>', text)  # keep reruns diff-free
         with open(os.path.join(OUT_DIR, rule + '.json'), 'w') as f:
-            json.dump({'rule': rule, 'source': 'thefuck tests/rules (MIT, (c) Vladimir Iakovlev)',
-                       'cases': out}, f, indent=1, sort_keys=True, ensure_ascii=False)
+            f.write(text)
     print('pytest exit code', rc, '| rules', len(_records), '| cases', total, file=sys.stderr)
 
 

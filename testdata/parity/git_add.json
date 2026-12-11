@@ -129,7 +129,7 @@
      }
     }
    ],
-   "output": "error: pathspec '<pytest_fixture(<function output at 0x1100743b0>)>' did not match any file(s) known to git.",
+   "output": "error: pathspec '<pytest_fixture(<function output at 0x0>)>' did not match any file(s) known to git.",
    "script": "git submodule update known",
    "test": "test_not_match[git submodule update known-output-False]"
   },
