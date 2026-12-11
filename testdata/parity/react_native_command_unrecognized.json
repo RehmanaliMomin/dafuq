@@ -1,0 +1,130 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Unrecognized command 'star'",
+   "script": "react-native star",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Unrecognized command 'android-logs'",
+   "script": "react-native android-logs",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Unrecognized command 'star'",
+   "script": "gradle star",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "react-native start",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "react-native start",
+     "react-native install",
+     "react-native uninstall"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.react_native_command_unrecognized.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\nScanning 615 folders for symlinks in /home/nvbn/work/zcho/BookkaWebView/node_modules (6ms)\n\n  Usage: react-native [options] [command]\n\n\n  Options:\n\n    -V, --version  output the version number\n    -h, --help     output usage information\n\n\n  Commands:\n\n    start [options]                    starts the webserver\n    run-ios [options]                  builds your app and starts it on iOS simulator\n    run-android [options]              builds your app and starts it on a connected Android emulator or device\n    new-library [options]              generates a native library bridge\n    bundle [options]                   builds the javascript bundle for offline use\n    unbundle [options]                 builds javascript as \"unbundle\" for offline use\n    eject [options]                    Re-create the iOS and Android folders and native code\n    link [options] [packageName]       links all native dependencies (updates native build files)\n    unlink [options] <packageName>     unlink native dependency\n    install [options] <packageName>    install and link native dependencies\n    uninstall [options] <packageName>  uninstall and unlink native dependencies\n    upgrade [options]                  upgrade your app's template files to the latest version; run this after updating the react-native version in your package.json and running npm install\n    log-android [options]              starts adb logcat\n    log-ios [options]                  starts iOS device syslog tail\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "Unrecognized command 'star'",
+   "script": "react-native star",
+   "test": "test_get_new_command[command0-react-native start]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "react-native log-android -f",
+     "react-native run-android -f",
+     "react-native log-ios -f"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.react_native_command_unrecognized.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\nScanning 615 folders for symlinks in /home/nvbn/work/zcho/BookkaWebView/node_modules (6ms)\n\n  Usage: react-native [options] [command]\n\n\n  Options:\n\n    -V, --version  output the version number\n    -h, --help     output usage information\n\n\n  Commands:\n\n    start [options]                    starts the webserver\n    run-ios [options]                  builds your app and starts it on iOS simulator\n    run-android [options]              builds your app and starts it on a connected Android emulator or device\n    new-library [options]              generates a native library bridge\n    bundle [options]                   builds the javascript bundle for offline use\n    unbundle [options]                 builds javascript as \"unbundle\" for offline use\n    eject [options]                    Re-create the iOS and Android folders and native code\n    link [options] [packageName]       links all native dependencies (updates native build files)\n    unlink [options] <packageName>     unlink native dependency\n    install [options] <packageName>    install and link native dependencies\n    uninstall [options] <packageName>  uninstall and unlink native dependencies\n    upgrade [options]                  upgrade your app's template files to the latest version; run this after updating the react-native version in your package.json and running npm install\n    log-android [options]              starts adb logcat\n    log-ios [options]                  starts iOS device syslog tail\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "Unrecognized command 'logsandroid'",
+   "script": "react-native logsandroid -f",
+   "test": "test_get_new_command[command1-react-native log-android -f]"
+  }
+ ],
+ "rule": "react_native_command_unrecognized",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

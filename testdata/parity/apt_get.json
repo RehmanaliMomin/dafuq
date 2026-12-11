@@ -1,0 +1,446 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "packages",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       [
+        "vim",
+        "main"
+       ],
+       [
+        "vim-tiny",
+        "main"
+       ]
+      ]
+     }
+    }
+   ],
+   "output": "vim: command not found",
+   "script": "vim",
+   "test": "test_match[command0-packages0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "packages",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       [
+        "vim",
+        "main"
+       ],
+       [
+        "vim-tiny",
+        "main"
+       ]
+      ]
+     }
+    }
+   ],
+   "output": "vim: command not found",
+   "script": "sudo vim",
+   "test": "test_match[command1-packages1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "packages",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       [
+        "vim",
+        "main"
+       ],
+       [
+        "vim-tiny",
+        "main"
+       ]
+      ]
+     }
+    }
+   ],
+   "output": "The program 'vim' is currently not installed. You can install it by typing: sudo apt install vim",
+   "script": "vim",
+   "test": "test_match[command2-packages2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "packages",
+    "pytestconfig",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": []
+     }
+    }
+   ],
+   "output": "a_bad_cmd: command not found",
+   "script": "a_bad_cmd",
+   "test": "test_not_match[command0-packages0-None]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "packages",
+    "pytestconfig",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": []
+     }
+    }
+   ],
+   "output": "",
+   "script": "vim",
+   "test": "test_not_match[command1-packages1-None]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "packages",
+    "pytestconfig",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": []
+     }
+    }
+   ],
+   "output": "",
+   "script": "",
+   "test": "test_not_match[command2-packages2-None]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "packages",
+    "pytestconfig",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get.which",
+     "value": {
+      "__mock__": true,
+      "return_value": "/usr/bin/vim"
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim"
+      ]
+     }
+    }
+   ],
+   "output": "vim: command not found",
+   "script": "vim",
+   "test": "test_not_match[command3-packages3-/usr/bin/vim]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "packages",
+    "pytestconfig",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get.which",
+     "value": {
+      "__mock__": true,
+      "return_value": "/usr/bin/vim"
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim"
+      ]
+     }
+    }
+   ],
+   "output": "vim: command not found",
+   "script": "sudo vim",
+   "test": "test_not_match[command4-packages4-/usr/bin/vim]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo apt-get install vim && vim"
+   },
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "packages",
+    "pytestconfig"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       [
+        "vim",
+        "main"
+       ],
+       [
+        "vim-tiny",
+        "main"
+       ]
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "vim",
+   "test": "test_get_new_command[command0-sudo apt-get install vim && vim-packages0]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo apt-get install imagemagick && convert"
+   },
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "packages",
+    "pytestconfig"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       [
+        "imagemagick",
+        "main"
+       ],
+       [
+        "graphicsmagick-imagemagick-compat",
+        "universe"
+       ]
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "convert",
+   "test": "test_get_new_command[command1-sudo apt-get install imagemagick && convert-packages1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo apt-get install vim && sudo vim"
+   },
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "packages",
+    "pytestconfig"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       [
+        "vim",
+        "main"
+       ],
+       [
+        "vim-tiny",
+        "main"
+       ]
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "sudo vim",
+   "test": "test_get_new_command[command2-sudo apt-get install vim && sudo vim-packages2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo apt-get install imagemagick && sudo convert"
+   },
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "packages",
+    "pytestconfig"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.apt_get._get_packages",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       [
+        "imagemagick",
+        "main"
+       ],
+       [
+        "graphicsmagick-imagemagick-compat",
+        "universe"
+       ]
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "sudo convert",
+   "test": "test_get_new_command[command3-sudo apt-get install imagemagick && sudo convert-packages3]"
+  }
+ ],
+ "rule": "apt_get",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

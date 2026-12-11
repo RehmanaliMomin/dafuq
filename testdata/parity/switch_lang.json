@@ -1,0 +1,250 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "command not found: фзе-пуе",
+   "script": "фзе-пуе",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "command not found: λσ",
+   "script": "λσ",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "command not found: שפא-עקא",
+   "script": "שפא-עקא",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "command not found: ךד",
+   "script": "ךד",
+   "test": "test_match[command3]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "command not found: 녀애 ㅣㄴ",
+   "script": "녀애 ㅣㄴ",
+   "test": "test_match[command4]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "command not found: pat-get",
+   "script": "pat-get",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "command not found: ls",
+   "script": "ls",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "command not found: агсл",
+   "script": "агсл",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some info",
+   "script": "фзе-пуе",
+   "test": "test_not_match[command3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some info",
+   "script": "שפא-עקא",
+   "test": "test_not_match[command4]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some info",
+   "script": "녀애 ㅣㄴ",
+   "test": "test_not_match[command5]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "apt-get install vim"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "фзе-пуе штыефдд мшь",
+   "test": "test_get_new_command[command0-apt-get install vim]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ls -la"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "λσ -λα",
+   "test": "test_get_new_command[command1-ls -la]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "apt-get install vim"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "שפא-עקא ןמדאשךך הןצ",
+   "test": "test_get_new_command[command2-apt-get install vim]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ls -la"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "ךד -ךש",
+   "test": "test_get_new_command[command3-ls -la]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "apt-get install vim"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "멧-ㅎㄷㅅ ㅑㅜㄴㅅ미ㅣ 퍄ㅡ",
+   "test": "test_get_new_command[command4-apt-get install vim]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ls -la"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "ㅣㄴ -ㅣㅁ",
+   "test": "test_get_new_command[command5-ls -la]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "patchk"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "ㅔㅁㅅ촤",
+   "test": "test_get_new_command[command6-patchk]"
+  }
+ ],
+ "rule": "switch_lang",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,610 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "vom: not found",
+   "script": "vom file.py",
+   "test": "test_match[vom file.py-vom: not found]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "fucck: not found",
+   "script": "fucck",
+   "test": "test_match[fucck-fucck: not found]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "'puthon' is not recognized as an internal or external command",
+   "script": "puthon",
+   "test": "test_match[puthon-'puthon' is not recognized as an internal or external command]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "got: command not found",
+   "script": "got commit",
+   "test": "test_match[got commit-got: command not found]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "gti: command not found",
+   "script": "gti commit -m \"new commit\"",
+   "test": "test_match[gti commit -m \"new commit\"-gti: command not found]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "output",
+    "pytestconfig",
+    "script",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "qweqwe: not found",
+   "script": "qweqwe",
+   "test": "test_not_match[qweqwe-qweqwe: not found-None]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "output",
+    "pytestconfig",
+    "script",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "some text",
+   "script": "vom file.py",
+   "test": "test_not_match[vom file.py-some text-None]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "output",
+    "pytestconfig",
+    "script",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.which",
+     "value": {
+      "__mock__": true,
+      "return_value": "vim"
+     }
+    }
+   ],
+   "output": "vim: not found",
+   "script": "vim file.py",
+   "test": "test_not_match[vim file.py-vim: not found-vim]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "vim file.py"
+    ]
+   },
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "vom file.py",
+   "test": "test_get_new_command[vom file.py-result0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "fsck"
+    ]
+   },
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "fucck",
+   "test": "test_get_new_command[fucck-result1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git commit",
+     "go commit"
+    ]
+   },
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "got commit",
+   "test": "test_get_new_command[got commit-result2]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git commit -m \"new commit\""
+    ]
+   },
+   "fixtures": [
+    "get_all_executables",
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "vim",
+       "fsck",
+       "git",
+       "go",
+       "python"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.no_command.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git commit"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "gti commit -m \"new commit\"",
+   "test": "test_get_new_command[gti commit -m \"new commit\"-result3]"
+  }
+ ],
+ "rule": "no_command",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

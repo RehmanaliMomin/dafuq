@@ -1,0 +1,100 @@
+{
+ "cases": [
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Hello World",
+   "script": "python hello_world.py",
+   "test": "test_not_match[test0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Traceback (most recent call last):\n  File \"hello_world.py\", line 1, in <module>\n    pritn(\"Hello World\")\nNameError: name 'pritn' is not defined",
+   "script": "./hello_world.py",
+   "test": "test_not_match[test1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "corrected_script",
+    "filename",
+    "module_error_output",
+    "module_name",
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Traceback (most recent call last):\n  File \"some_script.py\", line 1, in <module>\n    import more_itertools\nModuleNotFoundError: No module named 'more_itertools'",
+   "script": "python some_script.py",
+   "test": "test_match[python some_script.py-some_script.py-more_itertools-pip install more_itertools && python some_script.py]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "corrected_script",
+    "filename",
+    "module_error_output",
+    "module_name",
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Traceback (most recent call last):\n  File \"some_other_script.py\", line 1, in <module>\n    import a_module\nModuleNotFoundError: No module named 'a_module'",
+   "script": "./some_other_script.py",
+   "test": "test_match[./some_other_script.py-some_other_script.py-a_module-pip install a_module && ./some_other_script.py]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pip install more_itertools && python some_script.py"
+   },
+   "fixtures": [
+    "corrected_script",
+    "filename",
+    "module_error_output",
+    "module_name",
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Traceback (most recent call last):\n  File \"some_script.py\", line 1, in <module>\n    import more_itertools\nModuleNotFoundError: No module named 'more_itertools'",
+   "script": "python some_script.py",
+   "test": "test_get_new_command[python some_script.py-some_script.py-more_itertools-pip install more_itertools && python some_script.py]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pip install a_module && ./some_other_script.py"
+   },
+   "fixtures": [
+    "corrected_script",
+    "filename",
+    "module_error_output",
+    "module_name",
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Traceback (most recent call last):\n  File \"some_other_script.py\", line 1, in <module>\n    import a_module\nModuleNotFoundError: No module named 'a_module'",
+   "script": "./some_other_script.py",
+   "test": "test_get_new_command[./some_other_script.py-some_other_script.py-a_module-pip install a_module && ./some_other_script.py]"
+  }
+ ],
+ "rule": "python_module_error",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

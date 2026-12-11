@@ -1,0 +1,36 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nhostscli.errors.WebsiteImportError:\n\nNo Domain list found for website: a_website_that_does_not_exist\n\nPlease raise a Issue here: https://github.com/dhilipsiva/hostscli/issues/new\nif you think we should add domains for this website.\n\ntype `hostscli websites` to see a list of websites that you can block/unblock\n",
+   "script": "hostscli block a_website_that_does_not_exist",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "hostscli websites"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nhostscli.errors.WebsiteImportError:\n\nNo Domain list found for website: a_website_that_does_not_exist\n\nPlease raise a Issue here: https://github.com/dhilipsiva/hostscli/issues/new\nif you think we should add domains for this website.\n\ntype `hostscli websites` to see a list of websites that you can block/unblock\n",
+   "script": "hostscli block a_website_that_does_not_exist",
+   "test": "test_get_new_command[command0-result0]"
+  }
+ ],
+ "rule": "hostscli",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

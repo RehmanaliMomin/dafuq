@@ -1,0 +1,248 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "man read",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "man 2 read",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "man 3 read",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "man -s2 read",
+   "test": "test_match[command3]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "man -s3 read",
+   "test": "test_match[command4]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "man -s 2 read",
+   "test": "test_match[command5]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "man -s 3 read",
+   "test": "test_match[command6]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "man",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "man ",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "man 3 read",
+     "man 2 read",
+     "read --help"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "man read",
+   "test": "test_get_new_command[command0-new_command0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "missing --help"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "No manual entry for missing\n",
+   "script": "man missing",
+   "test": "test_get_new_command[command1-new_command1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "man 3 read"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "man 2 read",
+   "test": "test_get_new_command[command2-man 3 read]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "man 2 read"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "man 3 read",
+   "test": "test_get_new_command[command3-man 2 read]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "man -s3 read"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "man -s2 read",
+   "test": "test_get_new_command[command4-man -s3 read]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "man -s2 read"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "man -s3 read",
+   "test": "test_get_new_command[command5-man -s2 read]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "man -s 3 read"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "man -s 2 read",
+   "test": "test_get_new_command[command6-man -s 3 read]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "man -s 2 read"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "man -s 3 read",
+   "test": "test_get_new_command[command7-man -s 2 read]"
+  }
+ ],
+ "rule": "man",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

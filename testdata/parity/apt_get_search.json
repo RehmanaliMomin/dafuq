@@ -1,0 +1,127 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "apt-get search foo",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "apt-cache search foo",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "aptitude search foo",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "apt search foo",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "apt-get install foo",
+   "test": "test_not_match[command3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "apt-get source foo",
+   "test": "test_not_match[command4]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "apt-get clean",
+   "test": "test_not_match[command5]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "apt-get remove",
+   "test": "test_not_match[command6]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "apt-get update",
+   "test": "test_not_match[command7]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "apt-cache search foo"
+   },
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "apt-get search foo",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "apt_get_search",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

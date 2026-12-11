@@ -1,0 +1,83 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "you cannot perform this operation as root",
+   "script": "sudo ls",
+   "test": "test_match[you cannot perform this operation as root]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "",
+   "test": "test_not_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Permission denied",
+   "script": "sudo ls",
+   "test": "test_not_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "you cannot perform this operation as root",
+   "script": "ls",
+   "test": "test_not_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ls"
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "sudo ls",
+   "test": "test_get_new_command[sudo ls-ls]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pacaur -S helloworld"
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "sudo pacaur -S helloworld",
+   "test": "test_get_new_command[sudo pacaur -S helloworld-pacaur -S helloworld]"
+  }
+ ],
+ "rule": "unsudo",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,86 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "mv: cannot move 'foo' to 'bar/foo': No such file or directory",
+   "script": "mv foo bar/foo",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "mv: cannot move 'foo' to 'bar/': No such file or directory",
+   "script": "mv foo bar/",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "mv foo bar/",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "mv: permission denied",
+   "script": "mv foo bar/foo",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p bar && mv foo bar/foo"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "mv: cannot move 'foo' to 'bar/foo': No such file or directory",
+   "script": "mv foo bar/foo",
+   "test": "test_get_new_command[command0-mkdir -p bar && mv foo bar/foo]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p bar && mv foo bar/"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "mv: cannot move 'foo' to 'bar/': No such file or directory",
+   "script": "mv foo bar/",
+   "test": "test_get_new_command[command1-mkdir -p bar && mv foo bar/]"
+  }
+ ],
+ "rule": "no_such_file",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script",
+    "target"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: not removing 'foo' recursively without -r",
+   "script": "git rm foo",
+   "test": "test_match[git rm foo-foo]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script",
+    "target"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: not removing 'foo bar' recursively without -r",
+   "script": "git rm foo bar",
+   "test": "test_match[git rm foo bar-foo bar]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git rm foo",
+   "test": "test_not_match[git rm foo]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git rm foo bar",
+   "test": "test_not_match[git rm foo bar]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git rm -r foo"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script",
+    "target"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: not removing 'foo' recursively without -r",
+   "script": "git rm foo",
+   "test": "test_get_new_command[git rm foo-foo-git rm -r foo]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git rm -r foo bar"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script",
+    "target"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: not removing 'foo bar' recursively without -r",
+   "script": "git rm foo bar",
+   "test": "test_get_new_command[git rm foo bar-foo bar-git rm -r foo bar]"
+  }
+ ],
+ "rule": "git_rm_recursive",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

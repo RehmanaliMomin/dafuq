@@ -1,0 +1,224 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "get_all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.wrong_hyphen_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "apt",
+       "apt-get",
+       "ls",
+       "pwd"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "git-log",
+   "test": "test_match[git-log]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "get_all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.wrong_hyphen_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "apt",
+       "apt-get",
+       "ls",
+       "pwd"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "apt-install python",
+   "test": "test_match[apt-install python]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "get_all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.wrong_hyphen_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "apt",
+       "apt-get",
+       "ls",
+       "pwd"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "ls -la",
+   "test": "test_not_match[ls -la]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "get_all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.wrong_hyphen_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "apt",
+       "apt-get",
+       "ls",
+       "pwd"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "git2-make",
+   "test": "test_not_match[git2-make]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "get_all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.wrong_hyphen_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "apt",
+       "apt-get",
+       "ls",
+       "pwd"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "apt-get install python",
+   "test": "test_not_match[apt-get install python]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git log"
+   },
+   "fixtures": [
+    "get_all_executables",
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.wrong_hyphen_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "apt",
+       "apt-get",
+       "ls",
+       "pwd"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "git-log",
+   "test": "test_get_new_command[git-log-git log]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "apt install python"
+   },
+   "fixtures": [
+    "get_all_executables",
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.wrong_hyphen_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "apt",
+       "apt-get",
+       "ls",
+       "pwd"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "apt-install python",
+   "test": "test_get_new_command[apt-install python-apt install python]"
+  }
+ ],
+ "rule": "wrong_hyphen_before_subcommand",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

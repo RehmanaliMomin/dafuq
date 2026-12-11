@@ -1,0 +1,1630 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "Popen",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pyenv_cmd",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.omnienv_no_such_command.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__mock__": true,
+         "children": {
+          "readlines": {
+           "__mock__": true,
+           "return_value": [
+            {
+             "__repr__": "b'--version'"
+            },
+            {
+             "__repr__": "b'activate'"
+            },
+            {
+             "__repr__": "b'commands'"
+            },
+            {
+             "__repr__": "b'completions'"
+            },
+            {
+             "__repr__": "b'deactivate'"
+            },
+            {
+             "__repr__": "b'exec_'"
+            },
+            {
+             "__repr__": "b'global'"
+            },
+            {
+             "__repr__": "b'help'"
+            },
+            {
+             "__repr__": "b'hooks'"
+            },
+            {
+             "__repr__": "b'init'"
+            },
+            {
+             "__repr__": "b'install'"
+            },
+            {
+             "__repr__": "b'local'"
+            },
+            {
+             "__repr__": "b'prefix_'"
+            },
+            {
+             "__repr__": "b'realpath.dylib'"
+            },
+            {
+             "__repr__": "b'rehash'"
+            },
+            {
+             "__repr__": "b'root'"
+            },
+            {
+             "__repr__": "b'shell'"
+            },
+            {
+             "__repr__": "b'shims'"
+            },
+            {
+             "__repr__": "b'uninstall'"
+            },
+            {
+             "__repr__": "b'version_'"
+            },
+            {
+             "__repr__": "b'version-file'"
+            },
+            {
+             "__repr__": "b'version-file-read'"
+            },
+            {
+             "__repr__": "b'version-file-write'"
+            },
+            {
+             "__repr__": "b'version-name_'"
+            },
+            {
+             "__repr__": "b'version-origin'"
+            },
+            {
+             "__repr__": "b'versions'"
+            },
+            {
+             "__repr__": "b'virtualenv'"
+            },
+            {
+             "__repr__": "b'virtualenv-delete_'"
+            },
+            {
+             "__repr__": "b'virtualenv-init'"
+            },
+            {
+             "__repr__": "b'virtualenv-prefix'"
+            },
+            {
+             "__repr__": "b'virtualenvs_'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper_lazy'"
+            },
+            {
+             "__repr__": "b'whence'"
+            },
+            {
+             "__repr__": "b'which_'"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "pyenv: no such command `globe'",
+   "script": "pyenv globe",
+   "test": "test_match[pyenv globe-globe]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "Popen",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pyenv_cmd",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.omnienv_no_such_command.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__mock__": true,
+         "children": {
+          "readlines": {
+           "__mock__": true,
+           "return_value": [
+            {
+             "__repr__": "b'--version'"
+            },
+            {
+             "__repr__": "b'activate'"
+            },
+            {
+             "__repr__": "b'commands'"
+            },
+            {
+             "__repr__": "b'completions'"
+            },
+            {
+             "__repr__": "b'deactivate'"
+            },
+            {
+             "__repr__": "b'exec_'"
+            },
+            {
+             "__repr__": "b'global'"
+            },
+            {
+             "__repr__": "b'help'"
+            },
+            {
+             "__repr__": "b'hooks'"
+            },
+            {
+             "__repr__": "b'init'"
+            },
+            {
+             "__repr__": "b'install'"
+            },
+            {
+             "__repr__": "b'local'"
+            },
+            {
+             "__repr__": "b'prefix_'"
+            },
+            {
+             "__repr__": "b'realpath.dylib'"
+            },
+            {
+             "__repr__": "b'rehash'"
+            },
+            {
+             "__repr__": "b'root'"
+            },
+            {
+             "__repr__": "b'shell'"
+            },
+            {
+             "__repr__": "b'shims'"
+            },
+            {
+             "__repr__": "b'uninstall'"
+            },
+            {
+             "__repr__": "b'version_'"
+            },
+            {
+             "__repr__": "b'version-file'"
+            },
+            {
+             "__repr__": "b'version-file-read'"
+            },
+            {
+             "__repr__": "b'version-file-write'"
+            },
+            {
+             "__repr__": "b'version-name_'"
+            },
+            {
+             "__repr__": "b'version-origin'"
+            },
+            {
+             "__repr__": "b'versions'"
+            },
+            {
+             "__repr__": "b'virtualenv'"
+            },
+            {
+             "__repr__": "b'virtualenv-delete_'"
+            },
+            {
+             "__repr__": "b'virtualenv-init'"
+            },
+            {
+             "__repr__": "b'virtualenv-prefix'"
+            },
+            {
+             "__repr__": "b'virtualenvs_'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper_lazy'"
+            },
+            {
+             "__repr__": "b'whence'"
+            },
+            {
+             "__repr__": "b'which_'"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "pyenv: no such command `intall'",
+   "script": "pyenv intall 3.8.0",
+   "test": "test_match[pyenv intall 3.8.0-intall]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "Popen",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pyenv_cmd",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.omnienv_no_such_command.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__mock__": true,
+         "children": {
+          "readlines": {
+           "__mock__": true,
+           "return_value": [
+            {
+             "__repr__": "b'--version'"
+            },
+            {
+             "__repr__": "b'activate'"
+            },
+            {
+             "__repr__": "b'commands'"
+            },
+            {
+             "__repr__": "b'completions'"
+            },
+            {
+             "__repr__": "b'deactivate'"
+            },
+            {
+             "__repr__": "b'exec_'"
+            },
+            {
+             "__repr__": "b'global'"
+            },
+            {
+             "__repr__": "b'help'"
+            },
+            {
+             "__repr__": "b'hooks'"
+            },
+            {
+             "__repr__": "b'init'"
+            },
+            {
+             "__repr__": "b'install'"
+            },
+            {
+             "__repr__": "b'local'"
+            },
+            {
+             "__repr__": "b'prefix_'"
+            },
+            {
+             "__repr__": "b'realpath.dylib'"
+            },
+            {
+             "__repr__": "b'rehash'"
+            },
+            {
+             "__repr__": "b'root'"
+            },
+            {
+             "__repr__": "b'shell'"
+            },
+            {
+             "__repr__": "b'shims'"
+            },
+            {
+             "__repr__": "b'uninstall'"
+            },
+            {
+             "__repr__": "b'version_'"
+            },
+            {
+             "__repr__": "b'version-file'"
+            },
+            {
+             "__repr__": "b'version-file-read'"
+            },
+            {
+             "__repr__": "b'version-file-write'"
+            },
+            {
+             "__repr__": "b'version-name_'"
+            },
+            {
+             "__repr__": "b'version-origin'"
+            },
+            {
+             "__repr__": "b'versions'"
+            },
+            {
+             "__repr__": "b'virtualenv'"
+            },
+            {
+             "__repr__": "b'virtualenv-delete_'"
+            },
+            {
+             "__repr__": "b'virtualenv-init'"
+            },
+            {
+             "__repr__": "b'virtualenv-prefix'"
+            },
+            {
+             "__repr__": "b'virtualenvs_'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper_lazy'"
+            },
+            {
+             "__repr__": "b'whence'"
+            },
+            {
+             "__repr__": "b'which_'"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "pyenv: no such command `list'",
+   "script": "pyenv list",
+   "test": "test_match[pyenv list-list]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "Popen",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.omnienv_no_such_command.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__mock__": true,
+         "children": {
+          "readlines": {
+           "__mock__": true,
+           "return_value": [
+            {
+             "__repr__": "b'--version'"
+            },
+            {
+             "__repr__": "b'activate'"
+            },
+            {
+             "__repr__": "b'commands'"
+            },
+            {
+             "__repr__": "b'completions'"
+            },
+            {
+             "__repr__": "b'deactivate'"
+            },
+            {
+             "__repr__": "b'exec_'"
+            },
+            {
+             "__repr__": "b'global'"
+            },
+            {
+             "__repr__": "b'help'"
+            },
+            {
+             "__repr__": "b'hooks'"
+            },
+            {
+             "__repr__": "b'init'"
+            },
+            {
+             "__repr__": "b'install'"
+            },
+            {
+             "__repr__": "b'local'"
+            },
+            {
+             "__repr__": "b'prefix_'"
+            },
+            {
+             "__repr__": "b'realpath.dylib'"
+            },
+            {
+             "__repr__": "b'rehash'"
+            },
+            {
+             "__repr__": "b'root'"
+            },
+            {
+             "__repr__": "b'shell'"
+            },
+            {
+             "__repr__": "b'shims'"
+            },
+            {
+             "__repr__": "b'uninstall'"
+            },
+            {
+             "__repr__": "b'version_'"
+            },
+            {
+             "__repr__": "b'version-file'"
+            },
+            {
+             "__repr__": "b'version-file-read'"
+            },
+            {
+             "__repr__": "b'version-file-write'"
+            },
+            {
+             "__repr__": "b'version-name_'"
+            },
+            {
+             "__repr__": "b'version-origin'"
+            },
+            {
+             "__repr__": "b'versions'"
+            },
+            {
+             "__repr__": "b'virtualenv'"
+            },
+            {
+             "__repr__": "b'virtualenv-delete_'"
+            },
+            {
+             "__repr__": "b'virtualenv-init'"
+            },
+            {
+             "__repr__": "b'virtualenv-prefix'"
+            },
+            {
+             "__repr__": "b'virtualenvs_'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper_lazy'"
+            },
+            {
+             "__repr__": "b'whence'"
+            },
+            {
+             "__repr__": "b'which_'"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "goenv: no such command 'list'",
+   "script": "goenv list",
+   "test": "test_match_goenv_output_quote"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "Popen",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.omnienv_no_such_command.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__mock__": true,
+         "children": {
+          "readlines": {
+           "__mock__": true,
+           "return_value": [
+            {
+             "__repr__": "b'--version'"
+            },
+            {
+             "__repr__": "b'activate'"
+            },
+            {
+             "__repr__": "b'commands'"
+            },
+            {
+             "__repr__": "b'completions'"
+            },
+            {
+             "__repr__": "b'deactivate'"
+            },
+            {
+             "__repr__": "b'exec_'"
+            },
+            {
+             "__repr__": "b'global'"
+            },
+            {
+             "__repr__": "b'help'"
+            },
+            {
+             "__repr__": "b'hooks'"
+            },
+            {
+             "__repr__": "b'init'"
+            },
+            {
+             "__repr__": "b'install'"
+            },
+            {
+             "__repr__": "b'local'"
+            },
+            {
+             "__repr__": "b'prefix_'"
+            },
+            {
+             "__repr__": "b'realpath.dylib'"
+            },
+            {
+             "__repr__": "b'rehash'"
+            },
+            {
+             "__repr__": "b'root'"
+            },
+            {
+             "__repr__": "b'shell'"
+            },
+            {
+             "__repr__": "b'shims'"
+            },
+            {
+             "__repr__": "b'uninstall'"
+            },
+            {
+             "__repr__": "b'version_'"
+            },
+            {
+             "__repr__": "b'version-file'"
+            },
+            {
+             "__repr__": "b'version-file-read'"
+            },
+            {
+             "__repr__": "b'version-file-write'"
+            },
+            {
+             "__repr__": "b'version-name_'"
+            },
+            {
+             "__repr__": "b'version-origin'"
+            },
+            {
+             "__repr__": "b'versions'"
+            },
+            {
+             "__repr__": "b'virtualenv'"
+            },
+            {
+             "__repr__": "b'virtualenv-delete_'"
+            },
+            {
+             "__repr__": "b'virtualenv-init'"
+            },
+            {
+             "__repr__": "b'virtualenv-prefix'"
+            },
+            {
+             "__repr__": "b'virtualenvs_'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper_lazy'"
+            },
+            {
+             "__repr__": "b'whence'"
+            },
+            {
+             "__repr__": "b'which_'"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "system",
+   "script": "pyenv global",
+   "test": "test_not_match[pyenv global-system]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "Popen",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.omnienv_no_such_command.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__mock__": true,
+         "children": {
+          "readlines": {
+           "__mock__": true,
+           "return_value": [
+            {
+             "__repr__": "b'--version'"
+            },
+            {
+             "__repr__": "b'activate'"
+            },
+            {
+             "__repr__": "b'commands'"
+            },
+            {
+             "__repr__": "b'completions'"
+            },
+            {
+             "__repr__": "b'deactivate'"
+            },
+            {
+             "__repr__": "b'exec_'"
+            },
+            {
+             "__repr__": "b'global'"
+            },
+            {
+             "__repr__": "b'help'"
+            },
+            {
+             "__repr__": "b'hooks'"
+            },
+            {
+             "__repr__": "b'init'"
+            },
+            {
+             "__repr__": "b'install'"
+            },
+            {
+             "__repr__": "b'local'"
+            },
+            {
+             "__repr__": "b'prefix_'"
+            },
+            {
+             "__repr__": "b'realpath.dylib'"
+            },
+            {
+             "__repr__": "b'rehash'"
+            },
+            {
+             "__repr__": "b'root'"
+            },
+            {
+             "__repr__": "b'shell'"
+            },
+            {
+             "__repr__": "b'shims'"
+            },
+            {
+             "__repr__": "b'uninstall'"
+            },
+            {
+             "__repr__": "b'version_'"
+            },
+            {
+             "__repr__": "b'version-file'"
+            },
+            {
+             "__repr__": "b'version-file-read'"
+            },
+            {
+             "__repr__": "b'version-file-write'"
+            },
+            {
+             "__repr__": "b'version-name_'"
+            },
+            {
+             "__repr__": "b'version-origin'"
+            },
+            {
+             "__repr__": "b'versions'"
+            },
+            {
+             "__repr__": "b'virtualenv'"
+            },
+            {
+             "__repr__": "b'virtualenv-delete_'"
+            },
+            {
+             "__repr__": "b'virtualenv-init'"
+            },
+            {
+             "__repr__": "b'virtualenv-prefix'"
+            },
+            {
+             "__repr__": "b'virtualenvs_'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper_lazy'"
+            },
+            {
+             "__repr__": "b'whence'"
+            },
+            {
+             "__repr__": "b'which_'"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "  3.7.0\n  3.7.1\n* 3.7.2\n",
+   "script": "pyenv versions",
+   "test": "test_not_match[pyenv versions-  3.7.0\\n  3.7.1\\n* 3.7.2\\n]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "Popen",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.omnienv_no_such_command.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__mock__": true,
+         "children": {
+          "readlines": {
+           "__mock__": true,
+           "return_value": [
+            {
+             "__repr__": "b'--version'"
+            },
+            {
+             "__repr__": "b'activate'"
+            },
+            {
+             "__repr__": "b'commands'"
+            },
+            {
+             "__repr__": "b'completions'"
+            },
+            {
+             "__repr__": "b'deactivate'"
+            },
+            {
+             "__repr__": "b'exec_'"
+            },
+            {
+             "__repr__": "b'global'"
+            },
+            {
+             "__repr__": "b'help'"
+            },
+            {
+             "__repr__": "b'hooks'"
+            },
+            {
+             "__repr__": "b'init'"
+            },
+            {
+             "__repr__": "b'install'"
+            },
+            {
+             "__repr__": "b'local'"
+            },
+            {
+             "__repr__": "b'prefix_'"
+            },
+            {
+             "__repr__": "b'realpath.dylib'"
+            },
+            {
+             "__repr__": "b'rehash'"
+            },
+            {
+             "__repr__": "b'root'"
+            },
+            {
+             "__repr__": "b'shell'"
+            },
+            {
+             "__repr__": "b'shims'"
+            },
+            {
+             "__repr__": "b'uninstall'"
+            },
+            {
+             "__repr__": "b'version_'"
+            },
+            {
+             "__repr__": "b'version-file'"
+            },
+            {
+             "__repr__": "b'version-file-read'"
+            },
+            {
+             "__repr__": "b'version-file-write'"
+            },
+            {
+             "__repr__": "b'version-name_'"
+            },
+            {
+             "__repr__": "b'version-origin'"
+            },
+            {
+             "__repr__": "b'versions'"
+            },
+            {
+             "__repr__": "b'virtualenv'"
+            },
+            {
+             "__repr__": "b'virtualenv-delete_'"
+            },
+            {
+             "__repr__": "b'virtualenv-init'"
+            },
+            {
+             "__repr__": "b'virtualenv-prefix'"
+            },
+            {
+             "__repr__": "b'virtualenvs_'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper_lazy'"
+            },
+            {
+             "__repr__": "b'whence'"
+            },
+            {
+             "__repr__": "b'which_'"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "  3.7.0\n  3.7.1\n  3.7.2\n",
+   "script": "pyenv install --list",
+   "test": "test_not_match[pyenv install --list-  3.7.0\\n  3.7.1\\n  3.7.2\\n]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "pyenv global",
+     "pyenv local",
+     "pyenv virtualenv"
+    ]
+   },
+   "fixtures": [
+    "Popen",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pyenv_cmd",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.omnienv_no_such_command.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__mock__": true,
+         "children": {
+          "readlines": {
+           "__mock__": true,
+           "return_value": [
+            {
+             "__repr__": "b'--version'"
+            },
+            {
+             "__repr__": "b'activate'"
+            },
+            {
+             "__repr__": "b'commands'"
+            },
+            {
+             "__repr__": "b'completions'"
+            },
+            {
+             "__repr__": "b'deactivate'"
+            },
+            {
+             "__repr__": "b'exec_'"
+            },
+            {
+             "__repr__": "b'global'"
+            },
+            {
+             "__repr__": "b'help'"
+            },
+            {
+             "__repr__": "b'hooks'"
+            },
+            {
+             "__repr__": "b'init'"
+            },
+            {
+             "__repr__": "b'install'"
+            },
+            {
+             "__repr__": "b'local'"
+            },
+            {
+             "__repr__": "b'prefix_'"
+            },
+            {
+             "__repr__": "b'realpath.dylib'"
+            },
+            {
+             "__repr__": "b'rehash'"
+            },
+            {
+             "__repr__": "b'root'"
+            },
+            {
+             "__repr__": "b'shell'"
+            },
+            {
+             "__repr__": "b'shims'"
+            },
+            {
+             "__repr__": "b'uninstall'"
+            },
+            {
+             "__repr__": "b'version_'"
+            },
+            {
+             "__repr__": "b'version-file'"
+            },
+            {
+             "__repr__": "b'version-file-read'"
+            },
+            {
+             "__repr__": "b'version-file-write'"
+            },
+            {
+             "__repr__": "b'version-name_'"
+            },
+            {
+             "__repr__": "b'version-origin'"
+            },
+            {
+             "__repr__": "b'versions'"
+            },
+            {
+             "__repr__": "b'virtualenv'"
+            },
+            {
+             "__repr__": "b'virtualenv-delete_'"
+            },
+            {
+             "__repr__": "b'virtualenv-init'"
+            },
+            {
+             "__repr__": "b'virtualenv-prefix'"
+            },
+            {
+             "__repr__": "b'virtualenvs_'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper_lazy'"
+            },
+            {
+             "__repr__": "b'whence'"
+            },
+            {
+             "__repr__": "b'which_'"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "pyenv: no such command `globe'",
+   "script": "pyenv globe",
+   "test": "test_get_new_command[pyenv globe-globe-pyenv global]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "pyenv install 3.8.0",
+     "pyenv uninstall 3.8.0",
+     "pyenv init 3.8.0"
+    ]
+   },
+   "fixtures": [
+    "Popen",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pyenv_cmd",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.omnienv_no_such_command.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__mock__": true,
+         "children": {
+          "readlines": {
+           "__mock__": true,
+           "return_value": [
+            {
+             "__repr__": "b'--version'"
+            },
+            {
+             "__repr__": "b'activate'"
+            },
+            {
+             "__repr__": "b'commands'"
+            },
+            {
+             "__repr__": "b'completions'"
+            },
+            {
+             "__repr__": "b'deactivate'"
+            },
+            {
+             "__repr__": "b'exec_'"
+            },
+            {
+             "__repr__": "b'global'"
+            },
+            {
+             "__repr__": "b'help'"
+            },
+            {
+             "__repr__": "b'hooks'"
+            },
+            {
+             "__repr__": "b'init'"
+            },
+            {
+             "__repr__": "b'install'"
+            },
+            {
+             "__repr__": "b'local'"
+            },
+            {
+             "__repr__": "b'prefix_'"
+            },
+            {
+             "__repr__": "b'realpath.dylib'"
+            },
+            {
+             "__repr__": "b'rehash'"
+            },
+            {
+             "__repr__": "b'root'"
+            },
+            {
+             "__repr__": "b'shell'"
+            },
+            {
+             "__repr__": "b'shims'"
+            },
+            {
+             "__repr__": "b'uninstall'"
+            },
+            {
+             "__repr__": "b'version_'"
+            },
+            {
+             "__repr__": "b'version-file'"
+            },
+            {
+             "__repr__": "b'version-file-read'"
+            },
+            {
+             "__repr__": "b'version-file-write'"
+            },
+            {
+             "__repr__": "b'version-name_'"
+            },
+            {
+             "__repr__": "b'version-origin'"
+            },
+            {
+             "__repr__": "b'versions'"
+            },
+            {
+             "__repr__": "b'virtualenv'"
+            },
+            {
+             "__repr__": "b'virtualenv-delete_'"
+            },
+            {
+             "__repr__": "b'virtualenv-init'"
+            },
+            {
+             "__repr__": "b'virtualenv-prefix'"
+            },
+            {
+             "__repr__": "b'virtualenvs_'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper_lazy'"
+            },
+            {
+             "__repr__": "b'whence'"
+            },
+            {
+             "__repr__": "b'which_'"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "pyenv: no such command `intall'",
+   "script": "pyenv intall 3.8.0",
+   "test": "test_get_new_command[pyenv intall 3.8.0-intall-pyenv install 3.8.0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "pyenv versions",
+     "pyenv install --list",
+     "pyenv install",
+     "pyenv init",
+     "pyenv uninstall"
+    ]
+   },
+   "fixtures": [
+    "Popen",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pyenv_cmd",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.omnienv_no_such_command.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__mock__": true,
+         "children": {
+          "readlines": {
+           "__mock__": true,
+           "return_value": [
+            {
+             "__repr__": "b'--version'"
+            },
+            {
+             "__repr__": "b'activate'"
+            },
+            {
+             "__repr__": "b'commands'"
+            },
+            {
+             "__repr__": "b'completions'"
+            },
+            {
+             "__repr__": "b'deactivate'"
+            },
+            {
+             "__repr__": "b'exec_'"
+            },
+            {
+             "__repr__": "b'global'"
+            },
+            {
+             "__repr__": "b'help'"
+            },
+            {
+             "__repr__": "b'hooks'"
+            },
+            {
+             "__repr__": "b'init'"
+            },
+            {
+             "__repr__": "b'install'"
+            },
+            {
+             "__repr__": "b'local'"
+            },
+            {
+             "__repr__": "b'prefix_'"
+            },
+            {
+             "__repr__": "b'realpath.dylib'"
+            },
+            {
+             "__repr__": "b'rehash'"
+            },
+            {
+             "__repr__": "b'root'"
+            },
+            {
+             "__repr__": "b'shell'"
+            },
+            {
+             "__repr__": "b'shims'"
+            },
+            {
+             "__repr__": "b'uninstall'"
+            },
+            {
+             "__repr__": "b'version_'"
+            },
+            {
+             "__repr__": "b'version-file'"
+            },
+            {
+             "__repr__": "b'version-file-read'"
+            },
+            {
+             "__repr__": "b'version-file-write'"
+            },
+            {
+             "__repr__": "b'version-name_'"
+            },
+            {
+             "__repr__": "b'version-origin'"
+            },
+            {
+             "__repr__": "b'versions'"
+            },
+            {
+             "__repr__": "b'virtualenv'"
+            },
+            {
+             "__repr__": "b'virtualenv-delete_'"
+            },
+            {
+             "__repr__": "b'virtualenv-init'"
+            },
+            {
+             "__repr__": "b'virtualenv-prefix'"
+            },
+            {
+             "__repr__": "b'virtualenvs_'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper_lazy'"
+            },
+            {
+             "__repr__": "b'whence'"
+            },
+            {
+             "__repr__": "b'which_'"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "pyenv: no such command `list'",
+   "script": "pyenv list",
+   "test": "test_get_new_command[pyenv list-list-pyenv install --list]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "pyenv uninstall 3.8.0",
+     "pyenv root 3.8.0",
+     "pyenv deactivate 3.8.0",
+     "pyenv exec_ 3.8.0"
+    ]
+   },
+   "fixtures": [
+    "Popen",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pyenv_cmd",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.omnienv_no_such_command.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__mock__": true,
+         "children": {
+          "readlines": {
+           "__mock__": true,
+           "return_value": [
+            {
+             "__repr__": "b'--version'"
+            },
+            {
+             "__repr__": "b'activate'"
+            },
+            {
+             "__repr__": "b'commands'"
+            },
+            {
+             "__repr__": "b'completions'"
+            },
+            {
+             "__repr__": "b'deactivate'"
+            },
+            {
+             "__repr__": "b'exec_'"
+            },
+            {
+             "__repr__": "b'global'"
+            },
+            {
+             "__repr__": "b'help'"
+            },
+            {
+             "__repr__": "b'hooks'"
+            },
+            {
+             "__repr__": "b'init'"
+            },
+            {
+             "__repr__": "b'install'"
+            },
+            {
+             "__repr__": "b'local'"
+            },
+            {
+             "__repr__": "b'prefix_'"
+            },
+            {
+             "__repr__": "b'realpath.dylib'"
+            },
+            {
+             "__repr__": "b'rehash'"
+            },
+            {
+             "__repr__": "b'root'"
+            },
+            {
+             "__repr__": "b'shell'"
+            },
+            {
+             "__repr__": "b'shims'"
+            },
+            {
+             "__repr__": "b'uninstall'"
+            },
+            {
+             "__repr__": "b'version_'"
+            },
+            {
+             "__repr__": "b'version-file'"
+            },
+            {
+             "__repr__": "b'version-file-read'"
+            },
+            {
+             "__repr__": "b'version-file-write'"
+            },
+            {
+             "__repr__": "b'version-name_'"
+            },
+            {
+             "__repr__": "b'version-origin'"
+            },
+            {
+             "__repr__": "b'versions'"
+            },
+            {
+             "__repr__": "b'virtualenv'"
+            },
+            {
+             "__repr__": "b'virtualenv-delete_'"
+            },
+            {
+             "__repr__": "b'virtualenv-init'"
+            },
+            {
+             "__repr__": "b'virtualenv-prefix'"
+            },
+            {
+             "__repr__": "b'virtualenvs_'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper'"
+            },
+            {
+             "__repr__": "b'virtualenvwrapper_lazy'"
+            },
+            {
+             "__repr__": "b'whence'"
+            },
+            {
+             "__repr__": "b'which_'"
+            }
+           ]
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "pyenv: no such command `remove'",
+   "script": "pyenv remove 3.8.0",
+   "test": "test_get_new_command[pyenv remove 3.8.0-remove-pyenv uninstall 3.8.0]"
+  }
+ ],
+ "rule": "omnienv_no_such_command",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

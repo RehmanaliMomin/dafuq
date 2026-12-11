@@ -1,0 +1,98 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Error: you're not authenticated or your session has expired.",
+   "script": "tsuru app-shell",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "You're not authenticated or your session has expired. Please use \"login\" command for authentication.",
+   "script": "tsuru app-log -f",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tsuru",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Error: unauthorized",
+   "script": "tsuru app-restart",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Error: unparseable data",
+   "script": "tsuru app-log -f",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "tsuru login && tsuru app-shell"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Error: you're not authenticated or your session has expired.",
+   "script": "tsuru app-shell",
+   "test": "test_get_new_command[command0-tsuru login && tsuru app-shell]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "tsuru login && tsuru app-log -f"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "You're not authenticated or your session has expired. Please use \"login\" command for authentication.",
+   "script": "tsuru app-log -f",
+   "test": "test_get_new_command[command1-tsuru login && tsuru app-log -f]"
+  }
+ ],
+ "rule": "tsuru_login",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

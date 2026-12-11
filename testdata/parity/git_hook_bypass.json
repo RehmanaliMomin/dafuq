@@ -1,0 +1,182 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git am",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git commit",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git commit -m 'foo bar'",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git push",
+   "test": "test_match[command3]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git push -u foo bar",
+   "test": "test_match[command4]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git add foo",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git status",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git diff foo bar",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git am --no-verify"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git am",
+   "test": "test_get_new_command[command0-git am --no-verify]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git commit --no-verify"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git commit",
+   "test": "test_get_new_command[command1-git commit --no-verify]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git commit --no-verify -m 'foo bar'"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git commit -m 'foo bar'",
+   "test": "test_get_new_command[command2-git commit --no-verify -m 'foo bar']"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --no-verify"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git push",
+   "test": "test_get_new_command[command3-git push --no-verify]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --no-verify -p"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git push -p",
+   "test": "test_get_new_command[command4-git push --no-verify -p]"
+  }
+ ],
+ "rule": "git_hook_bypass",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

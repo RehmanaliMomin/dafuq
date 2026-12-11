@@ -1,0 +1,144 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: pathspec 'main' did not match any file(s) known to git",
+   "script": "git checkout main",
+   "test": "test_match[git checkout main-main]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: pathspec 'master' did not match any file(s) known to git",
+   "script": "git checkout master",
+   "test": "test_match[git checkout master-master]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: pathspec 'main' did not match any file(s) known to git",
+   "script": "git show main",
+   "test": "test_match[git show main-main]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git checkout master",
+   "test": "test_not_match[git checkout master-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git checkout main",
+   "test": "test_not_match[git checkout main-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: pathspec 'wibble' did not match any file(s) known to git",
+   "script": "git checkout wibble",
+   "test": "test_not_match[git checkout wibble-wibble]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git checkout master"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: pathspec 'main' did not match any file(s) known to git",
+   "script": "git checkout main",
+   "test": "test_get_new_command[git checkout main-main-git checkout master]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git checkout main"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: pathspec 'master' did not match any file(s) known to git",
+   "script": "git checkout master",
+   "test": "test_get_new_command[git checkout master-master-git checkout main]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git checkout wibble"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: pathspec 'wibble' did not match any file(s) known to git",
+   "script": "git checkout wibble",
+   "test": "test_get_new_command[git checkout wibble-wibble-git checkout wibble]"
+  }
+ ],
+ "rule": "git_main_master",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

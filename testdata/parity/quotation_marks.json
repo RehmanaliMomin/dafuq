@@ -1,0 +1,90 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git commit -m 'My Message\"",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git commit -am \"Mismatched Quotation Marks'",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "echo \"hello'",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git commit -m \"My Message\""
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git commit -m 'My Message\"",
+   "test": "test_get_new_command[command0-git commit -m \"My Message\"]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git commit -am \"Mismatched Quotation Marks\""
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git commit -am \"Mismatched Quotation Marks'",
+   "test": "test_get_new_command[command1-git commit -am \"Mismatched Quotation Marks\"]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "echo \"hello\""
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "echo \"hello'",
+   "test": "test_get_new_command[command2-echo \"hello\"]"
+  }
+ ],
+ "rule": "quotation_marks",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

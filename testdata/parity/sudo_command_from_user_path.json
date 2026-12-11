@@ -1,0 +1,192 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.sudo_command_from_user_path.which",
+     "value": {
+      "__mock__": true,
+      "return_value": "/usr/bin/app"
+     }
+    }
+   ],
+   "output": "sudo: npm: command not found",
+   "script": "sudo npm install -g react-native-cli",
+   "test": "test_match[sudo npm install -g react-native-cli-sudo: npm: command not found]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.sudo_command_from_user_path.which",
+     "value": {
+      "__mock__": true,
+      "return_value": "/usr/bin/app"
+     }
+    }
+   ],
+   "output": "sudo: appcfg: command not found",
+   "script": "sudo -u app appcfg update .",
+   "test": "test_match[sudo -u app appcfg update .-sudo: appcfg: command not found]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script",
+    "which",
+    "which_result"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.sudo_command_from_user_path.which",
+     "value": {
+      "__mock__": true,
+      "return_value": "/usr/bin/npm"
+     }
+    }
+   ],
+   "output": "sudo: npm: command not found",
+   "script": "npm --version",
+   "test": "test_not_match[npm --version-sudo: npm: command not found-/usr/bin/npm]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script",
+    "which",
+    "which_result"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.sudo_command_from_user_path.which",
+     "value": {
+      "__mock__": true,
+      "return_value": "/usr/bin/npm"
+     }
+    }
+   ],
+   "output": "",
+   "script": "sudo npm --version",
+   "test": "test_not_match[sudo npm --version--/usr/bin/npm]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script",
+    "which",
+    "which_result"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.sudo_command_from_user_path.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "sudo: npm: command not found",
+   "script": "sudo npm --version",
+   "test": "test_not_match[sudo npm --version-sudo: npm: command not found-None]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo env \"PATH=$PATH\" npm install -g react-native-cli"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "result",
+    "script",
+    "which"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.sudo_command_from_user_path.which",
+     "value": {
+      "__mock__": true,
+      "return_value": "/usr/bin/app"
+     }
+    }
+   ],
+   "output": "sudo: npm: command not found",
+   "script": "sudo npm install -g react-native-cli",
+   "test": "test_get_new_command[sudo npm install -g react-native-cli-sudo: npm: command not found-sudo env \"PATH=$PATH\" npm install -g react-native-cli]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo -u app env \"PATH=$PATH\" appcfg update ."
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "result",
+    "script",
+    "which"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.sudo_command_from_user_path.which",
+     "value": {
+      "__mock__": true,
+      "return_value": "/usr/bin/app"
+     }
+    }
+   ],
+   "output": "sudo: appcfg: command not found",
+   "script": "sudo -u app appcfg update .",
+   "test": "test_get_new_command[sudo -u app appcfg update .-sudo: appcfg: command not found-sudo -u app env \"PATH=$PATH\" appcfg update .]"
+  }
+ ],
+ "rule": "sudo_command_from_user_path",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,220 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "actual_scm",
+    "get_actual_scm_mock",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.scm_correction._get_actual_scm",
+     "value": {
+      "__mock__": true,
+      "return_value": "hg"
+     }
+    }
+   ],
+   "output": "fatal: Not a git repository (or any of the parent directories): .git",
+   "script": "git log",
+   "test": "test_match[git log-fatal: Not a git repository (or any of the parent directories): .git-hg]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "actual_scm",
+    "get_actual_scm_mock",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.scm_correction._get_actual_scm",
+     "value": {
+      "__mock__": true,
+      "return_value": "git"
+     }
+    }
+   ],
+   "output": "abort: no repository found in '/home/nvbn/exp/thefuck' (.hg not found)!",
+   "script": "hg log",
+   "test": "test_match[hg log-abort: no repository found in '/home/nvbn/exp/thefuck' (.hg not found)!-git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "actual_scm",
+    "get_actual_scm_mock",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.scm_correction._get_actual_scm",
+     "value": {
+      "__mock__": true,
+      "return_value": "hg"
+     }
+    }
+   ],
+   "output": "",
+   "script": "git log",
+   "test": "test_not_match[git log--hg]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "actual_scm",
+    "get_actual_scm_mock",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.scm_correction._get_actual_scm",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "fatal: Not a git repository (or any of the parent directories): .git",
+   "script": "git log",
+   "test": "test_not_match[git log-fatal: Not a git repository (or any of the parent directories): .git-None]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "actual_scm",
+    "get_actual_scm_mock",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.scm_correction._get_actual_scm",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "abort: no repository found in '/home/nvbn/exp/thefuck' (.hg not found)!",
+   "script": "hg log",
+   "test": "test_not_match[hg log-abort: no repository found in '/home/nvbn/exp/thefuck' (.hg not found)!-None]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "actual_scm",
+    "get_actual_scm_mock",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.scm_correction._get_actual_scm",
+     "value": {
+      "__mock__": true,
+      "return_value": "git"
+     }
+    }
+   ],
+   "output": "abort: no repository found in '/home/nvbn/exp/thefuck' (.hg not found)!",
+   "script": "not-scm log",
+   "test": "test_not_match[not-scm log-abort: no repository found in '/home/nvbn/exp/thefuck' (.hg not found)!-git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "hg log"
+   },
+   "fixtures": [
+    "actual_scm",
+    "get_actual_scm_mock",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.scm_correction._get_actual_scm",
+     "value": {
+      "__mock__": true,
+      "return_value": "hg"
+     }
+    }
+   ],
+   "output": "",
+   "script": "git log",
+   "test": "test_get_new_command[git log-hg-hg log]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git log"
+   },
+   "fixtures": [
+    "actual_scm",
+    "get_actual_scm_mock",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.scm_correction._get_actual_scm",
+     "value": {
+      "__mock__": true,
+      "return_value": "git"
+     }
+    }
+   ],
+   "output": "",
+   "script": "hg log",
+   "test": "test_get_new_command[hg log-git-git log]"
+  }
+ ],
+ "rule": "scm_correction",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

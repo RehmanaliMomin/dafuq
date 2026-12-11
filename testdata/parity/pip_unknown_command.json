@@ -1,0 +1,74 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "broken",
+    "monkeypatch",
+    "pip_unknown_cmd",
+    "pip_unknown_cmd_without_recommend",
+    "suggested"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "ERROR: unknown command \"instatl\" - maybe you meant \"install\"",
+   "script": "pip instatl",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "broken",
+    "monkeypatch",
+    "pip_unknown_cmd",
+    "pip_unknown_cmd_without_recommend",
+    "suggested"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "ERROR: unknown command \"i\"",
+   "script": "pip i",
+   "test": "test_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pip uninstall thefuck"
+   },
+   "fixtures": [
+    "broken",
+    "monkeypatch",
+    "new_cmd",
+    "pip_unknown_cmd",
+    "script",
+    "suggested"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "ERROR: unknown command \"un+install\" - maybe you meant \"uninstall\"",
+   "script": "pip un+install thefuck",
+   "test": "test_get_new_command[pip un+install thefuck-un+install-uninstall-pip uninstall thefuck]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pip install"
+   },
+   "fixtures": [
+    "broken",
+    "monkeypatch",
+    "new_cmd",
+    "pip_unknown_cmd",
+    "script",
+    "suggested"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "ERROR: unknown command \"instatl\" - maybe you meant \"install\"",
+   "script": "pip instatl",
+   "test": "test_get_new_command[pip instatl-instatl-install-pip install]"
+  }
+ ],
+ "rule": "pip_unknown_command",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

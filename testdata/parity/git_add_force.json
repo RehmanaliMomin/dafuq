@@ -1,0 +1,45 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "The following paths are ignored by one of your .gitignore files:\ndist/app.js\ndist/background.js\ndist/options.js\nUse -f if you really want to add them.\n",
+   "script": "git add dist/*.js",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git add dist/*.js",
+   "test": "test_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git add --force dist/*.js"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "The following paths are ignored by one of your .gitignore files:\ndist/app.js\ndist/background.js\ndist/options.js\nUse -f if you really want to add them.\n",
+   "script": "git add dist/*.js",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "git_add_force",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

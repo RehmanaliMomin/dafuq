@@ -1,0 +1,271 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "envs",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.workon_doesnt_exists._get_all_environments",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "thefuck",
+       "code_view"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "workon tehfuck",
+   "test": "test_match[workon tehfuck]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "envs",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.workon_doesnt_exists._get_all_environments",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "thefuck",
+       "code_view"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "workon code-view",
+   "test": "test_match[workon code-view]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "envs",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.workon_doesnt_exists._get_all_environments",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "thefuck",
+       "code_view"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "workon new-env",
+   "test": "test_match[workon new-env]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "envs",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.workon_doesnt_exists._get_all_environments",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "thefuck",
+       "code_view"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "workon thefuck",
+   "test": "test_not_match[workon thefuck]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "envs",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.workon_doesnt_exists._get_all_environments",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "thefuck",
+       "code_view"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "workon code_view",
+   "test": "test_not_match[workon code_view]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "envs",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.workon_doesnt_exists._get_all_environments",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "thefuck",
+       "code_view"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "work on tehfuck",
+   "test": "test_not_match[work on tehfuck]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "workon thefuck",
+     "workon code_view",
+     "mkvirtualenv tehfuck"
+    ]
+   },
+   "fixtures": [
+    "envs",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.workon_doesnt_exists._get_all_environments",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "thefuck",
+       "code_view"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "workon tehfuck",
+   "test": "test_get_new_command[workon tehfuck-workon thefuck]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "workon code_view",
+     "workon thefuck",
+     "mkvirtualenv code-view"
+    ]
+   },
+   "fixtures": [
+    "envs",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.workon_doesnt_exists._get_all_environments",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "thefuck",
+       "code_view"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "workon code-view",
+   "test": "test_get_new_command[workon code-view-workon code_view]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "mkvirtualenv zzzz"
+    ]
+   },
+   "fixtures": [
+    "envs",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.workon_doesnt_exists._get_all_environments",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "thefuck",
+       "code_view"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "workon zzzz",
+   "test": "test_get_new_command[workon zzzz-mkvirtualenv zzzz]"
+  }
+ ],
+ "rule": "workon_doesnt_exists",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

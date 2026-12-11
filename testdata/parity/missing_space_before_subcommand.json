@@ -1,0 +1,322 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.missing_space_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "ls",
+       "npm",
+       "w",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "gitbranch",
+   "test": "test_match[gitbranch]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.missing_space_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "ls",
+       "npm",
+       "w",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "ls-la",
+   "test": "test_match[ls-la]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.missing_space_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "ls",
+       "npm",
+       "w",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "npminstall",
+   "test": "test_match[npminstall]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.missing_space_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "ls",
+       "npm",
+       "w",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "watchls",
+   "test": "test_match[watchls]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.missing_space_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "ls",
+       "npm",
+       "w",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "git branch",
+   "test": "test_not_match[git branch]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.missing_space_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "ls",
+       "npm",
+       "w",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "vimfile",
+   "test": "test_not_match[vimfile]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git branch"
+   },
+   "fixtures": [
+    "all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.missing_space_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "ls",
+       "npm",
+       "w",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "gitbranch",
+   "test": "test_get_new_command[gitbranch-git branch]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ls -la"
+   },
+   "fixtures": [
+    "all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.missing_space_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "ls",
+       "npm",
+       "w",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "ls-la",
+   "test": "test_get_new_command[ls-la-ls -la]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "npm install webpack"
+   },
+   "fixtures": [
+    "all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.missing_space_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "ls",
+       "npm",
+       "w",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "npminstall webpack",
+   "test": "test_get_new_command[npminstall webpack-npm install webpack]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "watch ls"
+   },
+   "fixtures": [
+    "all_executables",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.missing_space_before_subcommand.get_all_executables",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "git",
+       "ls",
+       "npm",
+       "w",
+       "watch"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "watchls",
+   "test": "test_get_new_command[watchls-watch ls]"
+  }
+ ],
+ "rule": "missing_space_before_subcommand",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

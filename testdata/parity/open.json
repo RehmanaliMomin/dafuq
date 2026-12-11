@@ -1,0 +1,167 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "The file foo.com does not exist.\n",
+   "script": "open foo.com",
+   "test": "test_match[open foo.com]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "The file foo.com does not exist.\n",
+   "script": "xdg-open foo.com",
+   "test": "test_match[xdg-open foo.com]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "The file foo.com does not exist.\n",
+   "script": "gnome-open foo.com",
+   "test": "test_match[gnome-open foo.com]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "The file foo.com does not exist.\n",
+   "script": "kde-open foo.com",
+   "test": "test_match[kde-open foo.com]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "The file nonest does not exist.\n",
+   "script": "open nonest",
+   "test": "test_match[open nonest]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "open http://foo.io"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "The file foo.io does not exist.\n",
+   "script": "open foo.io",
+   "test": "test_get_new_command[open foo.io-new_command0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "xdg-open http://foo.io"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "The file foo.io does not exist.\n",
+   "script": "xdg-open foo.io",
+   "test": "test_get_new_command[xdg-open foo.io-new_command1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "gnome-open http://foo.io"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "The file foo.io does not exist.\n",
+   "script": "gnome-open foo.io",
+   "test": "test_get_new_command[gnome-open foo.io-new_command2]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "kde-open http://foo.io"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "The file foo.io does not exist.\n",
+   "script": "kde-open foo.io",
+   "test": "test_get_new_command[kde-open foo.io-new_command3]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "touch nonest && open nonest",
+     "mkdir nonest && open nonest"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "The file nonest does not exist.\n",
+   "script": "open nonest",
+   "test": "test_get_new_command[open nonest-new_command4]"
+  }
+ ],
+ "rule": "open",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

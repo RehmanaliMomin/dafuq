@@ -1,0 +1,276 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: bad flag '-p' used after filename",
+   "script": "git log README.md -p",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: bad flag '-p' used after filename",
+   "script": "git log README.md -p CONTRIBUTING.md",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: bad flag '--name-only' used after filename",
+   "script": "git log -p README.md --name-only",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: option '-p' must come before non-option arguments",
+   "script": "git log README.md -p",
+   "test": "test_match[command3]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: option '-p' must come before non-option arguments",
+   "script": "git log README.md -p CONTRIBUTING.md",
+   "test": "test_match[command4]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: option '--name-only' must come before non-option arguments",
+   "script": "git log -p README.md --name-only",
+   "test": "test_match[command5]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git log README.md",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git log -p README.md",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: bad flag '-p' used after filename",
+   "script": "git log README.md -p",
+   "test": "test_get_new_command[command0-git log -p README.md]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git log -p README.md"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: bad flag '-p' used after filename",
+   "script": "git log README.md -p",
+   "test": "test_get_new_command[command0-git log -p README.md]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: bad flag '-p' used after filename",
+   "script": "git log README.md -p CONTRIBUTING.md",
+   "test": "test_get_new_command[command1-git log -p README.md CONTRIBUTING.md]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git log -p README.md CONTRIBUTING.md"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: bad flag '-p' used after filename",
+   "script": "git log README.md -p CONTRIBUTING.md",
+   "test": "test_get_new_command[command1-git log -p README.md CONTRIBUTING.md]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: bad flag '--name-only' used after filename",
+   "script": "git log -p README.md --name-only",
+   "test": "test_get_new_command[command2-git log -p --name-only README.md]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git log -p --name-only README.md"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: bad flag '--name-only' used after filename",
+   "script": "git log -p README.md --name-only",
+   "test": "test_get_new_command[command2-git log -p --name-only README.md]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: option '-p' must come before non-option arguments",
+   "script": "git log README.md -p",
+   "test": "test_get_new_command[command3-git log -p README.md]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git log -p README.md"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: option '-p' must come before non-option arguments",
+   "script": "git log README.md -p",
+   "test": "test_get_new_command[command3-git log -p README.md]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: option '-p' must come before non-option arguments",
+   "script": "git log README.md -p CONTRIBUTING.md",
+   "test": "test_get_new_command[command4-git log -p README.md CONTRIBUTING.md]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git log -p README.md CONTRIBUTING.md"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: option '-p' must come before non-option arguments",
+   "script": "git log README.md -p CONTRIBUTING.md",
+   "test": "test_get_new_command[command4-git log -p README.md CONTRIBUTING.md]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: option '--name-only' must come before non-option arguments",
+   "script": "git log -p README.md --name-only",
+   "test": "test_get_new_command[command5-git log -p --name-only README.md]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git log -p --name-only README.md"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: option '--name-only' must come before non-option arguments",
+   "script": "git log -p README.md --name-only",
+   "test": "test_get_new_command[command5-git log -p --name-only README.md]"
+  }
+ ],
+ "rule": "git_flag_after_filename",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

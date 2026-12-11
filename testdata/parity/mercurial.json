@@ -1,0 +1,274 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "hg: unknown command 'base'\n(did you mean one of blame, phase, rebase?)",
+   "script": "hg base",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "hg: unknown command 'branchch'\n(did you mean one of branch, branches?)",
+   "script": "hg branchch",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "hg: unknown command 'vert'\n(did you mean one of revert?)",
+   "script": "hg vert",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "hg: command 're' is ambiguous:\n(did you mean one of log?)",
+   "script": "hg lgo -r tip",
+   "test": "test_match[command3]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "hg: unknown command 'rerere'\n(did you mean one of revert?)",
+   "script": "hg rerere",
+   "test": "test_match[command4]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "hg: command 're' is ambiguous:\n    rebase recover remove rename resolve revert",
+   "script": "hg re",
+   "test": "test_match[command5]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "hg: command 're' is ambiguous:\n    rebase recover remove rename resolve revert",
+   "script": "hg re re",
+   "test": "test_match[command6]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nMercurial Distributed SCM\n\nbasic commands:",
+   "script": "hg",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "hg: unknown command 'asdf'\nMercurial Distributed SCM\n\nbasic commands:",
+   "script": "hg asdf",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "hg: unknown command 'qwer'\nMercurial Distributed SCM\n\nbasic commands:",
+   "script": "hg qwer",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nabort: no repository found in './thefuck' (.hg not found)!",
+   "script": "hg me",
+   "test": "test_not_match[command3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nabort: no repository found in './thefuck' (.hg not found)!",
+   "script": "hg reb",
+   "test": "test_not_match[command4]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nabort: no repository found in './thefuck' (.hg not found)!",
+   "script": "hg co",
+   "test": "test_not_match[command5]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "hg rebase"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "hg: unknown command 'base'\n(did you mean one of blame, phase, rebase?)",
+   "script": "hg base",
+   "test": "test_get_new_command[command0-hg rebase]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "hg branch"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "hg: unknown command 'branchch'\n(did you mean one of branch, branches?)",
+   "script": "hg branchch",
+   "test": "test_get_new_command[command1-hg branch]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "hg revert"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "hg: unknown command 'vert'\n(did you mean one of revert?)",
+   "script": "hg vert",
+   "test": "test_get_new_command[command2-hg revert]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "hg log -r tip"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "hg: command 're' is ambiguous:\n(did you mean one of log?)",
+   "script": "hg lgo -r tip",
+   "test": "test_get_new_command[command3-hg log -r tip]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "hg revert"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "hg: unknown command 'rerere'\n(did you mean one of revert?)",
+   "script": "hg rerere",
+   "test": "test_get_new_command[command4-hg revert]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "hg rebase"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "hg: command 're' is ambiguous:\n    rebase recover remove rename resolve revert",
+   "script": "hg re",
+   "test": "test_get_new_command[command5-hg rebase]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "hg rebase re"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "hg: command 're' is ambiguous:\n    rebase recover remove rename resolve revert",
+   "script": "hg re re",
+   "test": "test_get_new_command[command6-hg rebase re]"
+  }
+ ],
+ "rule": "mercurial",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

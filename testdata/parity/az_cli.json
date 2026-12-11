@@ -1,0 +1,77 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "az: 'providers' is not in the 'az' command group. See 'az --help'.\n\nThe most similar choice to 'providers' is:\n    provider\n",
+   "script": "az providers",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "az provider: 'lis' is not in the 'az provider' command group. See 'az provider --help'.\n\nThe most similar choice to 'lis' is:\n    list\n",
+   "script": "az provider lis",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "az provider: error: the following arguments are required: _subcommand\nusage: az provider [-h] {list,show,register,unregister,operation} ...\n",
+   "script": "az provider",
+   "test": "test_not_match"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "az provider list"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "az: 'providers' is not in the 'az' command group. See 'az --help'.\n\nThe most similar choice to 'providers' is:\n    provider\n",
+   "script": "az providers list",
+   "test": "test_get_new_command[command0-result0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "az provider list"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "az provider: 'lis' is not in the 'az provider' command group. See 'az provider --help'.\n\nThe most similar choice to 'lis' is:\n    list\n",
+   "script": "az provider lis",
+   "test": "test_get_new_command[command1-result1]"
+  }
+ ],
+ "rule": "az_cli",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

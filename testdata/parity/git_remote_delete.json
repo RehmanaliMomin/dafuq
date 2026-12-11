@@ -1,0 +1,85 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git remote delete foo",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git remote remove foo",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git remote add foo",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git commit",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git remote remove foo"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git remote delete foo",
+   "test": "test_get_new_command[command0-git remote remove foo]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git remote remove delete"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git remote delete delete",
+   "test": "test_get_new_command[command1-git remote remove delete]"
+  }
+ ],
+ "rule": "git_remote_delete",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

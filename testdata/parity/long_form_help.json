@@ -1,0 +1,93 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Try 'grep --help' for more information.",
+   "script": "grep -h",
+   "test": "test_match[Try 'grep --help' for more information.]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "",
+   "test": "test_not_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "grep --help"
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "grep -h",
+   "test": "test_get_new_command[grep -h-grep --help]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "tar --help"
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -h",
+   "test": "test_get_new_command[tar -h-tar --help]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "docker run --help"
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "docker run -h",
+   "test": "test_get_new_command[docker run -h-docker run --help]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "cut --help"
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "cut -h",
+   "test": "test_get_new_command[cut -h-cut --help]"
+  }
+ ],
+ "rule": "long_form_help",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

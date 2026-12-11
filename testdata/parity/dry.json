@@ -1,0 +1,62 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "cd cd foo",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git git push origin/master",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "cd foo"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "cd cd foo",
+   "test": "test_get_new_command[command0-cd foo]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push origin/master"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git git push origin/master",
+   "test": "test_get_new_command[command1-git push origin/master]"
+  }
+ ],
+ "rule": "dry",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

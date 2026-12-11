@@ -1,0 +1,269 @@
+{
+ "cases": [
+  {
+   "expected": false,
+   "fixtures": [
+    "exists",
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "ln: failed to create symbolic link 'source': File exists",
+   "script": "ln dest source",
+   "test": "test_not_match[ln dest source-ln: failed to create symbolic link 'source': File exists-True]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "exists",
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "ln: failed to create symbolic link 'source': File exists",
+   "script": "ls -s dest source",
+   "test": "test_not_match[ls -s dest source-ln: failed to create symbolic link 'source': File exists-True]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "exists",
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "",
+   "script": "ln -s dest source",
+   "test": "test_not_match[ln -s dest source--True]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "exists",
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "ln: failed to create symbolic link 'source': File exists",
+   "script": "ln -s dest source",
+   "test": "test_not_match[ln -s dest source-ln: failed to create symbolic link 'source': File exists-False]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "ln: failed to create symbolic link 'source': File exists",
+   "script": "ln -s dest source",
+   "test": "test_match[ln -s dest source-ln -s source dest]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ln -s source dest"
+   },
+   "fixtures": [
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "ln: failed to create symbolic link 'source': File exists",
+   "script": "ln -s dest source",
+   "test": "test_match[ln -s dest source-ln -s source dest]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "ln: failed to create symbolic link 'source': File exists",
+   "script": "ln dest -s source",
+   "test": "test_match[ln dest -s source-ln -s source dest]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ln -s source dest"
+   },
+   "fixtures": [
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "ln: failed to create symbolic link 'source': File exists",
+   "script": "ln dest -s source",
+   "test": "test_match[ln dest -s source-ln -s source dest]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "ln: failed to create symbolic link 'source': File exists",
+   "script": "ln dest source -s",
+   "test": "test_match[ln dest source -s-ln source -s dest]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ln source -s dest"
+   },
+   "fixtures": [
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "ln: failed to create symbolic link 'source': File exists",
+   "script": "ln dest source -s",
+   "test": "test_match[ln dest source -s-ln source -s dest]"
+  }
+ ],
+ "rule": "ln_s_order",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

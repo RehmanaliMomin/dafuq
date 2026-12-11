@@ -1,0 +1,62 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "java foo.java",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "java bar.java",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "java foo"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "java foo.java",
+   "test": "test_get_new_command[command0-java foo]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "java bar"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "java bar.java",
+   "test": "test_get_new_command[command1-java bar]"
+  }
+ ],
+ "rule": "java",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

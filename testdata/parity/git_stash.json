@@ -1,0 +1,86 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: Your local changes would be overwritten by cherry-pick.\nhint: Commit your changes or stash them to proceed.\nfatal: cherry-pick failed",
+   "script": "git cherry-pick a1b2c3d",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Cannot rebase: Your index contains uncommitted changes.\nPlease commit or stash them.",
+   "script": "git rebase -i HEAD~7",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git cherry-pick a1b2c3d",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git rebase -i HEAD~7",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git stash && git cherry-pick a1b2c3d"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: Your local changes would be overwritten by cherry-pick.\nhint: Commit your changes or stash them to proceed.\nfatal: cherry-pick failed",
+   "script": "git cherry-pick a1b2c3d",
+   "test": "test_get_new_command[command0-git stash && git cherry-pick a1b2c3d]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git stash && git rebase -i HEAD~7"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Cannot rebase: Your index contains uncommitted changes.\nPlease commit or stash them.",
+   "script": "git rebase -i HEAD~7",
+   "test": "test_get_new_command[command1-git stash && git rebase -i HEAD~7]"
+  }
+ ],
+ "rule": "git_stash",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

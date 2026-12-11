@@ -1,0 +1,57 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "There is no tracking information for the current branch.\nPlease specify which branch you want to merge with.\nSee git-pull(1) for details\n\n    git pull <remote> <branch>\n\nIf you wish to set tracking information for this branch you can do so with:\n\n    git branch --set-upstream-to=<remote>/<branch> master\n\n",
+   "script": "git pull",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git pull",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "There is no tracking information for the current branch.\nPlease specify which branch you want to merge with.\nSee git-pull(1) for details\n\n    git pull <remote> <branch>\n\nIf you wish to set tracking information for this branch you can do so with:\n\n    git branch --set-upstream-to=<remote>/<branch> master\n\n",
+   "script": "ls",
+   "test": "test_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git branch --set-upstream-to=origin/master master && git pull"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "There is no tracking information for the current branch.\nPlease specify which branch you want to merge with.\nSee git-pull(1) for details\n\n    git pull <remote> <branch>\n\nIf you wish to set tracking information for this branch you can do so with:\n\n    git branch --set-upstream-to=<remote>/<branch> master\n\n",
+   "script": "git pull",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "git_pull",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

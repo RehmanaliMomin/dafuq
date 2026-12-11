@@ -1,0 +1,996 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "https://github.com/nvbn/thefuck.git",
+   "test": "test_match[No such file or directory-https://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "https://github.com/nvbn/thefuck",
+   "test": "test_match[No such file or directory-https://github.com/nvbn/thefuck]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "http://github.com/nvbn/thefuck.git",
+   "test": "test_match[No such file or directory-http://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "git@github.com:nvbn/thefuck.git",
+   "test": "test_match[No such file or directory-git@github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "git@github.com:nvbn/thefuck",
+   "test": "test_match[No such file or directory-git@github.com:nvbn/thefuck]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "ssh://git@github.com:nvbn/thefuck.git",
+   "test": "test_match[No such file or directory-ssh://git@github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "https://github.com/nvbn/thefuck.git",
+   "test": "test_match[not found-https://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "https://github.com/nvbn/thefuck",
+   "test": "test_match[not found-https://github.com/nvbn/thefuck]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "http://github.com/nvbn/thefuck.git",
+   "test": "test_match[not found-http://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "git@github.com:nvbn/thefuck.git",
+   "test": "test_match[not found-git@github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "git@github.com:nvbn/thefuck",
+   "test": "test_match[not found-git@github.com:nvbn/thefuck]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "ssh://git@github.com:nvbn/thefuck.git",
+   "test": "test_match[not found-ssh://git@github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "https://github.com/nvbn/thefuck.git",
+   "test": "test_match[is not recognised as-https://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "https://github.com/nvbn/thefuck",
+   "test": "test_match[is not recognised as-https://github.com/nvbn/thefuck]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "http://github.com/nvbn/thefuck.git",
+   "test": "test_match[is not recognised as-http://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "git@github.com:nvbn/thefuck.git",
+   "test": "test_match[is not recognised as-git@github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "git@github.com:nvbn/thefuck",
+   "test": "test_match[is not recognised as-git@github.com:nvbn/thefuck]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "ssh://git@github.com:nvbn/thefuck.git",
+   "test": "test_match[is not recognised as-ssh://git@github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "",
+   "test": "test_not_match[No such file or directory-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "notacommand",
+   "test": "test_not_match[No such file or directory-notacommand]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "ssh git@github.com:nvbn/thefrick.git",
+   "test": "test_not_match[No such file or directory-ssh git@github.com:nvbn/thefrick.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "git clone foo",
+   "test": "test_not_match[No such file or directory-git clone foo]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "git clone https://github.com/nvbn/thefuck.git",
+   "test": "test_not_match[No such file or directory-git clone https://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "github.com/nvbn/thefuck.git",
+   "test": "test_not_match[No such file or directory-github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "github.com:nvbn/thefuck.git",
+   "test": "test_not_match[No such file or directory-github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "git clone git clone ssh://git@github.com:nvbn/thefrick.git",
+   "test": "test_not_match[No such file or directory-git clone git clone ssh://git@github.com:nvbn/thefrick.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "https:/github.com/nvbn/thefuck.git",
+   "test": "test_not_match[No such file or directory-https:/github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "",
+   "test": "test_not_match[not found-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "notacommand",
+   "test": "test_not_match[not found-notacommand]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "ssh git@github.com:nvbn/thefrick.git",
+   "test": "test_not_match[not found-ssh git@github.com:nvbn/thefrick.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "git clone foo",
+   "test": "test_not_match[not found-git clone foo]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "git clone https://github.com/nvbn/thefuck.git",
+   "test": "test_not_match[not found-git clone https://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "github.com/nvbn/thefuck.git",
+   "test": "test_not_match[not found-github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "github.com:nvbn/thefuck.git",
+   "test": "test_not_match[not found-github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "git clone git clone ssh://git@github.com:nvbn/thefrick.git",
+   "test": "test_not_match[not found-git clone git clone ssh://git@github.com:nvbn/thefrick.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "not found",
+   "script": "https:/github.com/nvbn/thefuck.git",
+   "test": "test_not_match[not found-https:/github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "",
+   "test": "test_not_match[is not recognised as-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "notacommand",
+   "test": "test_not_match[is not recognised as-notacommand]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "ssh git@github.com:nvbn/thefrick.git",
+   "test": "test_not_match[is not recognised as-ssh git@github.com:nvbn/thefrick.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "git clone foo",
+   "test": "test_not_match[is not recognised as-git clone foo]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "git clone https://github.com/nvbn/thefuck.git",
+   "test": "test_not_match[is not recognised as-git clone https://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "github.com/nvbn/thefuck.git",
+   "test": "test_not_match[is not recognised as-github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "github.com:nvbn/thefuck.git",
+   "test": "test_not_match[is not recognised as-github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "git clone git clone ssh://git@github.com:nvbn/thefrick.git",
+   "test": "test_not_match[is not recognised as-git clone git clone ssh://git@github.com:nvbn/thefrick.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "https:/github.com/nvbn/thefuck.git",
+   "test": "test_not_match[is not recognised as-https:/github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some other output",
+   "script": "",
+   "test": "test_not_match[some other output-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some other output",
+   "script": "notacommand",
+   "test": "test_not_match[some other output-notacommand]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some other output",
+   "script": "ssh git@github.com:nvbn/thefrick.git",
+   "test": "test_not_match[some other output-ssh git@github.com:nvbn/thefrick.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some other output",
+   "script": "git clone foo",
+   "test": "test_not_match[some other output-git clone foo]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some other output",
+   "script": "git clone https://github.com/nvbn/thefuck.git",
+   "test": "test_not_match[some other output-git clone https://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some other output",
+   "script": "github.com/nvbn/thefuck.git",
+   "test": "test_not_match[some other output-github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some other output",
+   "script": "github.com:nvbn/thefuck.git",
+   "test": "test_not_match[some other output-github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some other output",
+   "script": "git clone git clone ssh://git@github.com:nvbn/thefrick.git",
+   "test": "test_not_match[some other output-git clone git clone ssh://git@github.com:nvbn/thefrick.git]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "some other output",
+   "script": "https:/github.com/nvbn/thefuck.git",
+   "test": "test_not_match[some other output-https:/github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone https://github.com/nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "https://github.com/nvbn/thefuck.git",
+   "test": "test_get_new_command[No such file or directory-https://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone https://github.com/nvbn/thefuck"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "https://github.com/nvbn/thefuck",
+   "test": "test_get_new_command[No such file or directory-https://github.com/nvbn/thefuck]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone http://github.com/nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "http://github.com/nvbn/thefuck.git",
+   "test": "test_get_new_command[No such file or directory-http://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone git@github.com:nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "git@github.com:nvbn/thefuck.git",
+   "test": "test_get_new_command[No such file or directory-git@github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone git@github.com:nvbn/thefuck"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "git@github.com:nvbn/thefuck",
+   "test": "test_get_new_command[No such file or directory-git@github.com:nvbn/thefuck]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone ssh://git@github.com:nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "ssh://git@github.com:nvbn/thefuck.git",
+   "test": "test_get_new_command[No such file or directory-ssh://git@github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone https://github.com/nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "not found",
+   "script": "https://github.com/nvbn/thefuck.git",
+   "test": "test_get_new_command[not found-https://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone https://github.com/nvbn/thefuck"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "not found",
+   "script": "https://github.com/nvbn/thefuck",
+   "test": "test_get_new_command[not found-https://github.com/nvbn/thefuck]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone http://github.com/nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "not found",
+   "script": "http://github.com/nvbn/thefuck.git",
+   "test": "test_get_new_command[not found-http://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone git@github.com:nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "not found",
+   "script": "git@github.com:nvbn/thefuck.git",
+   "test": "test_get_new_command[not found-git@github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone git@github.com:nvbn/thefuck"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "not found",
+   "script": "git@github.com:nvbn/thefuck",
+   "test": "test_get_new_command[not found-git@github.com:nvbn/thefuck]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone ssh://git@github.com:nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "not found",
+   "script": "ssh://git@github.com:nvbn/thefuck.git",
+   "test": "test_get_new_command[not found-ssh://git@github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone https://github.com/nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "https://github.com/nvbn/thefuck.git",
+   "test": "test_get_new_command[is not recognised as-https://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone https://github.com/nvbn/thefuck"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "https://github.com/nvbn/thefuck",
+   "test": "test_get_new_command[is not recognised as-https://github.com/nvbn/thefuck]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone http://github.com/nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "http://github.com/nvbn/thefuck.git",
+   "test": "test_get_new_command[is not recognised as-http://github.com/nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone git@github.com:nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "git@github.com:nvbn/thefuck.git",
+   "test": "test_get_new_command[is not recognised as-git@github.com:nvbn/thefuck.git]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone git@github.com:nvbn/thefuck"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "git@github.com:nvbn/thefuck",
+   "test": "test_get_new_command[is not recognised as-git@github.com:nvbn/thefuck]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone ssh://git@github.com:nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "is not recognised as",
+   "script": "ssh://git@github.com:nvbn/thefuck.git",
+   "test": "test_get_new_command[is not recognised as-ssh://git@github.com:nvbn/thefuck.git]"
+  }
+ ],
+ "rule": "git_clone_missing",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

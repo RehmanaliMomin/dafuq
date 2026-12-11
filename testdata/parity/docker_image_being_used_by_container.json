@@ -1,0 +1,53 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Error response from daemon: conflict: unable to delete cd809b04b6ff (cannot be forced) - image is being used by running container e5e2591040d1",
+   "script": "docker image rm -f cd809b04b6ff",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "bash: docker: command not found",
+   "script": "docker image rm -f cd809b04b6ff",
+   "test": "test_not_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Error response from daemon: conflict: unable to delete cd809b04b6ff (cannot be forced) - image is being used by running container e5e2591040d1",
+   "script": "git image rm -f cd809b04b6ff",
+   "test": "test_not_docker_command"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "docker container rm -f e5e2591040d1 && docker image rm -f cd809b04b6ff"
+   },
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\n        Error response from daemon: conflict: unable to delete cd809b04b6ff (cannot be forced) - image\n        is being used by running container e5e2591040d1\n        ",
+   "script": "docker image rm -f cd809b04b6ff",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "docker_image_being_used_by_container",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

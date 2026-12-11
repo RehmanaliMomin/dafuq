@@ -1,0 +1,250 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "file_access",
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "os.access",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "gradlew: Permission denied",
+   "script": "./gradlew build",
+   "test": "test_match[./gradlew build-gradlew: Permission denied]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "file_access",
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "os.access",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "install.sh: permission denied",
+   "script": "./install.sh --help",
+   "test": "test_match[./install.sh --help-install.sh: permission denied]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "callable",
+    "exists",
+    "file_access",
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "os.access",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "gradlew: Permission denied",
+   "script": "./gradlew build",
+   "test": "test_not_match[./gradlew build-gradlew: Permission denied-True-True]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "callable",
+    "exists",
+    "file_access",
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "os.access",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "gradlew: Permission denied",
+   "script": "./gradlew build",
+   "test": "test_not_match[./gradlew build-gradlew: Permission denied-False-False]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "callable",
+    "exists",
+    "file_access",
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "os.access",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "gradlew: error",
+   "script": "./gradlew build",
+   "test": "test_not_match[./gradlew build-gradlew: error-True-False]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "callable",
+    "exists",
+    "file_access",
+    "file_exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "os.access",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "gradlew: Permission denied",
+   "script": "gradlew build",
+   "test": "test_not_match[gradlew build-gradlew: Permission denied-True-False]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "chmod +x gradlew && ./gradlew build"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "./gradlew build",
+   "test": "test_get_new_command[./gradlew build-chmod +x gradlew && ./gradlew build]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "chmod +x install.sh && ./install.sh --help"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "./install.sh --help",
+   "test": "test_get_new_command[./install.sh --help-chmod +x install.sh && ./install.sh --help]"
+  }
+ ],
+ "rule": "chmod_x",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

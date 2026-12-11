@@ -1,0 +1,129 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Error: Initialization required. Please see the error message above.",
+   "script": "terraform plan",
+   "test": "test_match[terraform plan-Error: Initialization required. Please see the error message above.]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "This module is not yet installed. Run \"terraform init\" to install all modules required by this configuration.",
+   "script": "terraform plan",
+   "test": "test_match[terraform plan-output1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Error: Initialization required. Please see the error message above.",
+   "script": "terraform apply",
+   "test": "test_match[terraform apply-Error: Initialization required. Please see the error message above.]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "This module is not yet installed. Run \"terraform init\" to install all modules required by this configuration.",
+   "script": "terraform apply",
+   "test": "test_match[terraform apply-output3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Terraform v0.12.2",
+   "script": "terraform --version",
+   "test": "test_not_match[terraform --version-Terraform v0.12.2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No changes. Infrastructure is up-to-date.",
+   "script": "terraform plan",
+   "test": "test_not_match[terraform plan-No changes. Infrastructure is up-to-date.]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Apply complete! Resources: 0 added, 0 changed, 0 destroyed.",
+   "script": "terraform apply",
+   "test": "test_not_match[terraform apply-Apply complete! Resources: 0 added, 0 changed, 0 destroyed.]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "terraform init && terraform plan"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "terraform plan",
+   "test": "test_get_new_command[command0-terraform init && terraform plan]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "terraform init && terraform apply"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "terraform apply",
+   "test": "test_get_new_command[command1-terraform init && terraform apply]"
+  }
+ ],
+ "rule": "terraform_init",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

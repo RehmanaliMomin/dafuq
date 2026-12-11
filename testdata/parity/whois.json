@@ -1,0 +1,105 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "whois https://en.wikipedia.org/wiki/Main_Page",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "whois https://en.wikipedia.org/",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "whois meta.unix.stackexchange.com",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "whois",
+   "test": "test_not_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "whois en.wikipedia.org"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "whois https://en.wikipedia.org/wiki/Main_Page",
+   "test": "test_get_new_command[command0-whois en.wikipedia.org]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "whois en.wikipedia.org"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "whois https://en.wikipedia.org/",
+   "test": "test_get_new_command[command1-whois en.wikipedia.org]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "whois unix.stackexchange.com",
+     "whois stackexchange.com",
+     "whois com"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "whois meta.unix.stackexchange.com",
+   "test": "test_get_new_command[command2-new_command2]"
+  }
+ ],
+ "rule": "whois",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

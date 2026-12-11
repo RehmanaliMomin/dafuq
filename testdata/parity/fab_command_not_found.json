@@ -1,0 +1,130 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+   "script": "fab extenson",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+   "script": "fab deloyp",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+   "script": "fab extenson deloyp",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+   "script": "gulp extenson",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "fab deloyp",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "fab prepare_extension"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+   "script": "fab extenson",
+   "test": "test_get_new_command[fab extenson-fab prepare_extension]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "fab prepare_extension:version=2016"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+   "script": "fab extenson:version=2016",
+   "test": "test_get_new_command[fab extenson:version=2016-fab prepare_extension:version=2016]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "fab prepare_extension:version=2016 install_web set_version:val=0.5.0"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+   "script": "fab extenson:version=2016 install_web set_version:val=0.5.0",
+   "test": "test_get_new_command[fab extenson:version=2016 install_web set_version:val=0.5.0-fab prepare_extension:version=2016 install_web set_version:val=0.5.0]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "fab prepare_extension:version=2016 deploy:beta=true -H the.fuck"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nWarning: Command(s) not found:\n    extenson\n    deloyp\n\nAvailable commands:\n\n    update_config\n    prepare_extension\n    Template               A string class for supporting $-substitutions.\n    deploy\n    glob                   Return a list of paths matching a pathname pattern.\n    install_web\n    set_version\n",
+   "script": "fab extenson:version=2016 deloyp:beta=true -H the.fuck",
+   "test": "test_get_new_command[fab extenson:version=2016 deloyp:beta=true -H the.fuck-fab prepare_extension:version=2016 deploy:beta=true -H the.fuck]"
+  }
+ ],
+ "rule": "fab_command_not_found",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

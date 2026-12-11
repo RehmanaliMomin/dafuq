@@ -1,0 +1,141 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Android Debug Bridge version 1.0.31\n\n -d                            - directs command to the only connected USB device\n                                 returns an error if more than one USB device is present.\n -e                            - directs command to the only running emulator.\n                                 returns an error if more than one emulator is running.\n -s <specific device>          - directs command to the device or emulator with the given\n                                 serial number or qualifier. Overrides ANDROID_SERIAL\n                                 environment variable.\n",
+   "script": "adb lgcat",
+   "test": "test_match[adb lgcat]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Android Debug Bridge version 1.0.31\n\n -d                            - directs command to the only connected USB device\n                                 returns an error if more than one USB device is present.\n -e                            - directs command to the only running emulator.\n                                 returns an error if more than one emulator is running.\n -s <specific device>          - directs command to the device or emulator with the given\n                                 serial number or qualifier. Overrides ANDROID_SERIAL\n                                 environment variable.\n",
+   "script": "adb puhs",
+   "test": "test_match[adb puhs]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git branch foo",
+   "test": "test_not_match[git branch foo]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "abd push",
+   "test": "test_not_match[abd push]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "adb push test.bin /sdcard/test.bin"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Android Debug Bridge version 1.0.31\n\n -d                            - directs command to the only connected USB device\n                                 returns an error if more than one USB device is present.\n -e                            - directs command to the only running emulator.\n                                 returns an error if more than one emulator is running.\n -s <specific device>          - directs command to the device or emulator with the given\n                                 serial number or qualifier. Overrides ANDROID_SERIAL\n                                 environment variable.\n",
+   "script": "adb puhs test.bin /sdcard/test.bin",
+   "test": "test_get_new_command[adb puhs test.bin /sdcard/test.bin-adb push test.bin /sdcard/test.bin]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "adb -s 1111 logcat"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Android Debug Bridge version 1.0.31\n\n -d                            - directs command to the only connected USB device\n                                 returns an error if more than one USB device is present.\n -e                            - directs command to the only running emulator.\n                                 returns an error if more than one emulator is running.\n -s <specific device>          - directs command to the device or emulator with the given\n                                 serial number or qualifier. Overrides ANDROID_SERIAL\n                                 environment variable.\n",
+   "script": "adb -s 1111 logcta",
+   "test": "test_get_new_command[adb -s 1111 logcta-adb -s 1111 logcat]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "adb -P 666 pull /sdcard/test.bin"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Android Debug Bridge version 1.0.31\n\n -d                            - directs command to the only connected USB device\n                                 returns an error if more than one USB device is present.\n -e                            - directs command to the only running emulator.\n                                 returns an error if more than one emulator is running.\n -s <specific device>          - directs command to the device or emulator with the given\n                                 serial number or qualifier. Overrides ANDROID_SERIAL\n                                 environment variable.\n",
+   "script": "adb -P 666 pulll /sdcard/test.bin",
+   "test": "test_get_new_command[adb -P 666 pulll /sdcard/test.bin-adb -P 666 pull /sdcard/test.bin]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "adb -d logcat"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Android Debug Bridge version 1.0.31\n\n -d                            - directs command to the only connected USB device\n                                 returns an error if more than one USB device is present.\n -e                            - directs command to the only running emulator.\n                                 returns an error if more than one emulator is running.\n -s <specific device>          - directs command to the device or emulator with the given\n                                 serial number or qualifier. Overrides ANDROID_SERIAL\n                                 environment variable.\n",
+   "script": "adb -d logcatt",
+   "test": "test_get_new_command[adb -d logcatt-adb -d logcat]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "adb -e reboot"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Android Debug Bridge version 1.0.31\n\n -d                            - directs command to the only connected USB device\n                                 returns an error if more than one USB device is present.\n -e                            - directs command to the only running emulator.\n                                 returns an error if more than one emulator is running.\n -s <specific device>          - directs command to the device or emulator with the given\n                                 serial number or qualifier. Overrides ANDROID_SERIAL\n                                 environment variable.\n",
+   "script": "adb -e reboott",
+   "test": "test_get_new_command[adb -e reboott-adb -e reboot]"
+  }
+ ],
+ "rule": "adb_unknown_command",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,122 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "no changes added to commit",
+   "script": "git commit -m \"test\"",
+   "test": "test_match[git commit -m \"test\"-no changes added to commit]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "no changes added to commit",
+   "script": "git commit",
+   "test": "test_match[git commit-no changes added to commit]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": " 1 file changed, 15 insertions(+), 14 deletions(-)",
+   "script": "git commit -m \"test\"",
+   "test": "test_not_match[git commit -m \"test\"- 1 file changed, 15 insertions(+), 14 deletions(-)]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git branch foo",
+   "test": "test_not_match[git branch foo-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git checkout feature/test_commit",
+   "test": "test_not_match[git checkout feature/test_commit-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git push",
+   "test": "test_not_match[git push-]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git commit -a",
+     "git commit -p"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git commit",
+   "test": "test_get_new_command[git commit-new_command0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git commit -a -m \"foo\"",
+     "git commit -p -m \"foo\""
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git commit -m \"foo\"",
+   "test": "test_get_new_command[git commit -m \"foo\"-new_command1]"
+  }
+ ],
+ "rule": "git_commit_add",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,62 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "wrongç",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "wrong with argsç",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "wrong"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "wrongç",
+   "test": "test_get_new_command[command0-wrong]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "wrong with args"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "wrong with argsç",
+   "test": "test_get_new_command[command1-wrong with args]"
+  }
+ ],
+ "rule": "remove_trailing_cedilla",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

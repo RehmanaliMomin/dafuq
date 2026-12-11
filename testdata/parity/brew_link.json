@@ -1,0 +1,62 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Error: Could not symlink bin/gcp\nTarget /usr/local/bin/gcp\nalready exists. You may want to remove it:\n  rm '/usr/local/bin/gcp'\n\nTo force the link and overwrite all conflicting files:\n  brew link --overwrite coreutils\n\nTo list all files that would be deleted:\n  brew link --overwrite --dry-run coreutils\n",
+   "script": "brew link coreutils",
+   "test": "test_match[brew link coreutils]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Error: Could not symlink bin/gcp\nTarget /usr/local/bin/gcp\nalready exists. You may want to remove it:\n  rm '/usr/local/bin/gcp'\n\nTo force the link and overwrite all conflicting files:\n  brew link --overwrite coreutils\n\nTo list all files that would be deleted:\n  brew link --overwrite --dry-run coreutils\n",
+   "script": "brew ln coreutils",
+   "test": "test_match[brew ln coreutils]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "brew link coreutils",
+   "test": "test_not_match[brew link coreutils]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "brew link --overwrite --dry-run coreutils"
+   },
+   "fixtures": [
+    "formula",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Error: Could not symlink bin/gcp\nTarget /usr/local/bin/gcp\nalready exists. You may want to remove it:\n  rm '/usr/local/bin/gcp'\n\nTo force the link and overwrite all conflicting files:\n  brew link --overwrite coreutils\n\nTo list all files that would be deleted:\n  brew link --overwrite --dry-run coreutils\n",
+   "script": "brew link coreutils",
+   "test": "test_get_new_command[brew link coreutils-coreutils]"
+  }
+ ],
+ "rule": "brew_link",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

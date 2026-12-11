@@ -1,0 +1,144 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "ssh_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts to get rid of this message.\nOffending RSA key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+   "script": "ssh",
+   "test": "test_match"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "ssh_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts to get rid of this message.\nOffending RSA key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+   "script": "ssh",
+   "test": "test_match"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "ssh_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts to get rid of this message.\nOffending RSA key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+   "script": "scp something something",
+   "test": "test_match"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "ssh_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts to get rid of this message.\nOffending RSA key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+   "script": "scp something something",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "ssh_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts to get rid of this message.\nOffending RSA key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "ssh_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts to get rid of this message.\nOffending RSA key in /private/tmp/pytest-of-user/pytest-2/test_match0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+   "script": "notssh",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "ssh_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "ssh",
+   "test": "test_match"
+  },
+  {
+   "fixtures": [
+    "monkeypatch",
+    "ssh_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /private/tmp/pytest-of-user/pytest-2/test_side_effect0/known_hosts to get rid of this message.\nOffending RSA key in /private/tmp/pytest-of-user/pytest-2/test_side_effect0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+   "script": "ssh user@host",
+   "test": "test_side_effect"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ssh user@host"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "ssh_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\n@    WARNING: REMOTE HOST IDENTIFICATION HAS CHANGED!     @\n@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@\nIT IS POSSIBLE THAT SOMEONE IS DOING SOMETHING NASTY!\nSomeone could be eavesdropping on you right now (man-in-the-middle attack)!\nIt is also possible that a host key has just been changed.\nThe fingerprint for the RSA key sent by the remote host is\nb6:cb:07:34:c0:a0:94:d3:0d:69:83:31:f4:c5:20:9b.\nPlease contact your system administrator.\nAdd correct host key in /private/tmp/pytest-of-user/pytest-2/test_get_new_command0/known_hosts to get rid of this message.\nOffending RSA key in /private/tmp/pytest-of-user/pytest-2/test_get_new_command0/known_hosts:2\nRSA host key for 98.765.432.321 has changed and you have requested strict checking.\nHost key verification failed.",
+   "script": "ssh user@host",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "ssh_known_hosts",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

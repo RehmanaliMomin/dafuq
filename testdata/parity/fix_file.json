@@ -1,0 +1,2283 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.c: In function 'main':\na.c:3:1: error: expected expression before '}' token\n }\n  ^\n",
+   "script": "",
+   "test": "test_match[test0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.c:3:1: error: expected expression\n}\n^\n",
+   "script": "",
+   "test": "test_match[test1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nsyntax error at a.pl line 3, at EOF\nExecution of a.pl aborted due to compilation errors.\n",
+   "script": "",
+   "test": "test_match[test2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nSearch pattern not terminated at a.pl line 2.\n",
+   "script": "",
+   "test": "test_match[test3]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.sh: line 2: foo: command not found\n",
+   "script": "",
+   "test": "test_match[test4]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.sh:2: command not found: foo\n",
+   "script": "",
+   "test": "test_match[test5]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.sh: line 2: foo: command not found\n",
+   "script": "",
+   "test": "test_match[test6]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.rs:2:5: 2:6 error: unexpected token: `+`\na.rs:2     +\n           ^\n",
+   "script": "",
+   "test": "test_match[test7]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n   Compiling test v0.1.0 (file:///tmp/fix-error/test)\n   src/lib.rs:3:5: 3:6 error: unexpected token: `+`\n   src/lib.rs:3     +\n                    ^\nCould not compile `test`.\n\nTo learn more, run the command again with --verbose.\n",
+   "script": "",
+   "test": "test_match[test8]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n  File \"a.py\", line 2\n      +\n          ^\nSyntaxError: invalid syntax\n",
+   "script": "",
+   "test": "test_match[test9]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nTraceback (most recent call last):\n  File \"a.py\", line 8, in <module>\n    match(\"foo\")\n  File \"a.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+   "script": "",
+   "test": "test_match[test10]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nTraceback (most recent call last):\n  File \"café.py\", line 8, in <module>\n    match(\"foo\")\n  File \"café.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+   "script": "",
+   "test": "test_match[test11]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.rb:3: syntax error, unexpected keyword_end\n",
+   "script": "",
+   "test": "test_match[test12]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nlua: a.lua:2: unexpected symbol near '+'\n",
+   "script": "",
+   "test": "test_match[test13]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nfish: Unknown command 'foo'\n/tmp/fix-error/a.sh (line 2): foo\n                              ^\n",
+   "script": "",
+   "test": "test_match[test14]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nawk: ./a:2: BEGIN { print \"Hello, world!\" + }\nawk: ./a:2:                                 ^ syntax error\n",
+   "script": "",
+   "test": "test_match[test15]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nllc: a.ll:1:2: error: expected top-level entity\n+\n^\n",
+   "script": "",
+   "test": "test_match[test16]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\ncan't load package:\na.go:1:2: expected 'package', found '+'\n",
+   "script": "",
+   "test": "test_match[test17]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nbidule\nmake: bidule: Command not found\nMakefile:2: recipe for target 'target' failed\nmake: *** [target] Error 127\n",
+   "script": "",
+   "test": "test_match[test18]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nfatal: bad config file line 1 in /home/martin/.config/git/config\n",
+   "script": "",
+   "test": "test_match[test19]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n/Users/pablo/Workspace/barebones/fuck.js:2\nconole.log(arg);  // this should read console.log(arg);\n^\nReferenceError: conole is not defined\n    at /Users/pablo/Workspace/barebones/fuck.js:2:5\n    at Array.forEach (native)\n    at Object.<anonymous> (/Users/pablo/Workspace/barebones/fuck.js:1:85)\n    at Module._compile (module.js:460:26)\n    at Object.Module._extensions..js (module.js:478:10)\n    at Module.load (module.js:355:32)\n    at Function.Module._load (module.js:310:12)\n    at Function.Module.runMain (module.js:501:10)\n    at startup (node.js:129:16)\n    at node.js:814:3\n",
+   "script": "",
+   "test": "test_match[test20]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n./tests/rules/test_systemctl.py:17:80: E501 line too long (93 > 79 characters)\n./tests/rules/test_systemctl.py:18:80: E501 line too long (103 > 79 characters)\n./tests/rules/test_whois.py:20:80: E501 line too long (89 > 79 characters)\n./tests/rules/test_whois.py:22:80: E501 line too long (83 > 79 characters)\n",
+   "script": "",
+   "test": "test_match[test21]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nmonkeypatch = <_pytest.monkeypatch.monkeypatch object at 0x7fdb76a25b38>\ntest = ('fish a.sh', '/tmp/fix-error/a.sh', 2, None, '', \"\\nfish: Unknown command 'foo'\\n/tmp/fix-error/a.sh (line 2): foo\\n                              ^\\n\")\n\n    @pytest.mark.parametrize('test', tests)\n    @pytest.mark.usefixtures('no_memoize')\n    def test_get_new_command(monkeypatch, test):\n>       mocker.patch('os.path.isfile', return_value=True)\nE       NameError: name 'mocker' is not defined\n\n/home/thefuck/tests/rules/test_fix_file.py:218: NameError\n",
+   "script": "",
+   "test": "test_match[test22]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.c: In function 'main':\na.c:3:1: error: expected expression before '}' token\n }\n  ^\n",
+   "script": "",
+   "test": "test_no_editor[test0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.c:3:1: error: expected expression\n}\n^\n",
+   "script": "",
+   "test": "test_no_editor[test1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nsyntax error at a.pl line 3, at EOF\nExecution of a.pl aborted due to compilation errors.\n",
+   "script": "",
+   "test": "test_no_editor[test2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nSearch pattern not terminated at a.pl line 2.\n",
+   "script": "",
+   "test": "test_no_editor[test3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.sh: line 2: foo: command not found\n",
+   "script": "",
+   "test": "test_no_editor[test4]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.sh:2: command not found: foo\n",
+   "script": "",
+   "test": "test_no_editor[test5]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.sh: line 2: foo: command not found\n",
+   "script": "",
+   "test": "test_no_editor[test6]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.rs:2:5: 2:6 error: unexpected token: `+`\na.rs:2     +\n           ^\n",
+   "script": "",
+   "test": "test_no_editor[test7]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n   Compiling test v0.1.0 (file:///tmp/fix-error/test)\n   src/lib.rs:3:5: 3:6 error: unexpected token: `+`\n   src/lib.rs:3     +\n                    ^\nCould not compile `test`.\n\nTo learn more, run the command again with --verbose.\n",
+   "script": "",
+   "test": "test_no_editor[test8]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n  File \"a.py\", line 2\n      +\n          ^\nSyntaxError: invalid syntax\n",
+   "script": "",
+   "test": "test_no_editor[test9]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nTraceback (most recent call last):\n  File \"a.py\", line 8, in <module>\n    match(\"foo\")\n  File \"a.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+   "script": "",
+   "test": "test_no_editor[test10]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nTraceback (most recent call last):\n  File \"café.py\", line 8, in <module>\n    match(\"foo\")\n  File \"café.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+   "script": "",
+   "test": "test_no_editor[test11]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.rb:3: syntax error, unexpected keyword_end\n",
+   "script": "",
+   "test": "test_no_editor[test12]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nlua: a.lua:2: unexpected symbol near '+'\n",
+   "script": "",
+   "test": "test_no_editor[test13]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nfish: Unknown command 'foo'\n/tmp/fix-error/a.sh (line 2): foo\n                              ^\n",
+   "script": "",
+   "test": "test_no_editor[test14]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nawk: ./a:2: BEGIN { print \"Hello, world!\" + }\nawk: ./a:2:                                 ^ syntax error\n",
+   "script": "",
+   "test": "test_no_editor[test15]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nllc: a.ll:1:2: error: expected top-level entity\n+\n^\n",
+   "script": "",
+   "test": "test_no_editor[test16]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\ncan't load package:\na.go:1:2: expected 'package', found '+'\n",
+   "script": "",
+   "test": "test_no_editor[test17]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nbidule\nmake: bidule: Command not found\nMakefile:2: recipe for target 'target' failed\nmake: *** [target] Error 127\n",
+   "script": "",
+   "test": "test_no_editor[test18]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nfatal: bad config file line 1 in /home/martin/.config/git/config\n",
+   "script": "",
+   "test": "test_no_editor[test19]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n/Users/pablo/Workspace/barebones/fuck.js:2\nconole.log(arg);  // this should read console.log(arg);\n^\nReferenceError: conole is not defined\n    at /Users/pablo/Workspace/barebones/fuck.js:2:5\n    at Array.forEach (native)\n    at Object.<anonymous> (/Users/pablo/Workspace/barebones/fuck.js:1:85)\n    at Module._compile (module.js:460:26)\n    at Object.Module._extensions..js (module.js:478:10)\n    at Module.load (module.js:355:32)\n    at Function.Module._load (module.js:310:12)\n    at Function.Module.runMain (module.js:501:10)\n    at startup (node.js:129:16)\n    at node.js:814:3\n",
+   "script": "",
+   "test": "test_no_editor[test20]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n./tests/rules/test_systemctl.py:17:80: E501 line too long (93 > 79 characters)\n./tests/rules/test_systemctl.py:18:80: E501 line too long (103 > 79 characters)\n./tests/rules/test_whois.py:20:80: E501 line too long (89 > 79 characters)\n./tests/rules/test_whois.py:22:80: E501 line too long (83 > 79 characters)\n",
+   "script": "",
+   "test": "test_no_editor[test21]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nmonkeypatch = <_pytest.monkeypatch.monkeypatch object at 0x7fdb76a25b38>\ntest = ('fish a.sh', '/tmp/fix-error/a.sh', 2, None, '', \"\\nfish: Unknown command 'foo'\\n/tmp/fix-error/a.sh (line 2): foo\\n                              ^\\n\")\n\n    @pytest.mark.parametrize('test', tests)\n    @pytest.mark.usefixtures('no_memoize')\n    def test_get_new_command(monkeypatch, test):\n>       mocker.patch('os.path.isfile', return_value=True)\nE       NameError: name 'mocker' is not defined\n\n/home/thefuck/tests/rules/test_fix_file.py:218: NameError\n",
+   "script": "",
+   "test": "test_no_editor[test22]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\na.c: In function 'main':\na.c:3:1: error: expected expression before '}' token\n }\n  ^\n",
+   "script": "",
+   "test": "test_not_file[test0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\na.c:3:1: error: expected expression\n}\n^\n",
+   "script": "",
+   "test": "test_not_file[test1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\nsyntax error at a.pl line 3, at EOF\nExecution of a.pl aborted due to compilation errors.\n",
+   "script": "",
+   "test": "test_not_file[test2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\nSearch pattern not terminated at a.pl line 2.\n",
+   "script": "",
+   "test": "test_not_file[test3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\na.sh: line 2: foo: command not found\n",
+   "script": "",
+   "test": "test_not_file[test4]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\na.sh:2: command not found: foo\n",
+   "script": "",
+   "test": "test_not_file[test5]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\na.sh: line 2: foo: command not found\n",
+   "script": "",
+   "test": "test_not_file[test6]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\na.rs:2:5: 2:6 error: unexpected token: `+`\na.rs:2     +\n           ^\n",
+   "script": "",
+   "test": "test_not_file[test7]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\n   Compiling test v0.1.0 (file:///tmp/fix-error/test)\n   src/lib.rs:3:5: 3:6 error: unexpected token: `+`\n   src/lib.rs:3     +\n                    ^\nCould not compile `test`.\n\nTo learn more, run the command again with --verbose.\n",
+   "script": "",
+   "test": "test_not_file[test8]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\n  File \"a.py\", line 2\n      +\n          ^\nSyntaxError: invalid syntax\n",
+   "script": "",
+   "test": "test_not_file[test9]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\nTraceback (most recent call last):\n  File \"a.py\", line 8, in <module>\n    match(\"foo\")\n  File \"a.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+   "script": "",
+   "test": "test_not_file[test10]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\nTraceback (most recent call last):\n  File \"café.py\", line 8, in <module>\n    match(\"foo\")\n  File \"café.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+   "script": "",
+   "test": "test_not_file[test11]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\na.rb:3: syntax error, unexpected keyword_end\n",
+   "script": "",
+   "test": "test_not_file[test12]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\nlua: a.lua:2: unexpected symbol near '+'\n",
+   "script": "",
+   "test": "test_not_file[test13]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\nfish: Unknown command 'foo'\n/tmp/fix-error/a.sh (line 2): foo\n                              ^\n",
+   "script": "",
+   "test": "test_not_file[test14]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\nawk: ./a:2: BEGIN { print \"Hello, world!\" + }\nawk: ./a:2:                                 ^ syntax error\n",
+   "script": "",
+   "test": "test_not_file[test15]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\nllc: a.ll:1:2: error: expected top-level entity\n+\n^\n",
+   "script": "",
+   "test": "test_not_file[test16]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\ncan't load package:\na.go:1:2: expected 'package', found '+'\n",
+   "script": "",
+   "test": "test_not_file[test17]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\nbidule\nmake: bidule: Command not found\nMakefile:2: recipe for target 'target' failed\nmake: *** [target] Error 127\n",
+   "script": "",
+   "test": "test_not_file[test18]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\nfatal: bad config file line 1 in /home/martin/.config/git/config\n",
+   "script": "",
+   "test": "test_not_file[test19]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\n/Users/pablo/Workspace/barebones/fuck.js:2\nconole.log(arg);  // this should read console.log(arg);\n^\nReferenceError: conole is not defined\n    at /Users/pablo/Workspace/barebones/fuck.js:2:5\n    at Array.forEach (native)\n    at Object.<anonymous> (/Users/pablo/Workspace/barebones/fuck.js:1:85)\n    at Module._compile (module.js:460:26)\n    at Object.Module._extensions..js (module.js:478:10)\n    at Module.load (module.js:355:32)\n    at Function.Module._load (module.js:310:12)\n    at Function.Module.runMain (module.js:501:10)\n    at startup (node.js:129:16)\n    at node.js:814:3\n",
+   "script": "",
+   "test": "test_not_file[test20]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\n./tests/rules/test_systemctl.py:17:80: E501 line too long (93 > 79 characters)\n./tests/rules/test_systemctl.py:18:80: E501 line too long (103 > 79 characters)\n./tests/rules/test_whois.py:20:80: E501 line too long (89 > 79 characters)\n./tests/rules/test_whois.py:22:80: E501 line too long (83 > 79 characters)\n",
+   "script": "",
+   "test": "test_not_file[test21]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "\nmonkeypatch = <_pytest.monkeypatch.monkeypatch object at 0x7fdb76a25b38>\ntest = ('fish a.sh', '/tmp/fix-error/a.sh', 2, None, '', \"\\nfish: Unknown command 'foo'\\n/tmp/fix-error/a.sh (line 2): foo\\n                              ^\\n\")\n\n    @pytest.mark.parametrize('test', tests)\n    @pytest.mark.usefixtures('no_memoize')\n    def test_get_new_command(monkeypatch, test):\n>       mocker.patch('os.path.isfile', return_value=True)\nE       NameError: name 'mocker' is not defined\n\n/home/thefuck/tests/rules/test_fix_file.py:218: NameError\n",
+   "script": "",
+   "test": "test_not_file[test22]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.c +3:1 && gcc a.c"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.c: In function 'main':\na.c:3:1: error: expected expression before '}' token\n }\n  ^\n",
+   "script": "gcc a.c",
+   "test": "test_get_new_command_with_settings[test0]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.c +3:1 && clang a.c"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.c:3:1: error: expected expression\n}\n^\n",
+   "script": "clang a.c",
+   "test": "test_get_new_command_with_settings[test1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.pl +3 && perl a.pl"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nsyntax error at a.pl line 3, at EOF\nExecution of a.pl aborted due to compilation errors.\n",
+   "script": "perl a.pl",
+   "test": "test_get_new_command_with_settings[test2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.pl +2 && perl a.pl"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nSearch pattern not terminated at a.pl line 2.\n",
+   "script": "perl a.pl",
+   "test": "test_get_new_command_with_settings[test3]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.sh +2 && sh a.sh"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.sh: line 2: foo: command not found\n",
+   "script": "sh a.sh",
+   "test": "test_get_new_command_with_settings[test4]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.sh +2 && zsh a.sh"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.sh:2: command not found: foo\n",
+   "script": "zsh a.sh",
+   "test": "test_get_new_command_with_settings[test5]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.sh +2 && bash a.sh"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.sh: line 2: foo: command not found\n",
+   "script": "bash a.sh",
+   "test": "test_get_new_command_with_settings[test6]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.rs +2:5 && rustc a.rs"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.rs:2:5: 2:6 error: unexpected token: `+`\na.rs:2     +\n           ^\n",
+   "script": "rustc a.rs",
+   "test": "test_get_new_command_with_settings[test7]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor src/lib.rs +3:5 && cargo build"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n   Compiling test v0.1.0 (file:///tmp/fix-error/test)\n   src/lib.rs:3:5: 3:6 error: unexpected token: `+`\n   src/lib.rs:3     +\n                    ^\nCould not compile `test`.\n\nTo learn more, run the command again with --verbose.\n",
+   "script": "cargo build",
+   "test": "test_get_new_command_with_settings[test8]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.py +2 && python a.py"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n  File \"a.py\", line 2\n      +\n          ^\nSyntaxError: invalid syntax\n",
+   "script": "python a.py",
+   "test": "test_get_new_command_with_settings[test9]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.py +8 && python a.py"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nTraceback (most recent call last):\n  File \"a.py\", line 8, in <module>\n    match(\"foo\")\n  File \"a.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+   "script": "python a.py",
+   "test": "test_get_new_command_with_settings[test10]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor café.py +8 && python café.py"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nTraceback (most recent call last):\n  File \"café.py\", line 8, in <module>\n    match(\"foo\")\n  File \"café.py\", line 5, in match\n    m = re.search(None, command)\n  File \"/usr/lib/python3.4/re.py\", line 170, in search\n    return _compile(pattern, flags).search(string)\n  File \"/usr/lib/python3.4/re.py\", line 293, in _compile\n    raise TypeError(\"first argument must be string or compiled pattern\")\nTypeError: first argument must be string or compiled pattern\n",
+   "script": "python café.py",
+   "test": "test_get_new_command_with_settings[test11]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.rb +3 && ruby a.rb"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\na.rb:3: syntax error, unexpected keyword_end\n",
+   "script": "ruby a.rb",
+   "test": "test_get_new_command_with_settings[test12]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.lua +2 && lua a.lua"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nlua: a.lua:2: unexpected symbol near '+'\n",
+   "script": "lua a.lua",
+   "test": "test_get_new_command_with_settings[test13]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor /tmp/fix-error/a.sh +2 && fish a.sh"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nfish: Unknown command 'foo'\n/tmp/fix-error/a.sh (line 2): foo\n                              ^\n",
+   "script": "fish a.sh",
+   "test": "test_get_new_command_with_settings[test14]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor ./a +2 && ./a"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nawk: ./a:2: BEGIN { print \"Hello, world!\" + }\nawk: ./a:2:                                 ^ syntax error\n",
+   "script": "./a",
+   "test": "test_get_new_command_with_settings[test15]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.ll +1:2 && llc a.ll"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nllc: a.ll:1:2: error: expected top-level entity\n+\n^\n",
+   "script": "llc a.ll",
+   "test": "test_get_new_command_with_settings[test16]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor a.go +1:2 && go build a.go"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\ncan't load package:\na.go:1:2: expected 'package', found '+'\n",
+   "script": "go build a.go",
+   "test": "test_get_new_command_with_settings[test17]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor Makefile +2 && make"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nbidule\nmake: bidule: Command not found\nMakefile:2: recipe for target 'target' failed\nmake: *** [target] Error 127\n",
+   "script": "make",
+   "test": "test_get_new_command_with_settings[test18]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor /home/martin/.config/git/config +1 && git st"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nfatal: bad config file line 1 in /home/martin/.config/git/config\n",
+   "script": "git st",
+   "test": "test_get_new_command_with_settings[test19]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor /Users/pablo/Workspace/barebones/fuck.js +2:5 && node fuck.js asdf qwer"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n/Users/pablo/Workspace/barebones/fuck.js:2\nconole.log(arg);  // this should read console.log(arg);\n^\nReferenceError: conole is not defined\n    at /Users/pablo/Workspace/barebones/fuck.js:2:5\n    at Array.forEach (native)\n    at Object.<anonymous> (/Users/pablo/Workspace/barebones/fuck.js:1:85)\n    at Module._compile (module.js:460:26)\n    at Object.Module._extensions..js (module.js:478:10)\n    at Module.load (module.js:355:32)\n    at Function.Module._load (module.js:310:12)\n    at Function.Module.runMain (module.js:501:10)\n    at startup (node.js:129:16)\n    at node.js:814:3\n",
+   "script": "node fuck.js asdf qwer",
+   "test": "test_get_new_command_with_settings[test20]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor ./tests/rules/test_systemctl.py +17:80 && pep8"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\n./tests/rules/test_systemctl.py:17:80: E501 line too long (93 > 79 characters)\n./tests/rules/test_systemctl.py:18:80: E501 line too long (103 > 79 characters)\n./tests/rules/test_whois.py:20:80: E501 line too long (89 > 79 characters)\n./tests/rules/test_whois.py:22:80: E501 line too long (83 > 79 characters)\n",
+   "script": "pep8",
+   "test": "test_get_new_command_with_settings[test21]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "dummy_editor /home/thefuck/tests/rules/test_fix_file.py +218 && pytest"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig",
+    "test"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "\nmonkeypatch = <_pytest.monkeypatch.monkeypatch object at 0x7fdb76a25b38>\ntest = ('fish a.sh', '/tmp/fix-error/a.sh', 2, None, '', \"\\nfish: Unknown command 'foo'\\n/tmp/fix-error/a.sh (line 2): foo\\n                              ^\\n\")\n\n    @pytest.mark.parametrize('test', tests)\n    @pytest.mark.usefixtures('no_memoize')\n    def test_get_new_command(monkeypatch, test):\n>       mocker.patch('os.path.isfile', return_value=True)\nE       NameError: name 'mocker' is not defined\n\n/home/thefuck/tests/rules/test_fix_file.py:218: NameError\n",
+   "script": "pytest",
+   "test": "test_get_new_command_with_settings[test22]"
+  }
+ ],
+ "rule": "fix_file",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

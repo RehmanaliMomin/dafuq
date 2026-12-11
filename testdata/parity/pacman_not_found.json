@@ -1,0 +1,161 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: target not found: llc",
+   "script": "yay -S llc",
+   "test": "test_match_mocked[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: target not found: llc",
+   "script": "pikaur -S llc",
+   "test": "test_match_mocked[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: target not found: llc",
+   "script": "yaourt -S llc",
+   "test": "test_match_mocked[command2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: target not found: llc",
+   "script": "pacman llc",
+   "test": "test_match_mocked[command3]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: target not found: llc",
+   "script": "sudo pacman llc",
+   "test": "test_match_mocked[command4]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "yay -S extra/llvm",
+     "yay -S extra/llvm35"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "fixed",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: target not found: llc",
+   "script": "yay -S llc",
+   "test": "test_get_new_command_mocked[command0-fixed0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "pikaur -S extra/llvm",
+     "pikaur -S extra/llvm35"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "fixed",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: target not found: llc",
+   "script": "pikaur -S llc",
+   "test": "test_get_new_command_mocked[command1-fixed1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "yaourt -S extra/llvm",
+     "yaourt -S extra/llvm35"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "fixed",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: target not found: llc",
+   "script": "yaourt -S llc",
+   "test": "test_get_new_command_mocked[command2-fixed2]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "pacman -S extra/llvm",
+     "pacman -S extra/llvm35"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "fixed",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: target not found: llc",
+   "script": "pacman -S llc",
+   "test": "test_get_new_command_mocked[command3-fixed3]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "sudo pacman -S extra/llvm",
+     "sudo pacman -S extra/llvm35"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "fixed",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: target not found: llc",
+   "script": "sudo pacman -S llc",
+   "test": "test_get_new_command_mocked[command4-fixed4]"
+  }
+ ],
+ "rule": "pacman_not_found",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

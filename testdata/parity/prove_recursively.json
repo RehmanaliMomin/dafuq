@@ -1,0 +1,166 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "isdir",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isdir",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+   "script": "prove -lv t",
+   "test": "test_match[prove -lv t-Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\\nResult: NOTESTS]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "isdir",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isdir",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+   "script": "prove app/t",
+   "test": "test_match[prove app/t-Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\\nResult: NOTESTS]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "isdir",
+    "isdir_result",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isdir",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+   "script": "prove -lv t",
+   "test": "test_not_match[prove -lv t-Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\\nResult: NOTESTS-False]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "isdir",
+    "isdir_result",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isdir",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+   "script": "prove -r t",
+   "test": "test_not_match[prove -r t-Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\\nResult: NOTESTS-True]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "isdir",
+    "isdir_result",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isdir",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+   "script": "prove --recurse t",
+   "test": "test_not_match[prove --recurse t-Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\\nResult: NOTESTS-True]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "prove -r -lv t"
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+   "script": "prove -lv t",
+   "test": "test_get_new_command[prove -lv t-prove -r -lv t]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "prove -r t"
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Files=0, Tests=0,  0 wallclock secs ( 0.00 usr +  0.00 sys =  0.00 CPU)\nResult: NOTESTS",
+   "script": "prove t",
+   "test": "test_get_new_command[prove t-prove -r t]"
+  }
+ ],
+ "rule": "prove_recursively",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,5946 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.Z",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.Z]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.bz2",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.bz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.gz",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.gz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.lz",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.lzma",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lzma]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.xz",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.xz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.taz",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.taz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tb2",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tb2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tbz",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tbz2",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tgz",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tgz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tlz",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tlz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.txz",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.txz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tz",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.Z\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.Z]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.bz2\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.bz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.gz\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.gz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.lz\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.lzma\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lzma]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.xz\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.xz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.taz\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.taz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tb2\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tb2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tbz\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tbz2\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tgz\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tgz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tlz\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tlz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.txz\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.txz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tz\"",
+   "test": "test_match[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.Z",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.Z]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.bz2",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.bz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.gz",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.gz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.lz",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.lzma",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lzma]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.xz",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.xz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.taz",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.taz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tb2",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tb2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tbz",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tbz2",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tgz",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tgz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tlz",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tlz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.txz",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.txz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tz",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.Z\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.Z]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.bz2\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.bz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.gz\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.gz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.lz\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.lzma\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lzma]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.xz\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.xz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.taz\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.taz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tb2\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tb2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tbz\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tbz2\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tgz\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tgz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tlz\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tlz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.txz\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.txz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tz\"",
+   "test": "test_match[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.Z",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.Z]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.bz2",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.bz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.gz",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.gz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.lz",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.lzma",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lzma]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.xz",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.xz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.taz",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.taz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tb2",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tb2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tbz",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tbz2",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tgz",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tgz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tlz",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tlz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.txz",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.txz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tz",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.Z\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.Z]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.bz2\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.bz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.gz\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.gz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.lz\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.lzma\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lzma]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.xz\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.xz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.taz\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.taz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tb2\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tb2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tbz\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tbz2\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tgz\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tgz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tlz\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tlz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.txz\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.txz]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tz\"",
+   "test": "test_match[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tar",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tar.Z",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.Z]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tar.bz2",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.bz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tar.gz",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.gz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tar.lz",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tar.lzma",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lzma]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tar.xz",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.xz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.taz",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.taz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tb2",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tb2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tbz",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tbz2",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tgz",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tgz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tlz",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tlz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.txz",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.txz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf foo.tz",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tar\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.Z\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.Z]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.bz2\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.bz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.gz\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.gz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.lz\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.lzma\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lzma]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.xz\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.xz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.taz\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.taz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tb2\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tb2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tbz\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tbz2\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tgz\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tgz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tlz\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tlz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.txz\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.txz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar xvf \"foo bar.tz\"",
+   "test": "test_side_effect[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tar",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tar.Z",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.Z]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tar.bz2",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.bz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tar.gz",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.gz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tar.lz",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tar.lzma",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lzma]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tar.xz",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.xz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.taz",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.taz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tb2",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tb2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tbz",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tbz2",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tgz",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tgz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tlz",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tlz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.txz",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.txz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf foo.tz",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.Z\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.Z]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.bz2\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.bz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.gz\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.gz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.lz\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.lzma\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lzma]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.xz\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.xz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.taz\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.taz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tb2\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tb2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tbz\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tbz2\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tgz\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tgz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tlz\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tlz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.txz\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.txz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar -xvf \"foo bar.tz\"",
+   "test": "test_side_effect[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tar",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tar.Z",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.Z]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tar.bz2",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.bz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tar.gz",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.gz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tar.lz",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tar.lzma",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lzma]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tar.xz",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.xz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.taz",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.taz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tb2",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tb2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tbz",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tbz2",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tgz",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tgz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tlz",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tlz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.txz",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.txz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f foo.tz",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.Z\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.Z]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.bz2\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.bz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.gz\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.gz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.lz\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.lzma\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lzma]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.xz\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.xz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.taz\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.taz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tb2\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tb2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tbz\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tbz2\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz2]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tgz\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tgz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tlz\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tlz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.txz\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.txz]"
+  },
+  {
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tz\"",
+   "test": "test_side_effect[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tar -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tar.Z -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.Z",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.Z]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tar.bz2 -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.bz2",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.bz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tar.gz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.gz",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.gz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tar.lz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.lz",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tar.lzma -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.lzma",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lzma]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tar.xz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tar.xz",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.xz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.taz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.taz",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.taz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tb2 -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tb2",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tb2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tbz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tbz",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tbz2 -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tbz2",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tgz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tgz",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tgz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tlz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tlz",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tlz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.txz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.txz",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.txz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar xvf foo.tz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf foo.tz",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.Z\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.Z\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.Z]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.bz2\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.bz2\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.bz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.gz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.gz\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.gz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.lz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.lz\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.lzma\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.lzma\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lzma]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tar.xz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tar.xz\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.xz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.taz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.taz\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.taz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tb2\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tb2\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tb2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tbz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tbz\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tbz2\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tbz2\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tgz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tgz\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tgz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tlz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tlz\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tlz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.txz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.txz\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.txz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar xvf \"foo bar.tz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar xvf \"foo bar.tz\"",
+   "test": "test_get_new_command[tar xvf {}-mkdir -p {dir} && tar xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tar -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tar.Z -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.Z",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.Z]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tar.bz2 -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.bz2",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.bz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tar.gz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.gz",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.gz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tar.lz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.lz",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tar.lzma -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.lzma",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lzma]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tar.xz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tar.xz",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.xz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.taz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.taz",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.taz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tb2 -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tb2",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tb2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tbz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tbz",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tbz2 -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tbz2",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tgz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tgz",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tgz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tlz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tlz",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tlz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.txz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.txz",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.txz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar -xvf foo.tz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf foo.tz",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-foo{}-foo{}-foo{}-.tz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.Z\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.Z\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.Z]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.bz2\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.bz2\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.bz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.gz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.gz\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.gz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.lz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.lz\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.lzma\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.lzma\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lzma]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tar.xz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tar.xz\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.xz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.taz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.taz\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.taz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tb2\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tb2\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tb2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tbz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tbz\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tbz2\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tbz2\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tgz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tgz\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tgz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tlz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tlz\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tlz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.txz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.txz\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.txz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar -xvf \"foo bar.tz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar -xvf \"foo bar.tz\"",
+   "test": "test_get_new_command[tar -xvf {}-mkdir -p {dir} && tar -xvf {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tar -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tar.Z -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.Z",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.Z]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tar.bz2 -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.bz2",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.bz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tar.gz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.gz",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.gz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tar.lz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.lz",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tar.lzma -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.lzma",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.lzma]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tar.xz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tar.xz",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tar.xz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.taz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.taz",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.taz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tb2 -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tb2",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tb2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tbz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tbz",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tbz2 -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tbz2",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tbz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tgz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tgz",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tgz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tlz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tlz",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tlz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.txz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.txz",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.txz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p foo && tar --extract -f foo.tz -C foo"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f foo.tz",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-foo{}-foo{}-foo{}-.tz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.Z\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.Z\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.Z]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.bz2\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.bz2\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.bz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.gz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.gz\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.gz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.lz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.lz\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.lzma\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.lzma\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.lzma]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tar.xz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tar.xz\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tar.xz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.taz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.taz\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.taz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tb2\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tb2\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tb2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tbz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tbz\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tbz2\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tbz2\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tbz2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tgz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tgz\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tgz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tlz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tlz\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tlz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.txz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.txz\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.txz]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p 'foo bar' && tar --extract -f \"foo bar.tz\" -C 'foo bar'"
+   },
+   "fixtures": [
+    "ext",
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "quoted",
+    "script",
+    "tar_error",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "unquoted"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "tar --extract -f \"foo bar.tz\"",
+   "test": "test_get_new_command[tar --extract -f {}-mkdir -p {dir} && tar --extract -f {filename} -C {dir}-\"foo bar{}\"-foo bar{}-'foo bar{}'-.tz]"
+  }
+ ],
+ "rule": "dirty_untar",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

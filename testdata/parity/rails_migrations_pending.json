@@ -1,0 +1,74 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nMigrations are pending. To resolve this issue, run:\n\n        rails db:migrate RAILS_ENV=development\n",
+   "script": "",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nMigrations are pending. To resolve this issue, run:\n\n        bin/rails db:migrate RAILS_ENV=test\n",
+   "script": "",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "Environment data not found in the schema. To resolve this issue, run: \n\n",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "rails db:migrate RAILS_ENV=development && bin/rspec"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nMigrations are pending. To resolve this issue, run:\n\n        rails db:migrate RAILS_ENV=development\n",
+   "script": "bin/rspec",
+   "test": "test_get_new_command[command0-rails db:migrate RAILS_ENV=development && bin/rspec]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "bin/rails db:migrate RAILS_ENV=test && bin/rspec"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nMigrations are pending. To resolve this issue, run:\n\n        bin/rails db:migrate RAILS_ENV=test\n",
+   "script": "bin/rspec",
+   "test": "test_get_new_command[command1-bin/rails db:migrate RAILS_ENV=test && bin/rspec]"
+  }
+ ],
+ "rule": "rails_migrations_pending",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,183 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "return_value"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "vim: command not found",
+   "script": "vim",
+   "test": "test_match_mocked[command0-return_value0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "return_value"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "sudo: vim: command not found",
+   "script": "sudo vim",
+   "test": "test_match_mocked[command1-return_value1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "vim",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "sudo vim",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "",
+   "test": "test_not_match[command3]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "None -S extra/gvim && vim",
+     "None -S extra/gvim-python3 && vim",
+     "None -S extra/vim && vim",
+     "None -S extra/vim-minimal && vim",
+     "None -S extra/vim-python3 && vim"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command",
+    "return_value"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "vim",
+   "test": "test_get_new_command_mocked[command0-new_command0-return_value0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "None -S extra/gvim && sudo vim",
+     "None -S extra/gvim-python3 && sudo vim",
+     "None -S extra/vim && sudo vim",
+     "None -S extra/vim-minimal && sudo vim",
+     "None -S extra/vim-python3 && sudo vim"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command",
+    "return_value"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "sudo vim",
+   "test": "test_get_new_command_mocked[command1-new_command1-return_value1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "None -S extra/imagemagick && convert"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command",
+    "return_value"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "convert",
+   "test": "test_get_new_command_mocked[command2-new_command2-extra/imagemagick 6.9.1.0-1\\t/usr/bin/convert]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "None -S core/sudo && sudo"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command",
+    "return_value"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "sudo",
+   "test": "test_get_new_command_mocked[command3-new_command3-core/sudo 1.8.13-13/usr/bin/sudo]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "None -S extra/imagemagick && sudo convert"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command",
+    "return_value"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "sudo convert",
+   "test": "test_get_new_command_mocked[command4-new_command4-extra/imagemagick 6.9.1.0-1\\t/usr/bin/convert]"
+  }
+ ],
+ "rule": "pacman",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,62 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such subcommand\n\n        Did you mean `build`?\n",
+   "script": "cargo buid",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: no such subcommand\n\n\tDid you mean `build`?\n",
+   "script": "cargo buils",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "cargo build"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "No such subcommand\n\n        Did you mean `build`?\n",
+   "script": "cargo buid",
+   "test": "test_get_new_command[command0-cargo build]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "cargo build"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: no such subcommand\n\n\tDid you mean `build`?\n",
+   "script": "cargo buils",
+   "test": "test_get_new_command[command1-cargo build]"
+  }
+ ],
+ "rule": "cargo_no_command",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

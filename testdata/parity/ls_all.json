@@ -1,0 +1,56 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "ls",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "file.py\n",
+   "script": "ls",
+   "test": "test_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ls -A empty_dir"
+   },
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "ls empty_dir",
+   "test": "test_get_new_command"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ls -A"
+   },
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "ls",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "ls_all",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

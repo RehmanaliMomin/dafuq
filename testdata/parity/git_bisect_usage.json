@@ -1,0 +1,144 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+   "script": "git bisect strt",
+   "test": "test_match[git bisect strt]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+   "script": "git bisect rset",
+   "test": "test_match[git bisect rset]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+   "script": "git bisect goood",
+   "test": "test_match[git bisect goood]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git bisect",
+   "test": "test_not_match[git bisect]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git bisect start",
+   "test": "test_not_match[git bisect start]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git bisect good",
+   "test": "test_not_match[git bisect good]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git bisect good",
+     "git bisect old",
+     "git bisect log"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_cmd",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+   "script": "git bisect goood",
+   "test": "test_get_new_command[git bisect goood-new_cmd0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git bisect start",
+     "git bisect terms",
+     "git bisect reset"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_cmd",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+   "script": "git bisect strt",
+   "test": "test_get_new_command[git bisect strt-new_cmd1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git bisect reset",
+     "git bisect next",
+     "git bisect start"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_cmd",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "usage: git bisect [help|start|bad|good|new|old|terms|skip|next|reset|visualize|replay|log|run]",
+   "script": "git bisect rset",
+   "test": "test_get_new_command[git bisect rset-new_cmd2]"
+  }
+ ],
+ "rule": "git_bisect_usage",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

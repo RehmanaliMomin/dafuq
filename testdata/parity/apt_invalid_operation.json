@@ -1,0 +1,192 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "E: Invalid operation saerch",
+   "script": "apt",
+   "test": "test_match[apt-E: Invalid operation saerch]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "E: Invalid operation isntall",
+   "script": "apt-get",
+   "test": "test_match[apt-get-E: Invalid operation isntall]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "E: Invalid operation rumove",
+   "script": "apt-cache",
+   "test": "test_match[apt-cache-E: Invalid operation rumove]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "E: Invalid operation vim",
+   "script": "vim",
+   "test": "test_not_match[vim-E: Invalid operation vim]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "apt-get",
+   "test": "test_not_match[apt-get-]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "apt-get install vim",
+     "apt-get dist-upgrade vim",
+     "apt-get download vim"
+    ]
+   },
+   "fixtures": [
+    "help_text",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "result",
+    "script",
+    "set_help"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "subprocess.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "apt 1.0.10.2ubuntu1 for amd64 compiled on Oct  5 2015 15:55:05\nUsage: apt-get [options] command\n       apt-get [options] install|remove pkg1 [pkg2 ...]\n       apt-get [options] source pkg1 [pkg2 ...]\n\napt-get is a simple command line interface for downloading and\ninstalling packages. The most frequently used commands are update\nand install.\n\nCommands:\n   update - Retrieve new lists of packages\n   upgrade - Perform an upgrade\n   install - Install new packages (pkg is libc6 not libc6.deb)\n   remove - Remove packages\n   autoremove - Remove automatically all unused packages\n   purge - Remove packages and config files\n   source - Download source archives\n   build-dep - Configure build-dependencies for source packages\n   dist-upgrade - Distribution upgrade, see apt-get(8)\n   dselect-upgrade - Follow dselect selections\n   clean - Erase downloaded archive files\n   autoclean - Erase old downloaded archive files\n   check - Verify that there are no broken dependencies\n   changelog - Download and display the changelog for the given package\n   download - Download the binary package into the current directory\n\nOptions:\n  -h  This help text.\n  -q  Loggable output - no progress indicator\n  -qq No output except for errors\n  -d  Download only - do NOT install or unpack archives\n  -s  No-act. Perform ordering simulation\n  -y  Assume Yes to all queries and do not prompt\n  -f  Attempt to correct a system with broken dependencies in place\n  -m  Attempt to continue if archives are unlocatable\n  -u  Show a list of upgraded packages as well\n  -b  Build the source package after fetching it\n  -V  Show verbose version numbers\n  -c=? Read this configuration file\n  -o=? Set an arbitrary configuration option, eg -o dir::cache=/tmp\nSee the apt-get(8), sources.list(5) and apt.conf(5) manual\npages for more information and options.\n                       This APT has Super Cow Powers.\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "E: Invalid operation isntall",
+   "script": "apt-get isntall vim",
+   "test": "test_get_new_command[apt-get isntall vim-E: Invalid operation isntall-help_text0-apt-get install vim]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "apt search vim",
+     "apt show vim",
+     "apt update vim"
+    ]
+   },
+   "fixtures": [
+    "help_text",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "result",
+    "script",
+    "set_help"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "subprocess.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "apt 1.0.10.2ubuntu1 for amd64 compiled on Oct  5 2015 15:55:05\nUsage: apt [options] command\n\nCLI for apt.\nBasic commands:\n list - list packages based on package names\n search - search in package descriptions\n show - show package details\n\n update - update list of available packages\n\n install - install packages\n remove  - remove packages\n\n upgrade - upgrade the system by installing/upgrading packages\n full-upgrade - upgrade the system by removing/installing/upgrading packages\n\n edit-sources - edit the source information file\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "E: Invalid operation saerch",
+   "script": "apt saerch vim",
+   "test": "test_get_new_command[apt saerch vim-E: Invalid operation saerch-help_text1-apt search vim]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "apt remove vim"
+    ]
+   },
+   "fixtures": [
+    "help_text",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "pytestconfig",
+    "result",
+    "script",
+    "set_help"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "subprocess.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "apt 1.0.10.2ubuntu1 for amd64 compiled on Oct  5 2015 15:55:05\nUsage: apt [options] command\n\nCLI for apt.\nBasic commands:\n list - list packages based on package names\n search - search in package descriptions\n show - show package details\n\n update - update list of available packages\n\n install - install packages\n remove  - remove packages\n\n upgrade - upgrade the system by installing/upgrading packages\n full-upgrade - upgrade the system by removing/installing/upgrading packages\n\n edit-sources - edit the source information file\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "E: Invalid operation uninstall",
+   "script": "apt uninstall vim",
+   "test": "test_get_new_command[apt uninstall vim-E: Invalid operation uninstall-help_text2-apt remove vim]"
+  }
+ ],
+ "rule": "apt_invalid_operation",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

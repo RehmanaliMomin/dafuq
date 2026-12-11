@@ -1,0 +1,226 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "filename",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "unzip café",
+   "test": "test_match[unzip caf\\xe9-caf\\xe9.zip]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "filename",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "unzip café.zip",
+   "test": "test_match[unzip caf\\xe9.zip-caf\\xe9.zip]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "filename",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "unzip foo",
+   "test": "test_match[unzip foo-foo.zip]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "filename",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "unzip foo.zip",
+   "test": "test_match[unzip foo.zip-foo.zip]"
+  },
+  {
+   "fixtures": [
+    "filename",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "unzip café",
+   "test": "test_side_effect[unzip caf\\xe9-caf\\xe9.zip]"
+  },
+  {
+   "fixtures": [
+    "filename",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "unzip café.zip",
+   "test": "test_side_effect[unzip caf\\xe9.zip-caf\\xe9.zip]"
+  },
+  {
+   "fixtures": [
+    "filename",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "unzip foo",
+   "test": "test_side_effect[unzip foo-foo.zip]"
+  },
+  {
+   "fixtures": [
+    "filename",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "side_effect",
+   "mocks": [],
+   "new_script": null,
+   "output": "",
+   "script": "unzip foo.zip",
+   "test": "test_side_effect[unzip foo.zip-foo.zip]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "unzip café -d 'café'"
+   },
+   "fixtures": [
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "unzip café",
+   "test": "test_get_new_command[unzip caf\\xe9-unzip caf\\xe9 -d 'caf\\xe9'-caf\\xe9.zip]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "unzip foo -d foo"
+   },
+   "fixtures": [
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "unzip foo",
+   "test": "test_get_new_command[unzip foo-unzip foo -d foo-foo.zip]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "unzip 'foo bar.zip' -d 'foo bar'"
+   },
+   "fixtures": [
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "unzip 'foo bar.zip'",
+   "test": "test_get_new_command[unzip 'foo bar.zip'-unzip 'foo bar.zip' -d 'foo bar'-foo.zip]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "unzip foo.zip -d foo"
+   },
+   "fixtures": [
+    "filename",
+    "fixed",
+    "monkeypatch",
+    "script",
+    "tmp_path",
+    "tmp_path_factory",
+    "tmpdir",
+    "zip_error"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "unzip foo.zip",
+   "test": "test_get_new_command[unzip foo.zip-unzip foo.zip -d foo-foo.zip]"
+  }
+ ],
+ "rule": "dirty_unzip",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

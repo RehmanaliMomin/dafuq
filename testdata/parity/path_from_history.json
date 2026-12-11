@@ -1,0 +1,348 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "history",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "cd /opt/java",
+       "ls ~/work/project/"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.Path",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "expanduser": {
+         "__mock__": true,
+         "return_value": {
+          "__mock__": true,
+          "children": {
+           "exists": {
+            "__mock__": true,
+            "return_value": {
+             "__repr__": "True"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "no such file or directory: project",
+   "script": "ls project",
+   "test": "test_match[ls project-no such file or directory: project]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "history",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "cd /opt/java",
+       "ls ~/work/project/"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.Path",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "expanduser": {
+         "__mock__": true,
+         "return_value": {
+          "__mock__": true,
+          "children": {
+           "exists": {
+            "__mock__": true,
+            "return_value": {
+             "__repr__": "True"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "can't cd to project",
+   "script": "cd project",
+   "test": "test_match[cd project-can't cd to project]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "history",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "cd /opt/java",
+       "ls ~/work/project/"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.Path",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "expanduser": {
+         "__mock__": true,
+         "return_value": {
+          "__mock__": true,
+          "children": {
+           "exists": {
+            "__mock__": true,
+            "return_value": {
+             "__repr__": "True"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "no such file or directory: project",
+   "script": "myapp cats",
+   "test": "test_not_match[myapp cats-no such file or directory: project]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "history",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "cd /opt/java",
+       "ls ~/work/project/"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.Path",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "expanduser": {
+         "__mock__": true,
+         "return_value": {
+          "__mock__": true,
+          "children": {
+           "exists": {
+            "__mock__": true,
+            "return_value": {
+             "__repr__": "True"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "",
+   "script": "cd project",
+   "test": "test_not_match[cd project-]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "ls ~/work/project"
+    ]
+   },
+   "fixtures": [
+    "history",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "cd /opt/java",
+       "ls ~/work/project/"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.Path",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "expanduser": {
+         "__mock__": true,
+         "return_value": {
+          "__mock__": true,
+          "children": {
+           "exists": {
+            "__mock__": true,
+            "return_value": {
+             "__repr__": "True"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "no such file or directory: project",
+   "script": "ls project",
+   "test": "test_get_new_command[ls project-no such file or directory: project-ls ~/work/project]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "cd /opt/java"
+    ]
+   },
+   "fixtures": [
+    "history",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "cd /opt/java",
+       "ls ~/work/project/"
+      ]
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.path_from_history.Path",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "expanduser": {
+         "__mock__": true,
+         "return_value": {
+          "__mock__": true,
+          "children": {
+           "exists": {
+            "__mock__": true,
+            "return_value": {
+             "__repr__": "True"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "can't cd to java",
+   "script": "cd java",
+   "test": "test_get_new_command[cd java-can't cd to java-cd /opt/java]"
+  }
+ ],
+ "rule": "path_from_history",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

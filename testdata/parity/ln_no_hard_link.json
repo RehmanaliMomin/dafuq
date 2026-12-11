@@ -1,0 +1,193 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "ln: ‘barDir’: hard link not allowed for directory",
+   "script": "ln barDir barLink",
+   "test": "test_match[ln barDir barLink-ln: \\u2018barDir\\u2019: {}]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "ln: ‘a’: hard link not allowed for directory",
+   "script": "sudo ln a b",
+   "test": "test_match[sudo ln a b-ln: \\u2018a\\u2019: {}]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "ln: ‘a’: hard link not allowed for directory",
+   "script": "sudo ln -nbi a b",
+   "test": "test_match[sudo ln -nbi a b-ln: \\u2018a\\u2019: {}]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "",
+   "test": "test_not_match[-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "... hard link",
+   "script": "ln a b",
+   "test": "test_not_match[ln a b-... hard link]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "... hard link",
+   "script": "sudo ln a b",
+   "test": "test_not_match[sudo ln a b-... hard link]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "hard link not allowed for directory",
+   "script": "a b",
+   "test": "test_not_match[a b-hard link not allowed for directory]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ln -s barDir barLink"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "ln barDir barLink",
+   "test": "test_get_new_command[ln barDir barLink-ln -s barDir barLink]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo ln -s barDir barLink"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "sudo ln barDir barLink",
+   "test": "test_get_new_command[sudo ln barDir barLink-sudo ln -s barDir barLink]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo ln -s -nbi a b"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "sudo ln -nbi a b",
+   "test": "test_get_new_command[sudo ln -nbi a b-sudo ln -s -nbi a b]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ln -s -nbi a b && ls"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "ln -nbi a b && ls",
+   "test": "test_get_new_command[ln -nbi a b && ls-ln -s -nbi a b && ls]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ln -s a ln"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "ln a ln",
+   "test": "test_get_new_command[ln a ln-ln -s a ln]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo ln -s a ln"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "sudo ln a ln",
+   "test": "test_get_new_command[sudo ln a ln-sudo ln -s a ln]"
+  }
+ ],
+ "rule": "ln_no_hard_link",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

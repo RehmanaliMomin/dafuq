@@ -1,0 +1,219 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+   "script": "git checkout unknown",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+   "script": "git commit unknown",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: pathspec 'unknown' did not match any file(s) known to git.\nDid you forget to 'git add'?'",
+   "script": "git submodule update unknown",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git checkout known",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git commit known",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git checkout -b unknown"
+    ]
+   },
+   "fixtures": [
+    "branches",
+    "command",
+    "git_branch",
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "pytestconfig"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "subprocess.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": ""
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+   "script": "git checkout unknown",
+   "test": "test_get_new_command[-command0-new_command0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git branch unknown && git commit unknown"
+    ]
+   },
+   "fixtures": [
+    "branches",
+    "command",
+    "git_branch",
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "pytestconfig"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "subprocess.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": ""
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+   "script": "git commit unknown",
+   "test": "test_get_new_command[-command1-new_command1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git checkout test-random-branch-123",
+     "git checkout -b tst-rdm-brnch-123"
+    ]
+   },
+   "fixtures": [
+    "branches",
+    "command",
+    "git_branch",
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "pytestconfig"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "subprocess.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "  test-random-branch-123"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "error: pathspec 'tst-rdm-brnch-123' did not match any file(s) known to git.",
+   "script": "git checkout tst-rdm-brnch-123",
+   "test": "test_get_new_command[  test-random-branch-123-command2-new_command2]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git commit test-random-branch-123"
+    ]
+   },
+   "fixtures": [
+    "branches",
+    "command",
+    "git_branch",
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "pytestconfig"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "subprocess.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "  test-random-branch-123"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "error: pathspec 'tst-rdm-brnch-123' did not match any file(s) known to git.",
+   "script": "git commit tst-rdm-brnch-123",
+   "test": "test_get_new_command[  test-random-branch-123-command3-new_command3]"
+  }
+ ],
+ "rule": "git_checkout",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

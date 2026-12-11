@@ -1,0 +1,238 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: did you mean `--patch` (with two dashes ?)",
+   "script": "git add -patch",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: did you mean `--patch` (with two dashes ?)",
+   "script": "git checkout -patch",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: did you mean `--amend` (with two dashes ?)",
+   "script": "git commit -amend",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: did you mean `--tags` (with two dashes ?)",
+   "script": "git push -tags",
+   "test": "test_match[command3]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: did you mean `--continue` (with two dashes ?)",
+   "script": "git rebase -continue",
+   "test": "test_match[command4]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git add --patch",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git checkout --patch",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git commit --amend",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git push --tags",
+   "test": "test_not_match[command3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git rebase --continue",
+   "test": "test_not_match[command4]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git add --patch"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: did you mean `--patch` (with two dashes ?)",
+   "script": "git add -patch",
+   "test": "test_get_new_command[command0-git add --patch]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git checkout --patch"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: did you mean `--patch` (with two dashes ?)",
+   "script": "git checkout -patch",
+   "test": "test_get_new_command[command1-git checkout --patch]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git checkout --patch"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: did you mean `--patch` (with two dashes ?)",
+   "script": "git checkout -patch",
+   "test": "test_get_new_command[command2-git checkout --patch]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git init --bare"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: did you mean `--bare` (with two dashes ?)",
+   "script": "git init -bare",
+   "test": "test_get_new_command[command3-git init --bare]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git commit --amend"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: did you mean `--amend` (with two dashes ?)",
+   "script": "git commit -amend",
+   "test": "test_get_new_command[command4-git commit --amend]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --tags"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: did you mean `--tags` (with two dashes ?)",
+   "script": "git push -tags",
+   "test": "test_get_new_command[command5-git push --tags]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git rebase --continue"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: did you mean `--continue` (with two dashes ?)",
+   "script": "git rebase -continue",
+   "test": "test_get_new_command[command6-git rebase --continue]"
+  }
+ ],
+ "rule": "git_two_dashes",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

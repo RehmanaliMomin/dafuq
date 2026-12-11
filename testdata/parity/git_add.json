@@ -1,0 +1,199 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "script",
+    "target"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "Path.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+   "script": "git submodule update unknown",
+   "test": "test_match[git submodule update unknown-unknown]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "script",
+    "target"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "Path.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+   "script": "git commit unknown",
+   "test": "test_match[git commit unknown-unknown]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "script",
+    "target"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "Path.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "error: pathspec '' did not match any file(s) known to git.",
+   "script": "git submodule update known",
+   "test": "test_not_match[git submodule update known--True]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "script",
+    "target"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "Path.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "error: pathspec '' did not match any file(s) known to git.",
+   "script": "git commit known",
+   "test": "test_not_match[git commit known--True]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "exists",
+    "mocker",
+    "monkeypatch",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "script",
+    "target"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "Path.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "error: pathspec '<pytest_fixture(<function output at 0x1100743b0>)>' did not match any file(s) known to git.",
+   "script": "git submodule update known",
+   "test": "test_not_match[git submodule update known-output-False]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git add -- unknown && git submodule update unknown"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "script",
+    "target"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "Path.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+   "script": "git submodule update unknown",
+   "test": "test_get_new_command[git submodule update unknown-unknown-git add -- unknown && git submodule update unknown]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git add -- unknown && git commit unknown"
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "path_exists",
+    "pytestconfig",
+    "script",
+    "target"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "Path.exists",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "error: pathspec 'unknown' did not match any file(s) known to git.",
+   "script": "git commit unknown",
+   "test": "test_get_new_command[git commit unknown-unknown-git add -- unknown && git commit unknown]"
+  }
+ ],
+ "rule": "git_add",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

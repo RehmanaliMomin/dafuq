@@ -1,0 +1,162 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+   "script": "./bin/hdfs dfs ls",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+   "script": "hdfs dfs ls",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+   "script": "hdfs dfs ls /foo/bar",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "./bin/hdfs dfs -ls",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "./bin/hdfs dfs -ls /foo/bar",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "hdfs dfs -ls -R /foo/bar",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "",
+   "test": "test_not_match[command3]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "hdfs dfs -ls"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+   "script": "hdfs dfs ls",
+   "test": "test_get_new_command[command0-new_command0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "hdfs dfs -rm /foo/bar"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "rm: Unknown command\nDid you mean -rm?  This command begins with a dash.",
+   "script": "hdfs dfs rm /foo/bar",
+   "test": "test_get_new_command[command1-new_command1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "./bin/hdfs dfs -ls -R /foo/bar"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+   "script": "./bin/hdfs dfs ls -R /foo/bar",
+   "test": "test_get_new_command[command2-new_command2]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "./bin/hdfs dfs -Dtest=fred -ls -R /foo/bar"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "ls: Unknown command\nDid you mean -ls?  This command begins with a dash.",
+   "script": "./bin/hdfs dfs -Dtest=fred ls -R /foo/bar",
+   "test": "test_get_new_command[command3-new_command3]"
+  }
+ ],
+ "rule": "unknown_command",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,256 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "exists",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_wrapper.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "gradle: not found",
+   "script": "gradle tasks",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "exists",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_wrapper.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "gradle: not found",
+   "script": "gradle build",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "exists",
+    "gradlew",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_wrapper.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "gradle: not found",
+   "script": "gradle tasks",
+   "test": "test_not_match[command0-False-None]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "exists",
+    "gradlew",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_wrapper.which",
+     "value": {
+      "__mock__": true,
+      "return_value": "/usr/bin/gradle"
+     }
+    }
+   ],
+   "output": "command not found",
+   "script": "gradle tasks",
+   "test": "test_not_match[command1-True-/usr/bin/gradle]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "exists",
+    "gradlew",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "which"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    },
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_wrapper.which",
+     "value": {
+      "__mock__": true,
+      "return_value": null
+     }
+    }
+   ],
+   "output": "npm: not found",
+   "script": "npm tasks",
+   "test": "test_not_match[command2-True-None]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "./gradlew assemble"
+   },
+   "fixtures": [
+    "exists",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "",
+   "script": "gradle assemble",
+   "test": "test_get_new_command[gradle assemble-./gradlew assemble]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "./gradlew --help"
+   },
+   "fixtures": [
+    "exists",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "",
+   "script": "gradle --help",
+   "test": "test_get_new_command[gradle --help-./gradlew --help]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "./gradlew build -c"
+   },
+   "fixtures": [
+    "exists",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isfile",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "",
+   "script": "gradle build -c",
+   "test": "test_get_new_command[gradle build -c-./gradlew build -c]"
+  }
+ ],
+ "rule": "gradle_wrapper",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,45 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: Your local changes to the following files would be overwritten by merge:",
+   "script": "git stash pop",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git stash",
+   "test": "test_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git add --update && git stash pop && git reset ."
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: Your local changes to the following files would be overwritten by merge:",
+   "script": "git stash pop",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "git_stash_pop",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

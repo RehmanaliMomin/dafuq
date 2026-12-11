@@ -1,0 +1,105 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Terraform has no command named \"appyl\". Did you mean \"apply\"?",
+   "script": "terraform appyl",
+   "test": "test_match[terraform appyl-Terraform has no command named \"appyl\". Did you mean \"apply\"?]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Terraform has no command named \"destory\". Did you mean \"destroy\"?",
+   "script": "terraform destory",
+   "test": "test_match[terraform destory-Terraform has no command named \"destory\". Did you mean \"destroy\"?]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Terraform v0.12.2",
+   "script": "terraform --version",
+   "test": "test_not_match[terraform --version-Terraform v0.12.2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No changes. Infrastructure is up-to-date.",
+   "script": "terraform plan",
+   "test": "test_not_match[terraform plan-No changes. Infrastructure is up-to-date.]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Apply complete! Resources: 0 added, 0 changed, 0 destroyed.",
+   "script": "terraform apply",
+   "test": "test_not_match[terraform apply-Apply complete! Resources: 0 added, 0 changed, 0 destroyed.]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "terraform apply"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Terraform has no command named \"appyl\". Did you mean \"apply\"?",
+   "script": "terraform appyl",
+   "test": "test_get_new_command[terraform appyl-Terraform has no command named \"appyl\". Did you mean \"apply\"?-terraform apply]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "terraform destroy --some-other-option"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Terraform has no command named \"destory\". Did you mean \"destroy\"?",
+   "script": "terraform destory --some-other-option",
+   "test": "test_get_new_command[terraform destory --some-other-option-Terraform has no command named \"destory\". Did you mean \"destroy\"?-terraform destroy --some-other-option]"
+  }
+ ],
+ "rule": "terraform_no_command",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

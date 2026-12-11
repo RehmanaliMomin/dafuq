@@ -1,0 +1,135 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+   "script": "git rebase master",
+   "test": "test_match[git rebase master]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+   "script": "git rebase -skip",
+   "test": "test_match[git rebase -skip]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+   "script": "git rebase",
+   "test": "test_match[git rebase]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git rebase master",
+   "test": "test_not_match[git rebase master]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git rebase -abort",
+   "test": "test_not_match[git rebase -abort]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git rebase --abort",
+     "git rebase --skip",
+     "git rebase --continue",
+     "rm -fr \"/foo/bar/baz/egg/.git/rebase-merge\""
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+   "script": "git rebase master",
+   "test": "test_get_new_command[git rebase master-result0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git rebase --skip",
+     "git rebase --abort",
+     "git rebase --continue",
+     "rm -fr \"/foo/bar/baz/egg/.git/rebase-merge\""
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+   "script": "git rebase -skip",
+   "test": "test_get_new_command[git rebase -skip-result1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git rebase --skip",
+     "git rebase --abort",
+     "git rebase --continue",
+     "rm -fr \"/foo/bar/baz/egg/.git/rebase-merge\""
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\n\nIt seems that there is already a rebase-merge directory, and\nI wonder if you are in the middle of another rebase.  If that is the\ncase, please try\n\tgit rebase (--continue | --abort | --skip)\nIf that is not the case, please\n\trm -fr \"/foo/bar/baz/egg/.git/rebase-merge\"\nand run me again.  I am stopping in case you still have something\nvaluable there.\n",
+   "script": "git rebase",
+   "test": "test_get_new_command[git rebase-result2]"
+  }
+ ],
+ "rule": "git_rebase_merge_dir",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,37 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "tmux_ambiguous"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "ambiguous command: list, could be: list-buffers, list-clients, list-commands, list-keys, list-panes, list-sessions, list-windows",
+   "script": "tmux list",
+   "test": "test_match"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "tmux list-keys",
+     "tmux list-panes",
+     "tmux list-windows"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "tmux_ambiguous"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "ambiguous command: list, could be: list-buffers, list-clients, list-commands, list-keys, list-panes, list-sessions, list-windows",
+   "script": "tmux list",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "tmux",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

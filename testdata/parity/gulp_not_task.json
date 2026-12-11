@@ -1,0 +1,78 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "[00:41:11] Using gulpfile gulpfile.js\n[00:41:11] Task 'srve' is not in your gulpfile\n[00:41:11] Please check the documentation for proper gulpfile formatting\n",
+   "script": "gulp srve",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script",
+    "stdout"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "gulp serve",
+   "test": "test_not_march[gulp serve-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script",
+    "stdout"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "[00:41:11] Using gulpfile gulpfile.js\n[00:41:11] Task 'srve' is not in your gulpfile\n[00:41:11] Please check the documentation for proper gulpfile formatting\n",
+   "script": "cat srve",
+   "test": "test_not_march[cat srve-stdout1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "gulp serve",
+     "gulp default"
+    ]
+   },
+   "fixtures": [
+    "mocker",
+    "monkeypatch",
+    "pytestconfig"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "subprocess.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "serve \nbuild \ndefault \n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "[00:41:11] Using gulpfile gulpfile.js\n[00:41:11] Task 'srve' is not in your gulpfile\n[00:41:11] Please check the documentation for proper gulpfile formatting\n",
+   "script": "gulp srve",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "gulp_not_task",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

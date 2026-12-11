@@ -1,0 +1,67 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: The upstream branch of your current branch does not match\nthe name of your current branch.  To push to the upstream branch\non the remote, use\n\n    git push origin HEAD:bar\n\nTo push to the branch of the same name on the remote, use\n\n    git push origin foo\n\nTo choose either option permanently, see push.default in 'git help config'.\n",
+   "script": "git push",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "vim",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: The upstream branch of your current branch does not match\nthe name of your current branch.  To push to the upstream branch\non the remote, use\n\n    git push origin HEAD:bar\n\nTo push to the branch of the same name on the remote, use\n\n    git push origin foo\n\nTo choose either option permanently, see push.default in 'git help config'.\n",
+   "script": "git status",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git push",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push origin HEAD:bar"
+   },
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The upstream branch of your current branch does not match\nthe name of your current branch.  To push to the upstream branch\non the remote, use\n\n    git push origin HEAD:bar\n\nTo push to the branch of the same name on the remote, use\n\n    git push origin foo\n\nTo choose either option permanently, see push.default in 'git help config'.\n",
+   "script": "git push",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "git_push_different_branch_names",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

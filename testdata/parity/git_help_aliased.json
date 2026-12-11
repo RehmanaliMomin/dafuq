@@ -1,0 +1,92 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "`git st' is aliased to `status'",
+   "script": "git help st",
+   "test": "test_match[git help st-`git st' is aliased to `status']"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "`git ds' is aliased to `diff --staged'",
+   "script": "git help ds",
+   "test": "test_match[git help ds-`git ds' is aliased to `diff --staged']"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "GIT-STATUS(1)...Git Manual...GIT-STATUS(1)",
+   "script": "git help status",
+   "test": "test_not_match[git help status-GIT-STATUS(1)...Git Manual...GIT-STATUS(1)]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "GIT-DIFF(1)...Git Manual...GIT-DIFF(1)",
+   "script": "git help diff",
+   "test": "test_not_match[git help diff-GIT-DIFF(1)...Git Manual...GIT-DIFF(1)]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git help status"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "`git st' is aliased to `status'",
+   "script": "git help st",
+   "test": "test_get_new_command[git help st-`git st' is aliased to `status'-git help status]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git help diff"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "`git ds' is aliased to `diff --staged'",
+   "script": "git help ds",
+   "test": "test_get_new_command[git help ds-`git ds' is aliased to `diff --staged'-git help diff]"
+  }
+ ],
+ "rule": "git_help_aliased",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

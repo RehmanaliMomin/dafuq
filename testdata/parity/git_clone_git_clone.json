@@ -1,0 +1,75 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nfatal: Too many arguments.\n\nusage: git clone [<options>] [--] <repo> [<dir>]\n",
+   "script": "git clone git clone foo",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "",
+   "test": "test_not_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git branch",
+   "test": "test_not_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git clone foo",
+   "test": "test_not_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nfatal: Too many arguments.\n\nusage: git clone [<options>] [--] <repo> [<dir>]\n",
+   "script": "git clone foo bar baz",
+   "test": "test_not_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone foo"
+   },
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nfatal: Too many arguments.\n\nusage: git clone [<options>] [--] <repo> [<dir>]\n",
+   "script": "git clone git clone foo",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "git_clone_git_clone",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

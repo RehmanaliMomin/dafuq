@@ -1,0 +1,189 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "tsuru: \"tchururu\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tapp-log\n\tlogin\n\tlogout\n",
+   "script": "tsuru log",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "tsuru: \"tchururu\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tapp-list\n\tapp-log\n",
+   "script": "tsuru app-l",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "tsuru: \"tchururu\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tteam-user-list\n",
+   "script": "tsuru user-list",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "tsuru: \"tchururu\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\ttarget-list\n",
+   "script": "tsuru targetlist",
+   "test": "test_match[command3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "tsuru: \"tchururu\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n",
+   "script": "tsuru tchururu",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "tsuru version 0.16.0.",
+   "script": "tsuru version",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "tsuru version 0.16.0.\n\nUsage: tsuru command [args]\n",
+   "script": "tsuru help",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "- java\n- logstashgiro\n- newnode\n- nodejs\n- php\n- python\n- python3\n- ruby\n- ruby20\n- static\n",
+   "script": "tsuru platform-list",
+   "test": "test_not_match[command3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Error: App thefuck not found.",
+   "script": "tsuru env-get",
+   "test": "test_not_match[command4]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "tsuru login",
+     "tsuru logout",
+     "tsuru app-log"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_commands"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "tsuru: \"log\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tapp-log\n\tlogin\n\tlogout\n",
+   "script": "tsuru log",
+   "test": "test_get_new_command[command0-new_commands0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "tsuru app-log",
+     "tsuru app-list"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_commands"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "tsuru: \"app-l\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tapp-list\n\tapp-log\n",
+   "script": "tsuru app-l",
+   "test": "test_get_new_command[command1-new_commands1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "tsuru team-user-list"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_commands"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "tsuru: \"user-list\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\tteam-user-list\n",
+   "script": "tsuru user-list",
+   "test": "test_get_new_command[command2-new_commands2]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "tsuru target-list"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_commands"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "tsuru: \"targetlist\" is not a tsuru command. See \"tsuru help\".\n\nDid you mean?\n\ttarget-list\n",
+   "script": "tsuru targetlist",
+   "test": "test_get_new_command[command3-new_commands3]"
+  }
+ ],
+ "rule": "tsuru_not_command",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

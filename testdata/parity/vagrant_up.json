@@ -1,0 +1,172 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "VM must be running to open SSH connection. Run `vagrant up`\nto start the virtual machine.",
+   "script": "vagrant ssh",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "VM must be running to open SSH connection. Run `vagrant up`\nto start the virtual machine.",
+   "script": "vagrant ssh devbox",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "VM must be created before running this command. Run `vagrant up` first.",
+   "script": "vagrant rdp",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "VM must be created before running this command. Run `vagrant up` first.",
+   "script": "vagrant rdp devbox",
+   "test": "test_match[command3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "vagrant ssh",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "The machine with the name 'jeff' was not found configured for this Vagrant environment.",
+   "script": "vagrant ssh jeff",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "A Vagrant environment or target machine is required to run this command. Run `vagrant init` to create a new Vagrant environment. Or, get an ID of a target machine from `vagrant global-status` to run this command on. A final option is to change to a directory with a Vagrantfile and to try again.",
+   "script": "vagrant ssh",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "",
+   "test": "test_not_match[command3]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "vagrant up && vagrant ssh"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "VM must be running to open SSH connection. Run `vagrant up`\nto start the virtual machine.",
+   "script": "vagrant ssh",
+   "test": "test_get_new_command[command0-vagrant up && vagrant ssh]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "vagrant up devbox && vagrant ssh devbox",
+     "vagrant up && vagrant ssh devbox"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "VM must be running to open SSH connection. Run `vagrant up`\nto start the virtual machine.",
+   "script": "vagrant ssh devbox",
+   "test": "test_get_new_command[command1-new_command1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "vagrant up && vagrant rdp"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "VM must be created before running this command. Run `vagrant up` first.",
+   "script": "vagrant rdp",
+   "test": "test_get_new_command[command2-vagrant up && vagrant rdp]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "vagrant up devbox && vagrant rdp devbox",
+     "vagrant up && vagrant rdp devbox"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "VM must be created before running this command. Run `vagrant up` first.",
+   "script": "vagrant rdp devbox",
+   "test": "test_get_new_command[command3-new_command3]"
+  }
+ ],
+ "rule": "vagrant_up",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,94 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: No such remote",
+   "script": "git remote set-url origin url",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git remote set-url origin url",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git remote add origin url",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git remote remove origin",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git remote prune origin",
+   "test": "test_not_match[command3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git remote set-branches origin branch",
+   "test": "test_not_match[command4]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git remote add origin git@github.com:nvbn/thefuck.git"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "git remote set-url origin git@github.com:nvbn/thefuck.git",
+   "test": "test_get_new_command[command0-git remote add origin git@github.com:nvbn/thefuck.git]"
+  }
+ ],
+ "rule": "git_remote_seturl_add",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

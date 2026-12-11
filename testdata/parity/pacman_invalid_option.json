@@ -1,0 +1,402 @@
+{
+ "cases": [
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+   "script": "pacman -Ss meat",
+   "test": "test_not_match_good_output[S]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+   "script": "pacman -Us meat",
+   "test": "test_not_match_good_output[U]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+   "script": "pacman -Rs meat",
+   "test": "test_not_match_good_output[R]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+   "script": "pacman -Qs meat",
+   "test": "test_not_match_good_output[Q]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+   "script": "pacman -Fs meat",
+   "test": "test_not_match_good_output[F]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+   "script": "pacman -Ds meat",
+   "test": "test_not_match_good_output[D]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+   "script": "pacman -Vs meat",
+   "test": "test_not_match_good_output[V]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "community/shared_meataxe 1.0-3\n    A set of programs for working with matrix representations over finite fields\n",
+   "script": "pacman -Ts meat",
+   "test": "test_not_match_good_output[T]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -av meat",
+   "test": "test_not_match_bad_output[a]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -zv meat",
+   "test": "test_not_match_bad_output[z]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -xv meat",
+   "test": "test_not_match_bad_output[x]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -cv meat",
+   "test": "test_not_match_bad_output[c]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -bv meat",
+   "test": "test_not_match_bad_output[b]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -nv meat",
+   "test": "test_not_match_bad_output[n]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -mv meat",
+   "test": "test_not_match_bad_output[m]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -sv meat",
+   "test": "test_match[s]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -uv meat",
+   "test": "test_match[u]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -rv meat",
+   "test": "test_match[r]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -qv meat",
+   "test": "test_match[q]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -fv meat",
+   "test": "test_match[f]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -dv meat",
+   "test": "test_match[d]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -vv meat",
+   "test": "test_match[v]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: invalid option '-",
+   "script": "pacman -tv meat",
+   "test": "test_match[t]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pacman -Sv meat"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "pacman -sv meat",
+   "test": "test_get_new_command[s]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pacman -Uv meat"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "pacman -uv meat",
+   "test": "test_get_new_command[u]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pacman -Rv meat"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "pacman -rv meat",
+   "test": "test_get_new_command[r]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pacman -Qv meat"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "pacman -qv meat",
+   "test": "test_get_new_command[q]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pacman -Fv meat"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "pacman -fv meat",
+   "test": "test_get_new_command[f]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pacman -Dv meat"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "pacman -dv meat",
+   "test": "test_get_new_command[d]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pacman -Vv meat"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "pacman -vv meat",
+   "test": "test_get_new_command[v]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "pacman -Tv meat"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "option"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "pacman -tv meat",
+   "test": "test_get_new_command[t]"
+  }
+ ],
+ "rule": "pacman_invalid_option",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

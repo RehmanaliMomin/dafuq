@@ -1,0 +1,112 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script",
+    "target"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: the following file has changes staged in the index:\n    foo\n(use --cached to keep the file, or -f to force removal)",
+   "script": "git rm foo",
+   "test": "test_match[git rm foo-foo]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script",
+    "target"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: the following file has changes staged in the index:\n    bar\n(use --cached to keep the file, or -f to force removal)",
+   "script": "git rm foo bar",
+   "test": "test_match[git rm foo bar-bar]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git rm foo",
+   "test": "test_not_match[git rm foo]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git rm foo bar",
+   "test": "test_not_match[git rm foo bar]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git rm",
+   "test": "test_not_match[git rm]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git rm --cached foo",
+     "git rm -f foo"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script",
+    "target"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: the following file has changes staged in the index:\n    foo\n(use --cached to keep the file, or -f to force removal)",
+   "script": "git rm foo",
+   "test": "test_get_new_command[git rm foo-foo-new_command0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "git rm --cached foo bar",
+     "git rm -f foo bar"
+    ]
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script",
+    "target"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error: the following file has changes staged in the index:\n    bar\n(use --cached to keep the file, or -f to force removal)",
+   "script": "git rm foo bar",
+   "test": "test_get_new_command[git rm foo bar-bar-new_command1]"
+  }
+ ],
+ "rule": "git_rm_staged",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

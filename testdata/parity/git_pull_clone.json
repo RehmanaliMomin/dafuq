@@ -1,0 +1,34 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nfatal: Not a git repository (or any parent up to mount point /home)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n",
+   "script": "git pull git@github.com:mcarton/thefuck.git",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git clone git@github.com:mcarton/thefuck.git"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nfatal: Not a git repository (or any parent up to mount point /home)\nStopping at filesystem boundary (GIT_DISCOVERY_ACROSS_FILESYSTEM not set).\n",
+   "script": "git pull git@github.com:mcarton/thefuck.git",
+   "test": "test_get_new_command[command0-git clone git@github.com:mcarton/thefuck.git]"
+  }
+ ],
+ "rule": "git_pull_clone",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

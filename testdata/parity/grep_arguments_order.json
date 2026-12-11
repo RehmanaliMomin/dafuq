@@ -1,0 +1,360 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "file",
+    "monkeypatch",
+    "os_path",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "grep: test: No such file or directory",
+   "script": "grep test.py test",
+   "test": "test_match[grep test.py test-test]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "file",
+    "monkeypatch",
+    "os_path",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "grep: test: No such file or directory",
+   "script": "grep -lir . test",
+   "test": "test_match[grep -lir . test-test]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "file",
+    "monkeypatch",
+    "os_path",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "grep: test: No such file or directory",
+   "script": "egrep test.py test",
+   "test": "test_match[egrep test.py test-test]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "file",
+    "monkeypatch",
+    "os_path",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "grep: test: No such file or directory",
+   "script": "egrep -lir . test",
+   "test": "test_match[egrep -lir . test-test]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "os_path",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "grep: test: No such file or directory",
+   "script": "cat test.py",
+   "test": "test_not_match[cat test.py-grep: test: No such file or directory]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "os_path",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "",
+   "script": "grep test test.py",
+   "test": "test_not_match[grep test test.py-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "os_path",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "",
+   "script": "grep -lir test .",
+   "test": "test_not_match[grep -lir test .-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "os_path",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "",
+   "script": "egrep test test.py",
+   "test": "test_not_match[egrep test test.py-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "os_path",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "",
+   "script": "egrep -lir test .",
+   "test": "test_not_match[egrep -lir test .-]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "grep test test.py"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "os_path",
+    "output",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "grep: test: No such file or directory",
+   "script": "grep test.py test",
+   "test": "test_get_new_command[grep test.py test-grep: test: No such file or directory-grep test test.py]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "grep -lir test ."
+   },
+   "fixtures": [
+    "monkeypatch",
+    "os_path",
+    "output",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "grep: test: No such file or directory",
+   "script": "grep -lir . test",
+   "test": "test_get_new_command[grep -lir . test-grep: test: No such file or directory-grep -lir test .]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "grep test -lir ."
+   },
+   "fixtures": [
+    "monkeypatch",
+    "os_path",
+    "output",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "grep: test: No such file or directory",
+   "script": "grep . test -lir",
+   "test": "test_get_new_command[grep . test -lir-grep: test: No such file or directory-grep test -lir .]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "egrep test test.py"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "os_path",
+    "output",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "grep: test: No such file or directory",
+   "script": "egrep test.py test",
+   "test": "test_get_new_command[egrep test.py test-grep: test: No such file or directory-egrep test test.py]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "egrep -lir test ."
+   },
+   "fixtures": [
+    "monkeypatch",
+    "os_path",
+    "output",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "grep: test: No such file or directory",
+   "script": "egrep -lir . test",
+   "test": "test_get_new_command[egrep -lir . test-grep: test: No such file or directory-egrep -lir test .]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "egrep test -lir ."
+   },
+   "fixtures": [
+    "monkeypatch",
+    "os_path",
+    "output",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "setattr",
+     "target": "os.path.isfile",
+     "value": {
+      "__callable__": "<lambda>"
+     }
+    }
+   ],
+   "output": "grep: test: No such file or directory",
+   "script": "egrep . test -lir",
+   "test": "test_get_new_command[egrep . test -lir-grep: test: No such file or directory-egrep test -lir .]"
+  }
+ ],
+ "rule": "grep_arguments_order",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

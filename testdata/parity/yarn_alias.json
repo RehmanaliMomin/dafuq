@@ -1,0 +1,90 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error Did you mean `yarn remove`?",
+   "script": "yarn rm",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error Command \"etil\" not found. Did you mean \"etl\"?",
+   "script": "yarn etil",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error Did you mean `yarn list`?",
+   "script": "yarn ls",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "yarn remove"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error Did you mean `yarn remove`?",
+   "script": "yarn rm",
+   "test": "test_get_new_command[command0-yarn remove]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "yarn etl"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error Command \"etil\" not found. Did you mean \"etl\"?",
+   "script": "yarn etil",
+   "test": "test_get_new_command[command1-yarn etl]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "yarn list"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error Did you mean `yarn list`?",
+   "script": "yarn ls",
+   "test": "test_get_new_command[command2-yarn list]"
+  }
+ ],
+ "rule": "yarn_alias",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

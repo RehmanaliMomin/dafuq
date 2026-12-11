@@ -1,0 +1,102 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add redux\" instead.",
+   "script": "yarn install redux",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add moment\" instead.",
+   "script": "yarn install moment",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add lodash\" instead.",
+   "script": "yarn install lodash",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "yarn install",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "yarn add redux"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add redux\" instead.",
+   "script": "yarn install redux",
+   "test": "test_get_new_command[command0-yarn add redux]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "yarn add moment"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add moment\" instead.",
+   "script": "yarn install moment",
+   "test": "test_get_new_command[command1-yarn add moment]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "yarn add lodash"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "error `install` has been replaced with `add` to add new dependencies. Run \"yarn add lodash\" instead.",
+   "script": "yarn install lodash",
+   "test": "test_get_new_command[command2-yarn add lodash]"
+  }
+ ],
+ "rule": "yarn_command_replaced",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

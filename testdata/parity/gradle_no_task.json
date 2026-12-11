@@ -1,0 +1,410 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "tasks"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'assembler' is ambiguous in root project 'org.rerenderer_example.snake'. Candidates are: 'assembleRelease', 'assembleReleaseUnitTest'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+   "script": "./gradlew assembler",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "tasks"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'instar' not found in root project 'org.rerenderer_example.snake'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+   "script": "./gradlew instar",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "tasks"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'assembler' is ambiguous in root project 'org.rerenderer_example.snake'. Candidates are: 'assembleRelease', 'assembleReleaseUnitTest'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+   "script": "gradle assembler",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "tasks"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'instar' not found in root project 'org.rerenderer_example.snake'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+   "script": "gradle instar",
+   "test": "test_match[command3]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "tasks"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "",
+   "script": "./gradlew assemble",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "tasks"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "",
+   "script": "gradle assemble",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "tasks"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'assembler' is ambiguous in root project 'org.rerenderer_example.snake'. Candidates are: 'assembleRelease', 'assembleReleaseUnitTest'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+   "script": "npm assembler",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "tasks"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'instar' not found in root project 'org.rerenderer_example.snake'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+   "script": "npm instar",
+   "test": "test_not_match[command3]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "./gradlew assemble",
+     "./gradlew assembleDebug",
+     "./gradlew assembleRelease"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "tasks"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'assembler' is ambiguous in root project 'org.rerenderer_example.snake'. Candidates are: 'assembleRelease', 'assembleReleaseUnitTest'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+   "script": "./gradlew assembler",
+   "test": "test_get_new_command[command0-./gradlew assemble]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "./gradlew installDebug",
+     "./gradlew uninstallDebug",
+     "./gradlew lintDebug"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "tasks"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'instardebug' not found in root project 'org.rerenderer_example.snake'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+   "script": "./gradlew instardebug",
+   "test": "test_get_new_command[command1-./gradlew installDebug]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "gradle assemble",
+     "gradle assembleDebug",
+     "gradle assembleRelease"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "tasks"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'assembler' is ambiguous in root project 'org.rerenderer_example.snake'. Candidates are: 'assembleRelease', 'assembleReleaseUnitTest'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+   "script": "gradle assembler",
+   "test": "test_get_new_command[command2-gradle assemble]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "gradle installDebug",
+     "gradle uninstallDebug",
+     "gradle lintDebug"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "tasks"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.gradle_no_task.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stdout": {
+         "__bytes__": "\n:tasks\n\n------------------------------------------------------------\nAll tasks runnable from root project\n------------------------------------------------------------\n\nAndroid tasks\n-------------\nandroidDependencies - Displays the Android dependencies of the project.\nsigningReport - Displays the signing info for each variant.\nsourceSets - Prints out all the source sets defined in this project.\n\nBuild tasks\n-----------\nassemble - Assembles all variants of all applications and secondary packages.\nassembleAndroidTest - Assembles all the Test applications.\nassembleDebug - Assembles all Debug builds.\nassembleRelease - Assembles all Release builds.\nbuild - Assembles and tests this project.\nbuildDependents - Assembles and tests this project and all projects that depend on it.\nbuildNeeded - Assembles and tests this project and all projects it depends on.\ncompileDebugAndroidTestSources\ncompileDebugSources\ncompileDebugUnitTestSources\ncompileReleaseSources\ncompileReleaseUnitTestSources\nextractDebugAnnotations - Extracts Android annotations for the debug variant into the archive file\nextractReleaseAnnotations - Extracts Android annotations for the release variant into the archive file\nmockableAndroidJar - Creates a version of android.jar that's suitable for unit tests.\n\nBuild Setup tasks\n-----------------\ninit - Initializes a new Gradle build. [incubating]\nwrapper - Generates Gradle wrapper files. [incubating]\n\nHelp tasks\n----------\ncomponents - Displays the components produced by root project 'org.rerenderer_example.snake'. [incubating]\ndependencies - Displays all dependencies declared in root project 'org.rerenderer_example.snake'.\ndependencyInsight - Displays the insight into a specific dependency in root project 'org.rerenderer_example.snake'.\nhelp - Displays a help message.\nmodel - Displays the configuration model of root project 'org.rerenderer_example.snake'. [incubating]\nprojects - Displays the sub-projects of root project 'org.rerenderer_example.snake'.\nproperties - Displays the properties of root project 'org.rerenderer_example.snake'.\ntasks - Displays the tasks runnable from root project 'org.rerenderer_example.snake' (some of the displayed tasks may belong to subprojects).\n\nInstall tasks\n-------------\ninstallDebug - Installs the Debug build.\ninstallDebugAndroidTest - Installs the android (on device) tests for the Debug build.\ninstallRelease - Installs the Release build.\nuninstallAll - Uninstall all applications.\nuninstallDebug - Uninstalls the Debug build.\nuninstallDebugAndroidTest - Uninstalls the android (on device) tests for the Debug build.\nuninstallRelease - Uninstalls the Release build.\n\nReact tasks\n-----------\nbundleDebugJsAndAssets - bundle JS and assets for Debug.\nbundleReleaseJsAndAssets - bundle JS and assets for Release.\n\nVerification tasks\n------------------\ncheck - Runs all checks.\nclean - Deletes the build directory.\nconnectedAndroidTest - Installs and runs instrumentation tests for all flavors on connected devices.\nconnectedCheck - Runs all device checks on currently connected devices.\nconnectedDebugAndroidTest - Installs and runs the tests for debug on connected devices.\ndeviceAndroidTest - Installs and runs instrumentation tests using all Device Providers.\ndeviceCheck - Runs all device checks using Device Providers and Test Servers.\nlint - Runs lint on all variants.\nlintDebug - Runs lint on the Debug build.\nlintRelease - Runs lint on the Release build.\ntest - Run unit tests for all variants.\ntestDebugUnitTest - Run unit tests for the debug build.\ntestReleaseUnitTest - Run unit tests for the release build.\n\nOther tasks\n-----------\nassembleDefault\ncopyDownloadableDepsToLibs\njarDebugClasses\njarReleaseClasses\n\nTo see all tasks and more detail, run gradlew tasks --all\n\nTo see more detail about a task, run gradlew help --task <task>\n\nBUILD SUCCESSFUL\n\nTotal time: 1.936 secs\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "\n\nFAILURE: Build failed with an exception.\n\n* What went wrong:\nTask 'instardebug' not found in root project 'org.rerenderer_example.snake'.\n\n* Try:\nRun gradlew tasks to get a list of available tasks. Run with --stacktrace option to get the stack trace. Run with --info or --debug option to get more log output.\n",
+   "script": "gradle instardebug",
+   "test": "test_get_new_command[command3-gradle installDebug]"
+  }
+ ],
+ "rule": "gradle_no_task",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

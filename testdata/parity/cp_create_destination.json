@@ -1,0 +1,122 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "cp: directory foo does not exist\n",
+   "script": "cp",
+   "test": "test_match[cp-cp: directory foo does not exist\\n]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "mv",
+   "test": "test_match[mv-No such file or directory]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "cp",
+   "test": "test_not_match[cp-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "mv",
+   "test": "test_not_match[mv-]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "ls",
+   "test": "test_not_match[ls-No such file or directory]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p bar/ && cp foo bar/"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "cp: directory foo does not exist\n",
+   "script": "cp foo bar/",
+   "test": "test_get_new_command[cp foo bar/-cp: directory foo does not exist\\n-mkdir -p bar/ && cp foo bar/]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p bar/ && mv foo bar/"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "No such file or directory",
+   "script": "mv foo bar/",
+   "test": "test_get_new_command[mv foo bar/-No such file or directory-mkdir -p bar/ && mv foo bar/]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p bar/baz/ && cp foo bar/baz/"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "cp: directory foo does not exist\n",
+   "script": "cp foo bar/baz/",
+   "test": "test_get_new_command[cp foo bar/baz/-cp: directory foo does not exist\\n-mkdir -p bar/baz/ && cp foo bar/baz/]"
+  }
+ ],
+ "rule": "cp_create_destination",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

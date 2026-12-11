@@ -1,0 +1,50 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\n ▸    Multiple apps in git remotes\n ▸    Usage: --remote heroku-dev\n ▸    or: --app myapp-dev\n ▸    Your local git repository has more than 1 app referenced in git remotes.\n ▸    Because of this, we can't determine which app you want to run this command against.\n ▸    Specify the app you want with --app or --remote.\n ▸    Heroku remotes in repo:\n ▸    myapp (heroku)\n ▸    myapp-dev (heroku-dev)\n ▸\n ▸    https://devcenter.heroku.com/articles/multiple-environments\n",
+   "script": "heroku pg",
+   "test": "test_match[pg]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\n=== HEROKU_POSTGRESQL_TEAL_URL, DATABASE_URL\nPlan:                  Hobby-basic\nStatus:                Available\nConnections:           20/20\nPG Version:            9.6.4\nCreated:               2017-01-01 00:00 UTC\nData Size:             99.9 MB\nTables:                99\nRows:                  12345/10000000 (In compliance)\nFork/Follow:           Unsupported\nRollback:              Unsupported\nContinuous Protection: Off\nAdd-on:                postgresql-round-12345\n",
+   "script": "heroku pg",
+   "test": "test_not_match[heroku pg-output0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "heroku pg --app myapp",
+     "heroku pg --app myapp-dev"
+    ]
+   },
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\n ▸    Multiple apps in git remotes\n ▸    Usage: --remote heroku-dev\n ▸    or: --app myapp-dev\n ▸    Your local git repository has more than 1 app referenced in git remotes.\n ▸    Because of this, we can't determine which app you want to run this command against.\n ▸    Specify the app you want with --app or --remote.\n ▸    Heroku remotes in repo:\n ▸    myapp (heroku)\n ▸    myapp-dev (heroku-dev)\n ▸\n ▸    https://devcenter.heroku.com/articles/multiple-environments\n",
+   "script": "heroku pg",
+   "test": "test_get_new_command[pg-result0]"
+  }
+ ],
+ "rule": "heroku_multiple_apps",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

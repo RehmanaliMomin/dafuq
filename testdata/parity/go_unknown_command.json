@@ -1,0 +1,64 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "build_misspelled_output",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "go bulid: unknown command\nRun 'go help' for usage.",
+   "script": "go bulid",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "go run: no go files listed",
+   "script": "go run",
+   "test": "test_not_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "go build"
+   },
+   "fixtures": [
+    "build_misspelled_output",
+    "go_stderr",
+    "mocker",
+    "monkeypatch",
+    "no_memoize",
+    "pytestconfig"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "subprocess.Popen",
+     "value": {
+      "__mock__": true,
+      "return_value": {
+       "__mock__": true,
+       "children": {
+        "stderr": {
+         "__bytes__": "Go is a tool for managing Go source code.\n\nUsage:\n\n\tgo <command> [arguments]\n\nThe commands are:\n\n\tbug         start a bug report\n\tbuild       compile packages and dependencies\n\tclean       remove object files and cached files\n\tdoc         show documentation for package or symbol\n\tenv         print Go environment information\n\tfix         update packages to use new APIs\n\tfmt         gofmt (reformat) package sources\n\tgenerate    generate Go files by processing source\n\tget         add dependencies to current module and install them\n\tinstall     compile and install packages and dependencies\n\tlist        list packages or modules\n\tmod         module maintenance\n\trun         compile and run Go program\n\ttest        test packages\n\ttool        run specified go tool\n\tversion     print Go version\n\tvet         report likely mistakes in packages\n\nUse \"go help <command>\" for more information about a command.\n\nAdditional help topics:\n\n\tbuildconstraint build constraints\n\tbuildmode       build modes\n\tc               calling between Go and C\n\tcache           build and test caching\n\tenvironment     environment variables\n\tfiletype        file types\n\tgo.mod          the go.mod file\n\tgopath          GOPATH environment variable\n\tgopath-get      legacy GOPATH go get\n\tgoproxy         module proxy protocol\n\timportpath      import path syntax\n\tmodules         modules, module versions, and more\n\tmodule-get      module-aware go get\n\tmodule-auth     module authentication using go.sum\n\tmodule-private  module configuration for non-public modules\n\tpackages        package lists and patterns\n\ttestflag        testing flags\n\ttestfunc        testing functions\n\nUse \"go help <topic>\" for more information about that topic.\n\n"
+        }
+       }
+      }
+     }
+    }
+   ],
+   "output": "go bulid: unknown command\nRun 'go help' for usage.",
+   "script": "go bulid",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "go_unknown_command",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

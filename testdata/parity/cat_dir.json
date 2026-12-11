@@ -1,0 +1,198 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "isdir",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isdir",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "cat: foo: Is a directory\n",
+   "script": "cat foo",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "isdir",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isdir",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "cat: /foo/bar/: Is a directory\n",
+   "script": "cat /foo/bar/",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "isdir",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isdir",
+     "value": {
+      "__mock__": true,
+      "return_value": true
+     }
+    }
+   ],
+   "output": "cat: cat/: Is a directory\n",
+   "script": "cat cat/",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "isdir",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isdir",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "foo bar baz",
+   "script": "cat foo",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "isdir",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isdir",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "foo bar baz",
+   "script": "cat foo bar",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "isdir",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "posixpath.isdir",
+     "value": {
+      "__mock__": true,
+      "return_value": false
+     }
+    }
+   ],
+   "output": "some output",
+   "script": "notcat foo bar",
+   "test": "test_not_match[command2]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ls foo"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "cat: foo: Is a directory\n",
+   "script": "cat foo",
+   "test": "test_get_new_command[command0-ls foo]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ls /foo/bar/"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "cat: /foo/bar/: Is a directory\n",
+   "script": "cat /foo/bar/",
+   "test": "test_get_new_command[command1-ls /foo/bar/]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ls cat"
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "new_command"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "cat: cat: Is a directory\n",
+   "script": "cat cat",
+   "test": "test_get_new_command[command2-ls cat]"
+  }
+ ],
+ "rule": "cat_dir",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

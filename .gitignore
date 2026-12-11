@@ -1,0 +1,6 @@
+/dafuq
+/dist/
+*.test
+*.out
+/coverage*
+.DS_Store

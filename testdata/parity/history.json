@@ -1,0 +1,176 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "ls cat",
+       "diff x"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "ls cet",
+   "test": "test_match[ls cet]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "ls cat",
+       "diff x"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "daff x",
+   "test": "test_match[daff x]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "ls cat",
+       "diff x"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "apt-get",
+   "test": "test_not_match[apt-get]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "ls cat",
+       "diff x"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "nocommand y",
+   "test": "test_not_match[nocommand y]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "ls cat"
+   },
+   "fixtures": [
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "ls cat",
+       "diff x"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "ls cet",
+   "test": "test_get_new_command[ls cet-ls cat]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "diff x"
+   },
+   "fixtures": [
+    "history_without_current",
+    "mocker",
+    "monkeypatch",
+    "pytestconfig",
+    "result",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [
+    {
+     "kind": "patch",
+     "target": "thefuck.rules.history.get_valid_history_without_current",
+     "value": {
+      "__mock__": true,
+      "return_value": [
+       "ls cat",
+       "diff x"
+      ]
+     }
+    }
+   ],
+   "output": "",
+   "script": "daff x",
+   "test": "test_get_new_command[daff x-diff x]"
+  }
+ ],
+ "rule": "history",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

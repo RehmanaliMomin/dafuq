@@ -1,0 +1,101 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "wrong"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nusage: git stash list [<options>]\n   or: git stash show [<stash>]\n   or: git stash drop [-q|--quiet] [<stash>]\n   or: git stash ( pop | apply ) [--index] [-q|--quiet] [<stash>]\n   or: git stash branch <branchname> [<stash>]\n   or: git stash [save [--patch] [-k|--[no-]keep-index] [-q|--quiet]\n\t\t       [-u|--include-untracked] [-a|--all] [<message>]]\n   or: git stash clear\n",
+   "script": "git stash opp",
+   "test": "test_match[git stash opp]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "wrong"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nusage: git stash list [<options>]\n   or: git stash show [<stash>]\n   or: git stash drop [-q|--quiet] [<stash>]\n   or: git stash ( pop | apply ) [--index] [-q|--quiet] [<stash>]\n   or: git stash branch <branchname> [<stash>]\n   or: git stash [save [--patch] [-k|--[no-]keep-index] [-q|--quiet]\n\t\t       [-u|--include-untracked] [-a|--all] [<message>]]\n   or: git stash clear\n",
+   "script": "git stash Some message",
+   "test": "test_match[git stash Some message]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "wrong"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nusage: git stash list [<options>]\n   or: git stash show [<stash>]\n   or: git stash drop [-q|--quiet] [<stash>]\n   or: git stash ( pop | apply ) [--index] [-q|--quiet] [<stash>]\n   or: git stash branch <branchname> [<stash>]\n   or: git stash [save [--patch] [-k|--[no-]keep-index] [-q|--quiet]\n\t\t       [-u|--include-untracked] [-a|--all] [<message>]]\n   or: git stash clear\n",
+   "script": "git stash saev Some message",
+   "test": "test_match[git stash saev Some message]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\nusage: git stash list [<options>]\n   or: git stash show [<stash>]\n   or: git stash drop [-q|--quiet] [<stash>]\n   or: git stash ( pop | apply ) [--index] [-q|--quiet] [<stash>]\n   or: git stash branch <branchname> [<stash>]\n   or: git stash [save [--patch] [-k|--[no-]keep-index] [-q|--quiet]\n\t\t       [-u|--include-untracked] [-a|--all] [<message>]]\n   or: git stash clear\n",
+   "script": "git",
+   "test": "test_not_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git stash pop"
+   },
+   "fixtures": [
+    "fixed",
+    "monkeypatch",
+    "wrong"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nusage: git stash list [<options>]\n   or: git stash show [<stash>]\n   or: git stash drop [-q|--quiet] [<stash>]\n   or: git stash ( pop | apply ) [--index] [-q|--quiet] [<stash>]\n   or: git stash branch <branchname> [<stash>]\n   or: git stash [save [--patch] [-k|--[no-]keep-index] [-q|--quiet]\n\t\t       [-u|--include-untracked] [-a|--all] [<message>]]\n   or: git stash clear\n",
+   "script": "git stash opp",
+   "test": "test_get_new_command[git stash opp-git stash pop]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git stash save Some message"
+   },
+   "fixtures": [
+    "fixed",
+    "monkeypatch",
+    "wrong"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nusage: git stash list [<options>]\n   or: git stash show [<stash>]\n   or: git stash drop [-q|--quiet] [<stash>]\n   or: git stash ( pop | apply ) [--index] [-q|--quiet] [<stash>]\n   or: git stash branch <branchname> [<stash>]\n   or: git stash [save [--patch] [-k|--[no-]keep-index] [-q|--quiet]\n\t\t       [-u|--include-untracked] [-a|--all] [<message>]]\n   or: git stash clear\n",
+   "script": "git stash Some message",
+   "test": "test_get_new_command[git stash Some message-git stash save Some message]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git stash save Some message"
+   },
+   "fixtures": [
+    "fixed",
+    "monkeypatch",
+    "wrong"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\nusage: git stash list [<options>]\n   or: git stash show [<stash>]\n   or: git stash drop [-q|--quiet] [<stash>]\n   or: git stash ( pop | apply ) [--index] [-q|--quiet] [<stash>]\n   or: git stash branch <branchname> [<stash>]\n   or: git stash [save [--patch] [-k|--[no-]keep-index] [-q|--quiet]\n\t\t       [-u|--include-untracked] [-a|--all] [<message>]]\n   or: git stash clear\n",
+   "script": "git stash saev Some message",
+   "test": "test_get_new_command[git stash saev Some message-git stash save Some message]"
+  }
+ ],
+ "rule": "git_fix_stash",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

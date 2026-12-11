@@ -1,0 +1,42 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "cs: command not found",
+   "script": "cs",
+   "test": "test_match"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "cs: command not found",
+   "script": "cs /etc/",
+   "test": "test_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "cd /etc/"
+   },
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "cs: command not found",
+   "script": "cs /etc/",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "cd_cs",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,108 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]\nTo see help text, you can run:\n\n  aws help\n  aws <command> help\n  aws <command> <subcommand> help\naws: error: argument command: Invalid choice, valid choices are:\n\ndynamodb                                 | dynamodbstreams\nec2                                      | ecr\n\n\nInvalid choice: 'dynamdb', maybe you meant:\n\n  * dynamodb\n",
+   "script": "aws dynamdb scan",
+   "test": "test_match[command0]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]\nTo see help text, you can run:\n\n  aws help\n  aws <command> help\n  aws <command> <subcommand> help\naws: error: argument operation: Invalid choice, valid choices are:\n\nquery                                    | scan\nupdate-item                              | update-table\n\n\nInvalid choice: 'scn', maybe you meant:\n\n  * scan\n",
+   "script": "aws dynamodb scn",
+   "test": "test_match[command1]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]\nTo see help text, you can run:\n\n  aws help\n  aws <command> help\n  aws <command> <subcommand> help\naws: error: argument operation: Invalid choice, valid choices are:\n\ndescribe-table                           | get-item\nlist-tables                              | put-item\n\n\nInvalid choice: 't-item', maybe you meant:\n\n  * put-item\n  * get-item\n",
+   "script": "aws dynamodb t-item",
+   "test": "test_match[command2]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]\nTo see help text, you can run:\n\n  aws help\n  aws <command> help\n  aws <command> <subcommand> help\naws: error: argument command: Invalid choice, valid choices are:\n\ndynamodb                                 | dynamodbstreams\nec2                                      | ecr\n",
+   "script": "aws dynamodb invalid",
+   "test": "test_not_match"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "aws dynamodb scan"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]\nTo see help text, you can run:\n\n  aws help\n  aws <command> help\n  aws <command> <subcommand> help\naws: error: argument command: Invalid choice, valid choices are:\n\ndynamodb                                 | dynamodbstreams\nec2                                      | ecr\n\n\nInvalid choice: 'dynamdb', maybe you meant:\n\n  * dynamodb\n",
+   "script": "aws dynamdb scan",
+   "test": "test_get_new_command[command0-result0]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "aws dynamodb scan"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]\nTo see help text, you can run:\n\n  aws help\n  aws <command> help\n  aws <command> <subcommand> help\naws: error: argument operation: Invalid choice, valid choices are:\n\nquery                                    | scan\nupdate-item                              | update-table\n\n\nInvalid choice: 'scn', maybe you meant:\n\n  * scan\n",
+   "script": "aws dynamodb scn",
+   "test": "test_get_new_command[command1-result1]"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "aws dynamodb put-item",
+     "aws dynamodb get-item"
+    ]
+   },
+   "fixtures": [
+    "command",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "usage: aws [options] <command> <subcommand> [<subcommand> ...] [parameters]\nTo see help text, you can run:\n\n  aws help\n  aws <command> help\n  aws <command> <subcommand> help\naws: error: argument operation: Invalid choice, valid choices are:\n\ndescribe-table                           | get-item\nlist-tables                              | put-item\n\n\nInvalid choice: 't-item', maybe you meant:\n\n  * put-item\n  * get-item\n",
+   "script": "aws dynamodb t-item",
+   "test": "test_get_new_command[command2-result2]"
+  }
+ ],
+ "rule": "aws_cli",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,73 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Warning: thefuck 9.9 is already installed and up-to-date\nTo reinstall 9.9, run `brew reinstall thefuck`",
+   "script": "brew install thefuck",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "brew reinstall thefuck",
+   "test": "test_not_match[brew reinstall thefuck]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "brew install foo",
+   "test": "test_not_match[brew install foo]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "brew reinstall foo"
+   },
+   "fixtures": [
+    "formula",
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Warning: thefuck 9.9 is already installed and up-to-date\nTo reinstall 9.9, run `brew reinstall thefuck`",
+   "script": "brew install foo",
+   "test": "test_get_new_command[brew install foo-foo]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "brew reinstall bar zap"
+   },
+   "fixtures": [
+    "formula",
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "Warning: thefuck 9.9 is already installed and up-to-date\nTo reinstall 9.9, run `brew reinstall thefuck`",
+   "script": "brew install bar zap",
+   "test": "test_get_new_command[brew install bar zap-bar zap]"
+  }
+ ],
+ "rule": "brew_reinstall",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

@@ -1,0 +1,42 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "mandiff: command not found",
+   "script": "mandiff",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "",
+   "test": "test_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "man diff"
+   },
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "mandiff",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "man_no_space",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

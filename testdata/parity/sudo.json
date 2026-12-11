@@ -1,0 +1,236 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Permission denied",
+   "script": "",
+   "test": "test_match[Permission denied]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "permission denied",
+   "script": "",
+   "test": "test_match[permission denied]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "npm ERR! Error: EACCES, unlink",
+   "script": "",
+   "test": "test_match[npm ERR! Error: EACCES, unlink]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "requested operation requires superuser privilege",
+   "script": "",
+   "test": "test_match[requested operation requires superuser privilege]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "need to be root",
+   "script": "",
+   "test": "test_match[need to be root]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "need root",
+   "script": "",
+   "test": "test_match[need root]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "shutdown: NOT super-user",
+   "script": "",
+   "test": "test_match[shutdown: NOT super-user]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Error: This command has to be run with superuser privileges (under the root user on most systems).",
+   "script": "",
+   "test": "test_match[Error: This command has to be run with superuser privileges (under the root user on most systems).]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "updatedb: can not open a temporary file for `/var/lib/mlocate/mlocate.db",
+   "script": "",
+   "test": "test_match[updatedb: can not open a temporary file for `/var/lib/mlocate/mlocate.db]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "must be root",
+   "script": "",
+   "test": "test_match[must be root]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "You don't have access to the history DB.",
+   "script": "",
+   "test": "test_match[You don't have access to the history DB.]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "error: [Errno 13] Permission denied: '/usr/local/lib/python2.7/dist-packages/ipaddr.py'",
+   "script": "",
+   "test": "test_match[error: [Errno 13] Permission denied: '/usr/local/lib/python2.7/dist-packages/ipaddr.py']"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "",
+   "test": "test_not_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Permission denied",
+   "script": "sudo ls",
+   "test": "test_not_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo ls"
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "ls",
+   "test": "test_get_new_command[ls-sudo ls]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo sh -c \"echo a > b\""
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "echo a > b",
+   "test": "test_get_new_command[echo a > b-sudo sh -c \"echo a > b\"]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo sh -c \"echo \\\"a\\\" >> b\""
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "echo \"a\" >> b",
+   "test": "test_get_new_command[echo \"a\" >> b-sudo sh -c \"echo \\\\\"a\\\\\" >> b\"]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "sudo sh -c \"mkdir && touch a\""
+   },
+   "fixtures": [
+    "after",
+    "before",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "",
+   "script": "mkdir && touch a",
+   "test": "test_get_new_command[mkdir && touch a-sudo sh -c \"mkdir && touch a\"]"
+  }
+ ],
+ "rule": "sudo",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

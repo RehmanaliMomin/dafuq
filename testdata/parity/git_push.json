@@ -1,0 +1,290 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push",
+   "test": "test_match[git push-master]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push origin",
+   "test": "test_match[git push origin-master]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output_bitbucket"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "Total 0 (delta 0), reused 0 (delta 0)\nremote:\nremote: Create pull request for feature/set-upstream:\nremote:   https://bitbucket.org/set-upstream\nremote:\nTo git@bitbucket.org:test.git\n   e5e7fbb..700d998  feature/set-upstream -> feature/set-upstream\nBranch feature/set-upstream set up to track remote branch feature/set-upstream from origin.\n",
+   "script": "git push origin",
+   "test": "test_match_bitbucket"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git push master",
+   "test": "test_not_match[git push master-None]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "ls",
+   "test": "test_not_match[ls-master]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --set-upstream origin master"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push",
+   "test": "test_get_new_command[git push-master-git push --set-upstream origin master]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --set-upstream origin master"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push master",
+   "test": "test_get_new_command[git push master-master-git push --set-upstream origin master]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --set-upstream origin master"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push -u",
+   "test": "test_get_new_command[git push -u-master-git push --set-upstream origin master]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --set-upstream origin master"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push -u origin",
+   "test": "test_get_new_command[git push -u origin-master-git push --set-upstream origin master]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --set-upstream origin master"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push origin",
+   "test": "test_get_new_command[git push origin-master-git push --set-upstream origin master]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --set-upstream origin master"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push --set-upstream origin",
+   "test": "test_get_new_command[git push --set-upstream origin-master-git push --set-upstream origin master]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --set-upstream origin master --quiet"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push --quiet",
+   "test": "test_get_new_command[git push --quiet-master-git push --set-upstream origin master --quiet]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --set-upstream origin master --quiet"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push --quiet origin",
+   "test": "test_get_new_command[git push --quiet origin-master-git push --set-upstream origin master --quiet]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git -c test=test push --set-upstream origin master --quiet"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git -c test=test push --quiet origin",
+   "test": "test_get_new_command[git -c test=test push --quiet origin-master-git -c test=test push --set-upstream origin master --quiet]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --set-upstream origin test\\'s"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch test's has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin test's\n\n",
+   "script": "git push",
+   "test": "test_get_new_command[git push-test's-git push --set-upstream origin test\\\\'s]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --set-upstream origin master --force"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push --force",
+   "test": "test_get_new_command[git push --force-master-git push --set-upstream origin master --force]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git push --set-upstream origin master --force-with-lease"
+   },
+   "fixtures": [
+    "branch_name",
+    "monkeypatch",
+    "new_command",
+    "output",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: The current branch master has no upstream branch.\nTo push the current branch and set the remote as upstream, use\n\n    git push --set-upstream origin master\n\n",
+   "script": "git push --force-with-lease",
+   "test": "test_get_new_command[git push --force-with-lease-master-git push --set-upstream origin master --force-with-lease]"
+  }
+ ],
+ "rule": "git_push",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

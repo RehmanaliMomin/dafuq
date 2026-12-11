@@ -1,0 +1,88 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "is_bsd",
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "touch: cannot touch '/a/b/c': No such file or directory",
+   "script": "touch /a/b/c",
+   "test": "test_match[touch /a/b/c-False]"
+  },
+  {
+   "expected": true,
+   "fixtures": [
+    "is_bsd",
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "touch: /a/b/c: No such file or directory",
+   "script": "touch /a/b/c",
+   "test": "test_match[touch /a/b/c-True]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "touch /a/b/c",
+   "test": "test_not_match[command0]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "command",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "touch: cannot touch '/a/b/c': No such file or directory",
+   "script": "ls /a/b/c",
+   "test": "test_not_match[command1]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p /a/b && touch /a/b/c"
+   },
+   "fixtures": [
+    "is_bsd",
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "touch: cannot touch '/a/b/c': No such file or directory",
+   "script": "touch /a/b/c",
+   "test": "test_get_new_command[touch /a/b/c-False]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "mkdir -p /a/b && touch /a/b/c"
+   },
+   "fixtures": [
+    "is_bsd",
+    "monkeypatch",
+    "script"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "touch: /a/b/c: No such file or directory",
+   "script": "touch /a/b/c",
+   "test": "test_get_new_command[touch /a/b/c-True]"
+  }
+ ],
+ "rule": "touch",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

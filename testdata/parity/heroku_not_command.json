@@ -1,0 +1,47 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "cmd",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\n ▸    log is not a heroku command.\n ▸    Perhaps you meant logs?\n ▸    Run heroku _ to run heroku logs.\n ▸    Run heroku help for a list of available commands.",
+   "script": "heroku log",
+   "test": "test_match[log]"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output",
+    "script"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\n ▸    log is not a heroku command.\n ▸    Perhaps you meant logs?\n ▸    Run heroku _ to run heroku logs.\n ▸    Run heroku help for a list of available commands.",
+   "script": "cat log",
+   "test": "test_not_match[cat log-output0]"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "heroku logs"
+   },
+   "fixtures": [
+    "cmd",
+    "monkeypatch",
+    "result"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\n ▸    log is not a heroku command.\n ▸    Perhaps you meant logs?\n ▸    Run heroku _ to run heroku logs.\n ▸    Run heroku help for a list of available commands.",
+   "script": "heroku log",
+   "test": "test_get_new_command[log-heroku logs]"
+  }
+ ],
+ "rule": "heroku_not_command",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

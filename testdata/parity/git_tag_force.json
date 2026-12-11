@@ -1,0 +1,45 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "fatal: tag 'alert' already exists",
+   "script": "git tag alert",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "",
+   "script": "git tag alert",
+   "test": "test_match"
+  },
+  {
+   "expected": {
+    "type": "str",
+    "value": "git tag --force alert"
+   },
+   "fixtures": [
+    "monkeypatch",
+    "output"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "fatal: tag 'alert' already exists",
+   "script": "git tag alert",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "git_tag_force",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

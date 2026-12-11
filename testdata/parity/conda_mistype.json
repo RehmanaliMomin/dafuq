@@ -1,0 +1,47 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "mistype_response",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "\n\nCommandNotFoundError: No command 'conda lst'.\nDid you mean 'conda list'?\n\n    ",
+   "script": "conda lst",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "mistype_response",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "bash: codna: command not found",
+   "script": "codna list",
+   "test": "test_match"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "conda list"
+    ]
+   },
+   "fixtures": [
+    "mistype_response",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "\n\nCommandNotFoundError: No command 'conda lst'.\nDid you mean 'conda list'?\n\n    ",
+   "script": "conda lst",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "conda_mistype",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}

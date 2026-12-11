@@ -1,0 +1,48 @@
+{
+ "cases": [
+  {
+   "expected": true,
+   "fixtures": [
+    "is_not_task",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "'rpl' is not a task. See 'lein help'.\n\nDid you mean this?\n         repl\n         jar\n",
+   "script": "lein rpl",
+   "test": "test_match"
+  },
+  {
+   "expected": false,
+   "fixtures": [
+    "is_not_task",
+    "monkeypatch"
+   ],
+   "fn": "match",
+   "mocks": [],
+   "output": "'rpl' is not a task. See 'lein help'.\n\nDid you mean this?\n         repl\n         jar\n",
+   "script": "ls",
+   "test": "test_match"
+  },
+  {
+   "expected": {
+    "type": "list",
+    "value": [
+     "lein repl --help",
+     "lein jar --help"
+    ]
+   },
+   "fixtures": [
+    "is_not_task",
+    "monkeypatch"
+   ],
+   "fn": "get_new_command",
+   "mocks": [],
+   "output": "'rpl' is not a task. See 'lein help'.\n\nDid you mean this?\n         repl\n         jar\n",
+   "script": "lein rpl --help",
+   "test": "test_get_new_command"
+  }
+ ],
+ "rule": "lein_not_task",
+ "source": "thefuck tests/rules (MIT, (c) Vladimir Iakovlev)"
+}
