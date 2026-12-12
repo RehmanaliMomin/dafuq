@@ -28,10 +28,14 @@ git push [enter/↑/↓/ctrl+c]
 ## Install
 
 ```sh
-go install github.com/RehmanaliMomin/dafuq/cmd/dafuq@latest
+brew install RehmanaliMomin/tap/dafuq
 ```
 
-(Homebrew and prebuilt binaries will follow; nothing has been released yet.)
+Or download a binary for macOS or Linux from [Releases](https://github.com/RehmanaliMomin/dafuq/releases), or use Go:
+
+```sh
+go install github.com/RehmanaliMomin/dafuq/cmd/dafuq@latest
+```
 
 Then add the shell function:
 
