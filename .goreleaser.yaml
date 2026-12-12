@@ -20,17 +20,24 @@ checksum:
   name_template: checksums.txt
 changelog:
   sort: asc
-brews:
+homebrew_casks:
   - name: dafuq
+    binaries:
+      - dafuq
     repository:
       owner: RehmanaliMomin
       name: homebrew-tap
+      token: "{{ .Env.HOMEBREW_TAP_GITHUB_TOKEN }}"
     homepage: https://github.com/RehmanaliMomin/dafuq
     description: Fix your previous console command. A fast, local-first rebuild of thefuck.
-    license: MIT
-    test: |
-      system "#{bin}/dafuq", "version"
     caveats: |
       Add to your shell config:
         zsh/bash: eval "$(dafuq alias)"
         fish:     dafuq alias | source
+    hooks:
+      post:
+        # the binaries are not signed/notarized: drop macOS quarantine
+        install_steps: |
+          on_macos do
+            run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{ .StagedPath }}/dafuq"]
+          end
