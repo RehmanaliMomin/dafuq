@@ -28,7 +28,7 @@ type AI struct {
 	Provider string `toml:"provider"`
 	// Model for the provider; empty picks a sensible default
 	// (ollama: first installed chat model; anthropic: claude-haiku-5-5;
-	// openai: gpt-5-mini).
+	// openai: gpt-6-luna).
 	Model string `toml:"model"`
 	// OllamaURL is the Ollama API base URL.
 	OllamaURL string `toml:"ollama_url"`
